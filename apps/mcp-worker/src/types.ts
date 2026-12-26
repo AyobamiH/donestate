@@ -56,6 +56,7 @@ export interface HostedObjective {
   validationProfile: ValidationProfile;
   publication: PublicationMode;
   objectiveClass?: ObjectiveClass;
+  executionMode?: "no_key_json_v1";
   verificationContractVersion?: typeof VERIFICATION_CONTRACT_VERSION;
   trustedVerifierFingerprints: string[];
   verificationRequirements: VerificationRequirement[];

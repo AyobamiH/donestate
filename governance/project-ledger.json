@@ -389,8 +389,8 @@
       "owner": "Proof & State maintainers",
       "lastUpdated": "2026-12-26",
       "staleDate": "2027-01-02",
-      "nextAction": "Release the existing credential handoff correction through protected CI. Compare subsequent setup and objective events and verify a separately funded, customer-authorised PR.",
-      "waitCondition": "Controlled ChatGPT OAuth passed with a returning GitHub identity. Paid test execution is paused. Aggregate events cannot identify individual abandonment.",
+      "nextAction": "Prove a no-key PR from the published ChatGPT connection on the customer-owned public fork. Compare independent GitHub evidence, signed OpsTruth result and key usage before claiming acceptance.",
+      "waitCondition": "Requires public-only OpsTruth verification and protected release. Model spend remains paused. No publisher-funded reviewer account or private access.",
       "reentryCondition": "Review real observations as they arrive, within seven days of first entry. Preserve channel/cohort separation, consent, independent-verifier authority and existing permission boundaries. Post-Once publishing integration is a later reconciliation, not certified by this slice.",
       "dependencies": [
         "CUST-001",
@@ -405,7 +405,8 @@
         "E-131",
         "E-157",
         "E-158",
-        "E-159"
+        "E-159",
+        "E-160"
       ]
     },
     {
@@ -3372,6 +3373,23 @@
         "status": "active",
         "nextAction": "Release the existing credential handoff correction through protected CI. Compare subsequent setup and objective events and verify a separately funded, customer-authorised PR.",
         "waitCondition": "Controlled ChatGPT OAuth passed with a returning GitHub identity. Paid test execution is paused. Aggregate events cannot identify individual abandonment.",
+        "staleDate": "2027-01-02"
+      }
+    },
+    {
+      "id": "E-160",
+      "date": "2026-12-26",
+      "identity": "Offer a bounded no-key JSON correction on a customer-owned repository",
+      "situation": "The first coding task required a funded credential even for deterministic corrections. Preserve the published tool inputs, existing reviewer and autonomous routes, and explicit GitHub authority.",
+      "verification": "Worker typecheck and 248 tests including no-credential admission, stored-key isolation, active lease, path, owner, private, precondition and signer limits. Local command rehearsal on ab56672b2f009f152d3dc0c0464add7e9e2f0e8c changed only invoice total, 8/9 to 9/9 tests. Local Node path substituted for sandbox Node. Replay and symlinks refused.",
+      "content": "Reuse create/start, durable journal, sandbox receipt, GitHub publication and v2 verification. No new key, tool schema, deployment binding, subscription or listing. Preview before start. No general generated patch execution.",
+      "measurement": "One existing scalar in one small public JSON data file, one unmerged PR, zero model calls permitted. Customer adoption and complete no-credential installation are distinct.",
+      "outcome": "Local verification only. Confirm live execution and public independent verification separately. Drain queued no-key work before rollback to a legacy executor.",
+      "accountability": {
+        "owner": "Proof & State maintainers",
+        "status": "active",
+        "nextAction": "Prove a no-key PR from the published ChatGPT connection on the customer-owned public fork. Compare independent GitHub evidence, signed OpsTruth result and key usage before claiming acceptance.",
+        "waitCondition": "Requires public-only OpsTruth verification and protected release. Model spend remains paused. No publisher-funded reviewer account or private access.",
         "staleDate": "2027-01-02"
       }
     }

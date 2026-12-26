@@ -39,6 +39,7 @@ export async function repositoryCloneAccess(
   } catch {
     throw new RunFailure("BLOCKED_CAPABILITY", "repository access could not be confirmed before cloning");
   }
+  if (isPrivate && objective.executionMode === "no_key_json_v1") throw new RunFailure("BLOCKED_SAFETY", "public repository required");
   if (!isPrivate) {
     return { authority: "local_read", authentication: "anonymous", env: { GIT_TERMINAL_PROMPT: "0" }, secrets: [] };
   }

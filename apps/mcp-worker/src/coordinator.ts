@@ -4,6 +4,7 @@ import { canonicalJson, digest } from "./canonical";
 import { sealSecret, unsealSecret, verifyAttestation } from "./crypto";
 import type { DoneStateEnv } from "./environment";
 import { destroyExecutionSandbox, executeObjective, parseExecutionCheckpoint, type ActionSettlement, type ExecutionCheckpoint, type ExecutionCheckpointDraft, type ExecutionJournal, type ImplementationActionStart } from "./executor";
+import { noKeyPlan } from "./no-key";
 import { requestOpsTruthAttestation, requestOpsTruthVerification } from "./opstruth";
 import { privateVerificationChannel } from "./private-verification";
 import {
@@ -179,6 +180,7 @@ export class RunCoordinator extends DurableObject<DoneStateEnv> {
       throw new Error("new hosted objectives require the versioned verification response contract");
     }
     validateHostedObjective(objective);
+    if (objective.executionMode) noKeyPlan(objective, objective.requestedBy, this.env.OPSTRUTH_VERIFIER_FINGERPRINT);
     assertReviewObjective(objective, this.env);
     if (!githubToken) throw new Error("GitHub authorization is missing");
     if (this.runRow()) throw new Error("run already exists");
@@ -519,11 +521,12 @@ export class RunCoordinator extends DurableObject<DoneStateEnv> {
     try {
       let openaiApiKey: string;
       try {
-        openaiApiKey = await credentialVault.acquire(
-          run.owner_login,
-          run.id,
-          Math.min(objective.maxDurationMs + 1_800_000, 10_800_000),
-        );
+        const ttl = Math.min(objective.maxDurationMs + 1_800_000, 10_800_000);
+        if (objective.executionMode === "no_key_json_v1") {
+          noKeyPlan(objective, run.owner_login, this.env.OPSTRUTH_VERIFIER_FINGERPRINT);
+          await credentialVault.reserveRun(run.owner_login, run.id, ttl);
+          openaiApiKey = "";
+        } else openaiApiKey = await credentialVault.acquire(run.owner_login, run.id, ttl);
         credentialAcquired = true;
       } catch (error) {
         throw new RunFailure(

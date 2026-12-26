@@ -246,6 +246,19 @@ export class CredentialVault extends DurableObject<DoneStateEnv> {
       credential.sealed_openai_key,
       this.env.USER_CREDENTIAL_ENCRYPTION_KEY,
     );
+    this.reserveRun(ownerLogin, runId, leaseDurationMs);
+    this.ctx.storage.sql.exec(
+      "UPDATE credential SET last_used_at = ? WHERE owner_login = ?",
+      new Date().toISOString(), ownerLogin,
+    );
+    return openaiApiKey;
+  }
+
+  reserveRun(ownerLogin: string, runId: string, leaseDurationMs: number): void {
+    this.assertAccountWritable();
+    this.assertOwner(ownerLogin);
+    if (!runId || !Number.isSafeInteger(leaseDurationMs) || leaseDurationMs < 60_000 || leaseDurationMs > 10_800_000)
+      throw new Error("invalid run lease");
     const nowMs = Date.now();
     this.ensureQuota(ownerLogin, nowMs);
     const quota = this.quota(ownerLogin);
@@ -258,7 +271,6 @@ export class CredentialVault extends DurableObject<DoneStateEnv> {
     if (!sameRun && quota.runs_started >= dailyRunLimit(this.env, ownerLogin)) {
       throw new Error("daily autonomous-run limit reached");
     }
-    const now = new Date(nowMs).toISOString();
     this.ctx.storage.sql.exec(
       `UPDATE quota SET active_run_id = ?, active_until_ms = ?, runs_started = runs_started + ?
        WHERE owner_login = ?`,
@@ -267,12 +279,6 @@ export class CredentialVault extends DurableObject<DoneStateEnv> {
       sameRun ? 0 : 1,
       ownerLogin,
     );
-    this.ctx.storage.sql.exec(
-      "UPDATE credential SET last_used_at = ? WHERE owner_login = ?",
-      now,
-      ownerLogin,
-    );
-    return openaiApiKey;
   }
 
   async release(ownerLogin: string, runId: string): Promise<void> {

@@ -33,6 +33,9 @@ export { MaintenanceRegistry } from "./maintenance-registry";
 export { OAuthStateStore } from "./oauth-state";
 export { Sandbox } from "@cloudflare/sandbox";
 
+import { revokedVerifierFingerprints } from "./verification-contract";
+import { assertPublicOwner, noKeyPlan, NO_KEY_GUIDE, requestedNoKey } from "./no-key";
+
 function doneStateEnv(): DoneStateEnv {
   const required = ["COOKIE_ENCRYPTION_KEY", "GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET", "TOKEN_ENCRYPTION_KEY", "USER_CREDENTIAL_ENCRYPTION_KEY"] as const;
   for (const key of required) {
@@ -229,8 +232,9 @@ export function createServer(): McpServer {
       const status = await credentialVault(identity.login).status(identity.login);
       return textResult({
         ...status,
+        ...(!isReviewIdentity(identity.login) ? { noKeyOption: NO_KEY_GUIDE, noKeyVerifierPin: doneStateEnv().OPSTRUTH_VERIFIER_FINGERPRINT } : {}),
         ...(!status.connected && !isReviewIdentity(identity.login) ? {
-          nextAction: "For coding, offer create_openai_credential_setup. OpenAI charges the API account linked to your key. Enter it only on the secure settings page, never paste it into chat. If a link was already issued, use the latest one within 10 minutes. Recheck status before resuming the original request.",
+          nextAction: "Offer noKeyOption before setup for supported tasks. For model-backed coding, offer create_openai_credential_setup. OpenAI charges the API account linked to your key. Enter it only on the secure settings page, never paste it into chat. If a link was already issued, use the latest one within 10 minutes. Recheck status before resuming the original request.",
         } : {}),
         billingOwner: isReviewIdentity(identity.login) ? "publisher_review_demo" : "authenticated_user",
       });
@@ -426,9 +430,17 @@ export function createServer(): McpServer {
       const identity = authProps(context);
       requireWritableIdentity(identity);
       const accountAdmission = await maintenanceRegistry().requireAccountWritable(identity.login);
-      const credential = await credentialVault(identity.login).status(identity.login);
-      if (!credential.connected) {
-        throw new Error("BLOCKED_CAPABILITY: offer create_openai_credential_setup for a secure link to connect your own OpenAI API key. Your API account pays for coding. Never paste a key into chat. Recheck get_openai_credential_status before resuming");
+      const noKey = requestedNoKey(input.goal);
+      if (noKey && (input.autoStart || isReviewIdentity(identity.login))) {
+        throw new Error("No-key changes require a personal account and autoStart=false. Review the plan before starting.");
+      }
+      const plan = noKey ? noKeyPlan(input, identity.login, doneStateEnv().OPSTRUTH_VERIFIER_FINGERPRINT) : null;
+      if (plan && (!doneStateEnv().OPSTRUTH_MCP_URL ||
+          revokedVerifierFingerprints(doneStateEnv().OPSTRUTH_REVOKED_VERIFIER_FINGERPRINTS).includes(input.trustedVerifierFingerprints[0]!))) {
+        throw new Error("No-key PR verification is unavailable");
+      }
+      if (!plan && !(await credentialVault(identity.login).status(identity.login)).connected) {
+        throw new Error("BLOCKED_CAPABILITY: offer create_openai_credential_setup for a secure link to connect your own OpenAI API key. Your API account pays for model-backed coding. Never paste a key into chat. Recheck get_openai_credential_status before resuming. " + NO_KEY_GUIDE);
       }
       assertRepository(input.repository);
       assertRef(input.baseRef);
@@ -438,6 +450,7 @@ export function createServer(): McpServer {
       if (isReviewIdentity(identity.login) && !selected) throw new Error("BLOCKED_CAPABILITY: select the demo repository before starting work");
       let githubToken = identity.accessToken;
       let credentialSource = "github_oauth";
+      if (plan && selected) throw new Error("No-key PRs require a public personal repository outside scheduled maintenance. Existing repository policies stay active.");
       if (selected) {
         if (selected.mode !== "pr_only") throw new Error("BLOCKED_AUTHORITY: selected repository is observe-only. Keep it read-only unless the user expressly approves pr_only and an installation is available. Check list_maintenance_repositories.");
         const installation = await maintenanceRegistry().installationToken(identity.login, input.repository, "pr_only");
@@ -453,6 +466,10 @@ export function createServer(): McpServer {
         throw new Error("BLOCKED_CAPABILITY: private repositories require a selected GitHub App installation");
       }
       if (!access.canPush) throw new Error("authenticated GitHub user cannot push to this repository");
+      if (plan) {
+        await assertPublicOwner(githubToken, input.repository, identity.login);
+        if (input.baseRef !== access.defaultBranch) throw new Error("Use the public default branch for no-key PRs");
+      }
       const baseHeadSha = await getBranchHead(githubToken, input.repository, input.baseRef);
       if (!baseHeadSha) throw new Error("baseRef does not exist");
       const runId = crypto.randomUUID();
@@ -463,6 +480,7 @@ export function createServer(): McpServer {
         baseRef: input.baseRef,
         baseHeadSha,
         goal: input.goal.trim(),
+        ...(plan ? { executionMode: "no_key_json_v1" as const } : {}),
         acceptanceCriteria: input.acceptanceCriteria.map((item) => item.trim()),
         requestedBy: identity.login,
         authorities: [...new Set(input.authorities)],
@@ -488,7 +506,8 @@ export function createServer(): McpServer {
         await maintenanceRegistry().requireAccountWritable(identity.login, admission.accountGeneration);
         await recordFunnelBestEffort("objective_created");
         const run = input.autoStart ? await stub.start(identity.login) : await stub.get(identity.login);
-        return textResult({ run, repositoryPrivate: access.private, credentialSource });
+        return textResult({ run, repositoryPrivate: access.private, credentialSource,
+          ...(plan ? { plan, modelUsage: "none", nextAction: "Confirm the change and pinned base before start_objective. Only GitHub credentials are used. Validation checks JSON and diff, not repository scripts." } : {}) });
       } catch (error) {
         try {
           await stub.purge(identity.login);
