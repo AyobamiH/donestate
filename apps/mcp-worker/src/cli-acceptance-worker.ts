@@ -1,3 +1,4 @@
+import ciPolicy from "../../../governance/native-ci-provider-policy.json";
 import { getSandbox } from "@cloudflare/sandbox";
 
 export { Sandbox } from "@cloudflare/sandbox";
@@ -115,7 +116,7 @@ function startScript(id: string, fingerprint: string): string {
       id: "exact-head-checks",
       criterionIndex: 1,
       kind: "github_checks_pass",
-      requiredNames: ["core (22)", "core (24)", "hosted-plugin"],
+      requiredNames: ciPolicy.requiredChecks.map(check => check.context),
     },
     {
       id: "bounded-diff",

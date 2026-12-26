@@ -1,7 +1,7 @@
+import { assertReviewIdentity, assertReviewObjective, assertReviewRepository, isReviewIdentity, repositoryActor } from "./review-access";
 import { env } from "cloudflare:workers";
 import { OAuthProvider } from "@cloudflare/workers-oauth-provider";
 import { McpServer, type ServerContext } from "@modelcontextprotocol/server";
-import { createMcpHandler } from "agents/mcp/server";
 import { z } from "zod";
 import { ACCOUNT_MCP_PATH, ACCOUNT_READ_SCOPE, ACCOUNT_DELETE_SCOPE, accountResourceMetadata, accountChallenge } from "./account-authorization";
 import { createAccountControlsServer } from "./account-controls";
@@ -14,6 +14,7 @@ import type { DoneStateEnv } from "./environment";
 import { getBranchHead, getRepositoryAccess } from "./github";
 import { mcpAuthInfo, type TokenInspector } from "./mcp-auth";
 import { MCP_BROWSER_ORIGIN_POLICY } from "./mcp-origin";
+import { createBoundedMcpHandler, MCP_MAX_TOOL_INPUT_ELEMENTS } from "./mcp-limits";
 import { MaintenanceRegistry, type FunnelEvent } from "./maintenance-registry";
 import { allowsMarketplaceDevelopmentRequest, isMarketplaceDevelopment } from "./marketplace-development";
 import {
@@ -53,6 +54,7 @@ function authProps(context: ServerContext): GitHubAuthProps {
   const origin = Reflect.get(props, "origin");
   if (typeof origin !== "string" || !origin) throw new Error("Reconnect DoneState to enable secure credential setup");
   const reviewMode = Reflect.get(props, "reviewMode") === true;
+  assertReviewIdentity({ login, reviewMode });
   return {
     userId: login,
     login,
@@ -65,9 +67,7 @@ function authProps(context: ServerContext): GitHubAuthProps {
 }
 
 function requireWritableIdentity(identity: GitHubAuthProps): void {
-  if (identity.reviewMode) {
-    throw new Error("BLOCKED_AUTHORITY: the OpenAI reviewer account is read-only");
-  }
+  assertReviewIdentity(identity);
 }
 
 function coordinator(runId: string) {
@@ -214,7 +214,7 @@ const verificationResponseSchema = z.object({
 }).strict();
 
 export function createServer(): McpServer {
-  const server = new McpServer({ name: "DoneState", version: "0.3.0" });
+  const server = new McpServer({ name: "DoneState", version: "0.3.0" }, { maxToolInputElements: MCP_MAX_TOOL_INPUT_ELEMENTS });
 
   server.registerTool(
     "get_openai_credential_status",
@@ -228,7 +228,7 @@ export function createServer(): McpServer {
       const identity = authProps(context);
       return textResult({
         ...await credentialVault(identity.login).status(identity.login),
-        billingOwner: "authenticated_user",
+        billingOwner: isReviewIdentity(identity.login) ? "publisher_review_demo" : "authenticated_user",
       });
     },
   );
@@ -236,15 +236,20 @@ export function createServer(): McpServer {
   server.registerTool(
     "create_openai_credential_setup",
     {
-      description: "Create a short-lived, single-use HTTPS link to the authenticated DoneState account console. The external console lets the user inspect account state and manage their execution credential, selected repositories and eligible account-data deletion. This tool creates the access link only: it does not change a credential or delete account data, accepts no passwords or API keys, and never returns a stored secret. Any credential entry happens on the HTTPS website outside ChatGPT.",
-      inputSchema: {},
-      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+      title: "Open DoneState account settings",
+      description: "Use when the user asks to open DoneState account settings or manage their execution credential. Create a single-use HTTPS link that expires after 10 minutes and replaces the previous unused link for this account. The link opens the authenticated DoneState account console. The external console lets the user inspect account state and manage their execution credential, selected repositories and eligible account-data deletion. This tool creates the access link only: it does not change a credential or delete account data, accepts no passwords or API keys, and never returns a stored secret. Any credential entry happens on the HTTPS website outside ChatGPT.",
+      inputSchema: z.object({}).strict(),
+      outputSchema: z.object({ setupUrl: z.string().url(), expiresAt: z.string().datetime() }).strict(),
+      // Issuing a new link revokes the previous unused ticket; this is not additive.
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
     },
     async (_input, context) => {
       requireExecutionScope(context);
       const identity = authProps(context);
       requireWritableIdentity(identity);
-      return textResult(await createCredentialSetup(doneStateEnv(), identity.login, identity.origin));
+      const { setupUrl, expiresAt } = await createCredentialSetup(doneStateEnv(), identity.login, identity.origin);
+      const result = { setupUrl, expiresAt };
+      return { ...textResult(result), structuredContent: result };
     },
   );
 
@@ -423,11 +428,14 @@ export function createServer(): McpServer {
       }
       assertRepository(input.repository);
       assertRef(input.baseRef);
+      assertReviewRepository(identity.login, input.repository, doneStateEnv());
+      assertReviewObjective({ ...input, requestedBy: identity.login }, doneStateEnv());
       const selected = (await maintenanceRegistry().listRepositories(identity.login)).find((item) => item.repository === input.repository);
+      if (isReviewIdentity(identity.login) && !selected) throw new Error("BLOCKED_CAPABILITY: select the demo repository before starting work");
       let githubToken = identity.accessToken;
       let credentialSource = "github_oauth";
       if (selected) {
-        if (selected.mode !== "pr_only") throw new Error("BLOCKED_AUTHORITY: selected repository is observe-only");
+        if (selected.mode !== "pr_only") throw new Error("BLOCKED_AUTHORITY: selected repository is observe-only. Keep it read-only unless the user expressly approves pr_only and an installation is available. Check list_maintenance_repositories.");
         const installation = await maintenanceRegistry().installationToken(identity.login, input.repository, "pr_only");
         githubToken = installation.token;
         credentialSource = "github_app_installation";
@@ -435,7 +443,7 @@ export function createServer(): McpServer {
       const access = await getRepositoryAccess(
         githubToken,
         input.repository,
-        credentialSource === "github_app_installation" ? identity.login : undefined,
+        credentialSource === "github_app_installation" ? repositoryActor(identity.login, input.repository, doneStateEnv()) : undefined,
       );
       if (access.private && credentialSource !== "github_app_installation") {
         throw new Error("BLOCKED_CAPABILITY: private repositories require a selected GitHub App installation");
@@ -462,6 +470,7 @@ export function createServer(): McpServer {
         maxChangedFiles: input.maxChangedFiles,
         maxDurationMs: input.maxDurationMs,
       };
+      assertReviewObjective(objective, doneStateEnv());
       const admission = await maintenanceRegistry().recordRun(
         identity.login,
         runId,
@@ -618,7 +627,7 @@ export function createServer(): McpServer {
   return server;
 }
 
-const apiHandler = createMcpHandler(createServer, MCP_BROWSER_ORIGIN_POLICY);
+const apiHandler = createBoundedMcpHandler(createServer, { ...MCP_BROWSER_ORIGIN_POLICY });
 const protectedHandler = {
   async fetch(request: Request, workerEnv: unknown, _ctx: ExecutionContext): Promise<Response> {
     if (!workerEnv || typeof workerEnv !== "object") return new Response("OAuth provider binding is missing", { status: 500 });
@@ -630,7 +639,7 @@ const protectedHandler = {
     if (!authInfo) return new Response("Invalid access token", { status: 401 });
     const path = new URL(request.url).pathname;
     if (path === ACCOUNT_MCP_PATH) {
-      const accountApiHandler = createMcpHandler(() => createAccountControlsServer(() => workerEnv as DoneStateEnv), { ...MCP_BROWSER_ORIGIN_POLICY, route: ACCOUNT_MCP_PATH });
+      const accountApiHandler = createBoundedMcpHandler(() => createAccountControlsServer(() => workerEnv as DoneStateEnv), { ...MCP_BROWSER_ORIGIN_POLICY, route: ACCOUNT_MCP_PATH });
       return accountApiHandler.fetch(request, { authInfo });
     }
     if (path.startsWith(`${ACCOUNT_MCP_PATH}/`)) return new Response("Not found", { status: 404 });
