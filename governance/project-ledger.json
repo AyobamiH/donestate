@@ -711,9 +711,9 @@
       "owner": "DoneState maintainers",
       "lastUpdated": "2026-12-26",
       "staleDate": "2027-01-02",
-      "nextAction": "Compare recovered private publication changes with the actual reviewer Worker before promotion. Preserve the prior ambiguous run. Use a new bounded private pilot only after exact-source and installation approval.",
-      "waitCondition": "The clone fix is merged and deployed and private clone, implementation, validation and local commit succeeded. Publication exited 143 with no visible remote branch; the run is terminal AMBIGUOUS_EFFECT and will not be replayed. Publication hardening still needs candidate CI, deployment and fresh acceptance.",
-      "reentryCondition": "Resume through one new objective after the exact publication deployment and protected configuration readback. Keep the settled ambiguous run and its missing-ref observations as evidence.",
+      "nextAction": "Diagnose the automatic private bridge failure using authorised redacted telemetry. Require a fresh bounded grant before any further private pilot.",
+      "waitCondition": "A controlled private PR and independent verification succeeded through the signed fallback. Automatic bridge acceptance and private GA remain open.",
+      "reentryCondition": "Resume when safe failure telemetry is available. Do not replay any settled or ambiguous effect.",
       "dependencies": [
         "MKT-007",
         "CUST-002"
@@ -723,7 +723,8 @@
         "E-122",
         "E-123",
         "E-124",
-        "E-131"
+        "E-131",
+        "E-155"
       ]
     },
     {
@@ -986,7 +987,8 @@
         "E-150",
         "E-151",
         "E-152",
-        "E-153"
+        "E-153",
+        "E-156"
       ]
     }
   ],
@@ -3280,6 +3282,40 @@
         "status": "active",
         "nextAction": "Check publisher MCP authorisation for the approved app. Reconnect if needed and confirm a successful daily scan. Verify public discovery through an independent account.",
         "waitCondition": "OpenAI approved DoneState v1.0.0 on 2 November. On 1 December it reported existing tools live and daily MCP scans unable to authenticate. The current owner connection works. Directory search alone does not confirm public availability.",
+        "staleDate": "2027-01-02"
+      }
+    },
+    {
+      "id": "E-155",
+      "date": "2026-12-26",
+      "identity": "Verify a new bounded private PR with independent signed evidence",
+      "situation": "Previous ambiguous publication remains terminal. One new owner-authorised PR-only pilot used separate selected executor and read-only verifier installations.",
+      "verification": "The automatic bridge returned unavailable. The authenticated private verifier checked the sealed handoff. The pinned signature and report passed DoneState validation and independent GitHub readback confirmed only the requested marker. No customer identifiers are included.",
+      "content": "Production source 57bad60, separate from this recovery candidate. Restored expired policies on both services. The closed endpoint refused requests and authenticated readback retained VERIFIED.",
+      "measurement": "Seven actions succeeded, five requirements verified, one new PR, no merge or retry.",
+      "outcome": "Controlled private fallback acceptance only. No unattended private verification or independent adoption claim.",
+      "accountability": {
+        "owner": "DoneState maintainers",
+        "status": "active",
+        "nextAction": "Diagnose the automatic private bridge failure using authorised redacted telemetry. Require a fresh bounded grant before any further private pilot.",
+        "waitCondition": "A controlled private PR and independent verification succeeded through the signed fallback. Automatic bridge acceptance and private GA remain open.",
+        "staleDate": "2027-01-02"
+      }
+    },
+    {
+      "id": "E-156",
+      "date": "2026-12-26",
+      "identity": "Prevent deployment from replacing the credential encryption key",
+      "situation": "Secret inventory errors entered a key generation branch. A deleted feature branch was still a deployment trigger.",
+      "verification": "Production inventory passed the read-only guard. Regression test rejected the old workflow. Missing, malformed, duplicate and wrong-type key records are rejected.",
+      "content": "Restrict deployment to main. Require successful inventory and exactly one secret of the expected type before upload. Leave key recovery to the operator.",
+      "measurement": "Zero writes to the credential key. Prior signed ad75723 passed four native jobs. Any successor requires fresh evidence.",
+      "outcome": "Source guard awaiting protected integration. No key provisioning or rotation.",
+      "accountability": {
+        "owner": "Repository owner AyobamiH",
+        "status": "active",
+        "nextAction": "Confirm three A5 suites and four native jobs for the same head. Compare live rules with the baseline before changing required checks. Recheck protected governance after integration.",
+        "waitCondition": "GitHub refused Actions run 51871208346 for billing. Fleet commit statuses alone lack provider pinning and PR impact coverage. No waiver or bypass.",
         "staleDate": "2027-01-02"
       }
     }
