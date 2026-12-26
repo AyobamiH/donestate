@@ -86,6 +86,8 @@ export type ExecutionOutcome =
   | { status: "deferred"; resumeAtMs: number }
   | { status: "completed"; result: ExecutionResult };
 
+import { assertPublicOwner, noKeyCommand, noKeyPlan } from "./no-key";
+
 export const CODEX_IMPLEMENT_COMMAND = "codex --ask-for-approval never --config 'shell_environment_policy.inherit=\"core\"' exec --json --sandbox workspace-write --ephemeral --ignore-user-config \"$DONESTATE_OBJECTIVE\"";
 export const CHANGED_FILES_COMMAND = "{ git diff --name-only -z HEAD; git ls-files --others --exclude-standard -z; } | base64 -w0";
 export const PUBLIC_CLONE_MAX_ATTEMPTS = 3;
@@ -105,7 +107,7 @@ export function executionResumeAtMs(nowMs = Date.now()): number {
   return nowMs + EXECUTION_ALARM_YIELD_MS;
 }
 
-export function implementationReceiptCommand(): string {
+export function implementationReceiptCommand(command = CODEX_IMPLEMENT_COMMAND): string {
   return [
     'receipt_nonce="$DONESTATE_RECEIPT_NONCE"',
     'receipt_path="$DONESTATE_RECEIPT_PATH"',
@@ -115,7 +117,7 @@ export function implementationReceiptCommand(): string {
     'receipt_timeout_seconds="$DONESTATE_IMPLEMENTATION_TIMEOUT_SECONDS"',
     'unset DONESTATE_RECEIPT_NONCE DONESTATE_RECEIPT_PATH DONESTATE_RECEIPT_SCHEMA DONESTATE_RECEIPT_RUN_ID DONESTATE_RECEIPT_COMMAND_DIGEST DONESTATE_IMPLEMENTATION_TIMEOUT_SECONDS DONESTATE_RECEIPT_SCRIPT_PATH DONESTATE_RECEIPT_LOG_PATH',
     'set +e',
-    'timeout --signal=TERM --kill-after=5s "${receipt_timeout_seconds}s" ' + CODEX_IMPLEMENT_COMMAND,
+    'timeout --signal=TERM --kill-after=5s "${receipt_timeout_seconds}s" ' + command,
     'exit_code=$?',
     'set -e',
     'tmp_path="${receipt_path}.tmp.$$"',
@@ -464,12 +466,17 @@ async function launchImplementationWithReceipt(
   if (!objective.authorities.includes(authority)) throw new RunFailure("BLOCKED_AUTHORITY", authority + " authority is required for " + id);
   if (journal.cancelled()) throw new RunFailure("FAILED_SAFE", "objective was cancelled before the next action");
 
-  const commandDigest = await digest(CODEX_IMPLEMENT_COMMAND);
+  const fixed = objective.executionMode === "no_key_json_v1";
+  if (fixed === Boolean(openaiApiKey)) throw new RunFailure("BLOCKED_SAFETY", "execution credential mode mismatch");
+  const command = fixed
+    ? noKeyCommand(noKeyPlan(objective, objective.requestedBy, env.OPSTRUTH_VERIFIER_FINGERPRINT))
+    : CODEX_IMPLEMENT_COMMAND;
+  const commandDigest = await digest(command);
   const receiptNonce = crypto.randomUUID().replaceAll("-", "");
   const receiptPath = implementationReceiptPath(objective.runId);
   const receiptScriptPath = implementationReceiptScriptPath(objective.runId);
   const receiptLogPath = implementationReceiptLogPath(objective.runId);
-  const wrapper = implementationReceiptCommand();
+  const wrapper = implementationReceiptCommand(command);
 
   try {
     await sandbox.mkdir(IMPLEMENTATION_RECEIPT_DIR, { recursive: true });
@@ -535,8 +542,8 @@ async function launchImplementationWithReceipt(
       cwd: "/workspace/repo",
       env: {
         HOME: "/workspace/home",
-        CODEX_API_KEY: openaiApiKey,
-        DONESTATE_OBJECTIVE: implementationPrompt(objective, repositoryGovernanceRequired),
+        ...(fixed ? {} : { CODEX_API_KEY: openaiApiKey,
+          DONESTATE_OBJECTIVE: implementationPrompt(objective, repositoryGovernanceRequired) }),
         DONESTATE_RECEIPT_NONCE: receiptNonce,
         DONESTATE_RECEIPT_PATH: receiptPath,
         DONESTATE_RECEIPT_SCHEMA: IMPLEMENTATION_RECEIPT_SCHEMA,
@@ -669,7 +676,7 @@ export async function executeObjective(
       return deferredExecution();
     }
 
-    const validation = await selectedValidation(objective, sandbox);
+    const validation = objective.executionMode === "no_key_json_v1" ? [] : await selectedValidation(objective, sandbox);
     for (const action of validation) {
       const validationResult = await runAction(sandbox, journal, objective, action.id, "test", action.command, {
         cwd: repositoryPath,
@@ -696,6 +703,11 @@ export async function executeObjective(
       changedFiles = decodeChangedFiles(changed.stdout);
     } catch {
       throw new RunFailure("FAILED_SAFE", "could not decode the changed-file inventory");
+    }
+    if (objective.executionMode === "no_key_json_v1") {
+      const plan = noKeyPlan(objective, objective.requestedBy, env.OPSTRUTH_VERIFIER_FINGERPRINT);
+      if (changedFiles.length !== 1 || changedFiles[0] !== plan.path)
+        throw new RunFailure("BLOCKED_SAFETY", "unexpected no-key diff");
     }
     if (changedFiles.length === 0) throw new RunFailure("FAILED_SAFE", "coding harness produced no repository changes");
     if (changedFiles.length > objective.maxChangedFiles) {
@@ -742,6 +754,7 @@ export async function executeObjective(
     }
 
     if (journal.currentState() !== "PUBLISHING") await journal.transition("PUBLISHING", "publication_started");
+    if (objective.executionMode === "no_key_json_v1") await assertPublicOwner(githubToken, objective.repository, objective.requestedBy);
     const currentBase = await getBranchHead(githubToken, objective.repository, objective.baseRef);
     if (currentBase !== objective.baseHeadSha) {
       throw new RunFailure("BLOCKED_SAFETY", "base branch drifted before publication", { expected: objective.baseHeadSha, actual: currentBase });
