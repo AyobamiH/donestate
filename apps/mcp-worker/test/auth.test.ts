@@ -119,6 +119,7 @@ describe("OAuth authorisation security policy", () => {
     const approved = await approveRequest(env);
     const github = new URL(approved.headers.get("Location")!);
     expect(github.searchParams.get("scope")).toBe("read:user");
+    expect(github.searchParams.getAll("prompt")).toEqual(["select_account"]);
     const complete = vi.fn(async (_input: Parameters<AuthEnv["OAUTH_PROVIDER"]["completeAuthorization"]>[0]) => ({ redirectTo: "https://chatgpt.com/connector_platform_oauth_redirect?code=fixture-code" }));
     env.OAUTH_PROVIDER.completeAuthorization = complete;
     vi.stubGlobal("fetch", vi.fn(async (url: string) => url.includes("access_token")
@@ -260,6 +261,18 @@ describe("OAuth authorisation security policy", () => {
     ]);
     expect(firstApproval.status).toBe(302);
     expect(secondApproval.status).toBe(302);
+  });
+
+  it("requires an explicit GitHub choice before linking an execution account", async () => {
+    const env = authorizationEnv();
+    const response = await approveRequest(env);
+    const github = new URL(response.headers.get("Location")!);
+    expect(github.searchParams.getAll("prompt")).toEqual(["select_account"]);
+    expect(github.searchParams.has("login")).toBe(false);
+    expect(github.searchParams.get("scope")).toBe("public_repo read:user");
+    const page = await (await authHandler.fetch(new Request("https://done.example/authorize"), env)).text();
+    expect(page).toContain("Choose the GitHub account");
+    expect(page).toContain("OpenAI API key linked to that account");
   });
 
   it("preserves valid authorization when a browser handoff does not retain cookies", async () => {

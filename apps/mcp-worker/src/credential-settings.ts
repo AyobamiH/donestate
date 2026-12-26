@@ -109,7 +109,7 @@ function page(login: string, csrf: string, account: AccountView, message?: strin
 }
 
 function success(login: string, status: StoredCredentialStatus): Response {
-  return html(renderAccountDocument("OpenAI connected", `<div class="settings-intro"><span class="eyebrow">Execution credential</span><h1>OpenAI connected</h1><p>The execution credential for <strong>${escapeHtml(login)}</strong> is encrypted and ready.</p></div><section class="settings-section"><h2>Connection details</h2><p>Credential fingerprint: <code>${escapeHtml(status.fingerprint ?? "unknown")}</code>.</p><p class="muted">Connecting a key does not start an objective. Execution begins only when you authorise it through your MCP client.</p></section>${accountNextSteps()}`), 200, [sessionCookie("", 0)]);
+  return html(renderAccountDocument("OpenAI connected", `<div class="settings-intro"><span class="eyebrow">Execution credential</span><h1>OpenAI connected</h1><p>The execution credential for <strong>${escapeHtml(login)}</strong> is encrypted and ready.</p></div><section class="settings-section"><h2>Connection details</h2><p>Credential fingerprint: <code>${escapeHtml(status.fingerprint ?? "unknown")}</code>.</p><p class="muted">Connecting a key does not start an objective. Execution begins only when you authorise it through your MCP client.</p><h2>Return to the same chat</h2><p>Ask DoneState to check your connection and resume your original request. For a first task, try “In owner/repository, fix one failing test without changing the test. Show me the proposed scope and verification before starting.” Replace owner/repository with a public repository you can write to.</p></section>${accountNextSteps()}`), 200, [sessionCookie("", 0)]);
 }
 
 function deletionSuccess(login: string, receipt: Pick<AccountDataSummary, "indexedRuns" | "selectedRepositories" | "findings">): Response {
@@ -196,10 +196,9 @@ export async function createCredentialSetup(
   }
   const ticket = randomToken();
   const ticketDigest = await digest(ticket);
-  const expiresAtMs = Date.now() + TICKET_TTL_SECONDS * 1_000;
   const userVault = vault(env, login);
   await userVault.status(login);
-  await userVault.registerSetupTicket(login, ticketDigest, origin, expiresAtMs);
+  const expiresAtMs = await userVault.registerSetupTicket(login, ticketDigest, origin);
   await env.OAUTH_KV.put(
     `credential:ticket:${ticketDigest}`,
     JSON.stringify({ login, origin } satisfies SetupTicket),
@@ -217,18 +216,25 @@ export async function createCredentialSetup(
 
 async function beginSetup(request: Request, env: CredentialSettingsEnv): Promise<Response> {
   const url = new URL(request.url);
+  // Speculative requests must never redeem an account link or receive a session.
+  if (["Sec-Purpose", "Purpose", "X-Purpose", "X-Moz"].some((name) =>
+    /prefetch|prerender|preview/i.test(request.headers.get(name) ?? ""))) {
+    return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  }
   const ticket = url.searchParams.get("ticket");
   if (!ticket || ticket.length > 128) return html("<h1>Setup link is invalid or expired</h1>", 400);
   const ticketDigest = await digest(ticket);
   const ticketKey = `credential:ticket:${ticketDigest}`;
   const pending = parseTicket(await env.OAUTH_KV.get(ticketKey));
-  const accepted = pending
-    ? await vault(env, pending.login).consumeSetupTicket(pending.login, ticketDigest, url.origin)
-    : false;
-  await env.OAUTH_KV.delete(ticketKey);
-  if (!pending || pending.origin !== url.origin || !accepted) {
-    return html("<h1>Setup link is invalid or expired</h1>", 400);
+  // A new KV entry may not yet be visible at this edge. A miss must not delete it.
+  if (!pending || pending.origin !== url.origin) {
+    return html("<h1>Setup link unavailable</h1><p>If you just requested this link, wait a moment and try the same link again. Otherwise ask DoneState for a fresh settings link and use only the newest one.</p>", 400);
   }
+  const accepted = await vault(env, pending.login).consumeSetupTicket(pending.login, ticketDigest, url.origin);
+  if (!accepted) {
+    return html("<h1>Setup link is invalid or expired</h1><p>Use the newest link within 10 minutes. Each link opens only once.</p>", 400);
+  }
+  await env.OAUTH_KV.delete(ticketKey);
   const session = randomToken();
   const csrf = randomToken();
   await env.OAUTH_KV.put(

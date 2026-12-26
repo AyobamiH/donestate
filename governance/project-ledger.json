@@ -389,8 +389,8 @@
       "owner": "Proof & State maintainers",
       "lastUpdated": "2026-12-26",
       "staleDate": "2027-01-02",
-      "nextAction": "Verify the published first-job path with a fresh authorised customer. Separate owner activity, permission refusals and genuine service failures in follow-up measurements.",
-      "waitCondition": "Publisher analytics through 24 December show 39 installs, 30 connections and 8 first successes in the connected funnel. A successful first call does not prove an independently verified job.",
+      "nextAction": "Release the existing credential handoff correction through protected CI. Compare subsequent setup and objective events and verify a separately funded, customer-authorised PR.",
+      "waitCondition": "Controlled ChatGPT OAuth passed with a returning GitHub identity. Paid test execution is paused. Aggregate events cannot identify individual abandonment.",
       "reentryCondition": "Review real observations as they arrive, within seven days of first entry. Preserve channel/cohort separation, consent, independent-verifier authority and existing permission boundaries. Post-Once publishing integration is a later reconciliation, not certified by this slice.",
       "dependencies": [
         "CUST-001",
@@ -403,7 +403,9 @@
         "E-119",
         "E-120",
         "E-131",
-        "E-157"
+        "E-157",
+        "E-158",
+        "E-159"
       ]
     },
     {
@@ -3336,6 +3338,40 @@
         "status": "active",
         "nextAction": "Verify the published first-job path with a fresh authorised customer. Separate owner activity, permission refusals and genuine service failures in follow-up measurements.",
         "waitCondition": "Publisher analytics through 24 December show 39 installs, 30 connections and 8 first successes in the connected funnel. A successful first call does not prove an independently verified job.",
+        "staleDate": "2027-01-02"
+      }
+    },
+    {
+      "id": "E-158",
+      "date": "2026-12-26",
+      "identity": "Choose a GitHub identity before linking DoneState",
+      "situation": "A fresh ChatGPT account reached consent in a browser that already had a GitHub session. The OAuth redirect did not explicitly request an account picker.",
+      "verification": "GitHub OAuth documentation specifies prompt=select_account. On base 23566726 both regression assertions failed. The amended execution and account controls OAuth suites passed 26 of 26 tests. The initial Worker run failed four credential settings tests during ticket registration. The isolated credential settings suite passed 5 of 5, then all 241 Worker tests passed without changes. The initial failure remains unexplained.",
+      "content": "Request explicit GitHub account selection and explain access and API funding on execution consent. Preserve read-only GitHub scope for account controls.",
+      "measurement": "Two authorisation flows checked for account selection. No additional GitHub permissions requested.",
+      "outcome": "Local verification only. Live identity selection and a fresh independently verified objective remain open.",
+      "accountability": {
+        "owner": "Proof & State maintainers",
+        "status": "active",
+        "nextAction": "Check GitHub account selection from a fresh ChatGPT installation. Verify one isolated pull request independently and separate test activity from organic customer outcomes.",
+        "waitCondition": "ChatGPT offered Connect. The browser already had a different GitHub identity. First-use acceptance requires explicit identity selection, funding and independent verification.",
+        "staleDate": "2027-01-02"
+      }
+    },
+    {
+      "id": "E-159",
+      "date": "2026-12-26",
+      "identity": "Recover first-use counters and protect single-use credential links",
+      "situation": "Production MaintenanceRegistry funnel_daily, UTC 2 November through 25 December inclusive. The largest observable gap precedes setup. No unique-user attribution. OAuth also includes reconnects and account controls.",
+      "verification": "Read-only aggregate SQL on donestate-mcp. The retained operator index since 2 November contains only a controlled run on 26 December. At 23566726 the handoff could reject new tickets on clock skew and prefetch redeemed a link. Worker typecheck and two runs of 244 tests passed after repair.",
+      "content": "Use the existing secure settings tool. Issue expiry on the vault clock, ignore declared speculative fetches, preserve tickets on missing KV reads and guide the customer back to their request. No new tracking, funding, permissions or credential stores.",
+      "measurement": "54 OAuth completions, 13 setup links issued, 4 account console opens, 2 credential connections, 12 repository selections, 0 operator objectives, PRs or verified results in the window. All counts are events. The separate 26 December controlled result is excluded.",
+      "outcome": "Local regression acceptance only. Neither causality nor conversion uplift is established.",
+      "accountability": {
+        "owner": "Proof & State maintainers",
+        "status": "active",
+        "nextAction": "Release the existing credential handoff correction through protected CI. Compare subsequent setup and objective events and verify a separately funded, customer-authorised PR.",
+        "waitCondition": "Controlled ChatGPT OAuth passed with a returning GitHub identity. Paid test execution is paused. Aggregate events cannot identify individual abandonment.",
         "staleDate": "2027-01-02"
       }
     }

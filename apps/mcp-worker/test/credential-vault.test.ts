@@ -64,6 +64,20 @@ describe("CredentialVault", () => {
     });
   });
 
+  it("issues the ten-minute expiry on the vault clock and rejects excessive lifetimes", async () => {
+    const owner = "clock-fixture";
+    const stub = env.CREDENTIAL_VAULT.getByName(owner);
+    await runInDurableObject(stub, async (instance: CredentialVault) => {
+      const args = [owner, "b".repeat(64), "https://done.example"] as const;
+      const before = Date.now();
+      const expiry = instance.registerSetupTicket(...args);
+      expect(expiry).toBeGreaterThanOrEqual(before + 600_000);
+      expect(expiry).toBeLessThanOrEqual(Date.now() + 600_000);
+      expect(() => instance.registerSetupTicket(...args, Date.now() + 700_000)).toThrow("expiration");
+      expect(instance.consumeSetupTicket(...args)).toBe(true);
+    });
+  });
+
   it("keeps status read-only, then binds the vault when a setup ticket is created", async () => {
     const stub = env.CREDENTIAL_VAULT.getByName("ticket-owner");
     await expect(stub.status("ticket-owner")).resolves.toMatchObject({ connected: false, dailyRunsUsed: 0 });
