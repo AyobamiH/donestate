@@ -1,3 +1,5 @@
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
@@ -8,6 +10,8 @@ const manifest = JSON.parse(
 );
 const mcp = JSON.parse(await readFile(new URL(".mcp.json", pluginRoot), "utf8"));
 
+const app = JSON.parse(await readFile(new URL(".app.json", pluginRoot), "utf8"));
+assert.equal(app.apps.donestate.id, "asdk_app_6abf3b8d3cb08191b1b4e670a707e652");
 assert.equal(manifest.name, "donestate");
 assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
 assert.equal(manifest.skills, "./skills/");
@@ -18,7 +22,7 @@ assert.match(manifest.interface.termsOfServiceURL, /^https:\/\//);
 
 const server = mcp.mcpServers?.donestate;
 assert.equal(server?.type, "http");
-assert.match(server?.url, /\/mcp$/);
+assert.equal(server?.url, "https://donestate.proofandstate.com/mcp");
 
 const skillsRoot = new URL("skills/", pluginRoot);
 const skillDirectories = (await readdir(skillsRoot, { withFileTypes: true }))
@@ -39,3 +43,10 @@ for (const directory of skillDirectories) {
 }
 
 console.log(`Validated DoneState plugin ${manifest.version} with ${skillDirectories.length} skills.`);
+
+// Hosted Linux CI verifies the same deterministic ZIP as the packaging command.
+if (process.platform === "linux") {
+  const archive = execFileSync("python3", ["-I", fileURLToPath(new URL("./package-plugin.py", import.meta.url))],
+    { encoding: "utf8", env: { PATH: process.env.PATH } });
+  console.log(archive.trim());
+}

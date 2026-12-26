@@ -193,8 +193,10 @@ The package has no runtime dependencies. State uses Node's built-in SQLite bindi
 
 Apache-2.0.
 
-## Distribution reconciliation — 8 September 2026
+## Distribution status · 26 December 2026
 
-See [the current directory submission record](docs/DIRECTORY-SUBMISSION.md): DoneState 0.3.0 is submitted / Review, OpsTruth 0.4.1 is Published, and the existing GitHub Marketplace listing is still Pending for publish and not published. Earlier dated 0.2.0 Review observations are historical, not a current provider read. The observed DoneState review app ID differs from the historical mapping; continuity and old-version disposition remain unresolved. No duplicate is established; neither identity should be deleted or silently replaced.
+OpenAI approved DoneState v1.0.0 on 2 November 2026 under app ID `asdk_app_6abf3b8d3cb08191b1b4e670a707e652`. Its 1 December notice said existing tools remained live and daily MCP scans needed reconnection. Public installation and restoration of scans still need independent confirmation. The approved app, submitted metadata and skills (0.3.3), and local plugin source (0.3.0) have separate version histories.
 
-OpsTruth standalone public-repository inspection does not require DoneState. Its authenticated DoneState exact-head bridge is a separate lane currently scoped only to AyobamiH/donestate. Directory visibility, a signed repository map and the historical VERIFIED canary do not substitute for a fresh clean-account end-to-end production outcome.
+Run `node scripts/validate-plugin.mjs` from the repository root. Linux CI builds and reads back the ZIP with Python 3. To save the same archive locally, use `python3 scripts/package-plugin.py --out donestate.zip` with a new destination. The script publishes nothing.
+
+See the [directory record](docs/DIRECTORY-SUBMISSION.md) for earlier submissions. Marketplace review and fresh customer acceptance remain separate.

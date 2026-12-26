@@ -40,6 +40,25 @@ describe("real MCP SDK input limits", () => {
     expect(cancelled).toBe(true);
     expect(created).toBe(false);
   });
+  for (const route of ["/mcp", ACCOUNT_MCP_PATH]) {
+    for (const mode of ["reject", "stall"]) it("returns 413 when cancellation can " + mode + " on " + route, async () => {
+      let created = false;
+      let cancelled = 0;
+      const handler = createBoundedMcpHandler(() => { created = true; return createServer(); });
+      const body = new ReadableStream<Uint8Array>({
+        start(controller) { controller.enqueue(new Uint8Array(MCP_HTTP_LIMITS.maxRequestBodySize + 1)); },
+        cancel() {
+          cancelled++;
+          if (mode === "reject") throw new Error("stream cleanup rejected");
+          return new Promise<void>(() => {});
+        },
+      });
+      const response = await handler.fetch(new Request(origin + route, { method: "POST", body }));
+      expect(response.status).toBe(413);
+      expect(cancelled).toBe(1);
+      expect(created).toBe(false);
+    }, 2000);
+  }
   it("accepts a valid request exactly at the byte limit", async () => {
     const message = { jsonrpc: "2.0", id: 1, method: "initialize", params: {
       protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "", version: "1" },

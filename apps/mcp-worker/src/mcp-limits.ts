@@ -20,7 +20,8 @@ export function createBoundedMcpHandler(factory: StatelessMcpServerInput, option
             if (done) break;
             size += value.byteLength;
             if (size > MCP_HTTP_LIMITS.maxRequestBodySize) {
-              await reader.cancel();
+              // Cleanup cannot delay or replace the size refusal.
+              void reader.cancel().catch(() => {});
               return new Response("MCP request body exceeds one MiB", { status: 413 });
             }
             chunks.push(value);

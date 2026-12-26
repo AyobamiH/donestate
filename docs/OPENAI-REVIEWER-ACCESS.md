@@ -1,5 +1,12 @@
 # DoneState OpenAI reviewer workflow
 
+## Current status · 26 December 2026
+
+OpenAI approved DoneState v1.0.0 on 2 November 2026 under app ID `asdk_app_6abf3b8d3cb08191b1b4e670a707e652`. Its 1 December notice said existing tools remained live and daily MCP scans needed reconnection. Public installation and restoration of scans still need independent confirmation. The approved app, submitted metadata and skills (0.3.3), and local plugin source (0.3.0) have separate version histories.
+
+## Historical submission record
+
+
 Updated: 20 October 2026. Work item: OPENAI-001; evidence: E-133.
 
 ## Release gate

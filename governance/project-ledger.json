@@ -448,13 +448,13 @@
       "id": "VERIFY-003",
       "title": "Validate the exact installable plugin archive",
       "stream": "verification",
-      "status": "planned",
+      "status": "active",
       "owner": "DoneState maintainers",
       "lastUpdated": "2026-12-26",
       "staleDate": "2027-01-02",
-      "nextAction": "Build and validate the exact installable OpenAI/plugin archive before the next directory release, including manifests, skills, secret scan, digest and CI.",
-      "waitCondition": "The source plugin validates at 0.3.0 with four skills. No exact installable archive acceptance follows from the 0.3.3 reviewer submission.",
-      "reentryCondition": "Begin when the next OpenAI directory submission or resubmission requires a new archive.",
+      "nextAction": "Retain the source ZIP checksum and check CI on the exact head. Verify independent installation before any distribution claim.",
+      "waitCondition": "Source plugin 0.3.0, publisher package 0.3.3 and approved app v1.0.0 have separate version histories. The local ZIP does not establish the uploaded package bytes.",
+      "reentryCondition": "Repeat archive validation after any plugin edit and verify identity in the publisher console.",
       "dependencies": [
         "MKT-001",
         "MKT-002",
@@ -462,7 +462,8 @@
       ],
       "evidenceIds": [
         "E-126",
-        "E-136"
+        "E-136",
+        "E-154"
       ]
     },
     {
@@ -853,9 +854,9 @@
       "owner": "Publisher owner",
       "lastUpdated": "2026-12-26",
       "staleDate": "2027-01-02",
-      "nextAction": "Await OpenAI review of submitted package 0.3.3 and its exact tool definition. Address concrete reviewer feedback if returned; record approval and publication only when independently visible in the portal.",
-      "waitCondition": "PR #200 reports submission 0.3.3. Production version 03d2405f-fb4c-4618-a244-f6f91dba6988 carries the reviewer changes outside main. Preserve this code in every successor and verify current directory status separately.",
-      "reentryCondition": "Recheck the exact publisher identity and submission before any directory change.",
+      "nextAction": "Check publisher MCP authorisation for the approved app. Reconnect if needed and confirm a successful daily scan. Verify public discovery through an independent account.",
+      "waitCondition": "OpenAI approved DoneState v1.0.0 on 2 November. On 1 December it reported existing tools live and daily MCP scans unable to authenticate. The current owner connection works. Directory search alone does not confirm public availability.",
+      "reentryCondition": "Use only asdk_app_6abf3b8d3cb08191b1b4e670a707e652. Preserve reviewer isolation and do not publish a new version without separate approval.",
       "dependencies": [],
       "evidenceIds": [
         "E-005",
@@ -864,7 +865,8 @@
         "E-061",
         "E-126",
         "E-136",
-        "E-144"
+        "E-144",
+        "E-154"
       ]
     },
     {
@@ -3261,6 +3263,23 @@
         "status": "blocked",
         "nextAction": "Verify successor checks and integration across the three repositories, then reconcile only the original effect. Preserve original publication time, require fresh observations and a signed independent decision before settlement.",
         "waitCondition": "Release 416342082 already exists. No repeat publication. PR #201 requires signed integration and protected CI. The production recovery controller remains disabled.",
+        "staleDate": "2027-01-02"
+      }
+    },
+    {
+      "id": "E-154",
+      "date": "2026-12-26",
+      "identity": "Repair oversized request handling and reconcile the approved plugin identity",
+      "situation": "Stream cancellation could reject or never settle, preventing HTTP 413. The local app link retained an obsolete publisher identity.",
+      "verification": "Four cancellation tests failed before the fix and passed afterwards. The connected app ID matches the 2 November approval. The 1 December publisher scan notice is separate from ordinary authenticated usage.",
+      "content": "Do not await cleanup after refusing an oversized stream. Validate the named app, HTTPS resource, four skills and deterministic archive contents on Linux.",
+      "measurement": "238 Worker tests passed. ZIP 7 files, SHA-256 45f30c69568e30fba6983eccd33e2427685ecc43f009fcb5d8afd1fe947acd8f.",
+      "outcome": "Local candidate only. No new directory publication. Public discovery, scan recovery and fresh independent installation remain unconfirmed.",
+      "accountability": {
+        "owner": "Publisher owner",
+        "status": "active",
+        "nextAction": "Check publisher MCP authorisation for the approved app. Reconnect if needed and confirm a successful daily scan. Verify public discovery through an independent account.",
+        "waitCondition": "OpenAI approved DoneState v1.0.0 on 2 November. On 1 December it reported existing tools live and daily MCP scans unable to authenticate. The current owner connection works. Directory search alone does not confirm public availability.",
         "staleDate": "2027-01-02"
       }
     }
