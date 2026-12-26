@@ -389,8 +389,8 @@
       "owner": "Proof & State maintainers",
       "lastUpdated": "2026-12-26",
       "staleDate": "2027-01-02",
-      "nextAction": "Prove a no-key PR from the published ChatGPT connection on the customer-owned public fork. Compare independent GitHub evidence, signed OpsTruth result and key usage before claiming acceptance.",
-      "waitCondition": "Requires public-only OpsTruth verification and protected release. Model spend remains paused. No publisher-funded reviewer account or private access.",
+      "nextAction": "Review the isolated onboarding instructions against the publisher package. Test with a never-keyed account before general first-use acceptance.",
+      "waitCondition": "Keep both published listings unchanged pending separate approval. Refresh the independently checked release pin if OpsTruth rotates.",
       "reentryCondition": "Review real observations as they arrive, within seven days of first entry. Preserve channel/cohort separation, consent, independent-verifier authority and existing permission boundaries. Post-Once publishing integration is a later reconciliation, not certified by this slice.",
       "dependencies": [
         "CUST-001",
@@ -406,7 +406,8 @@
         "E-157",
         "E-158",
         "E-159",
-        "E-160"
+        "E-160",
+        "E-161"
       ]
     },
     {
@@ -3390,6 +3391,23 @@
         "status": "active",
         "nextAction": "Prove a no-key PR from the published ChatGPT connection on the customer-owned public fork. Compare independent GitHub evidence, signed OpsTruth result and key usage before claiming acceptance.",
         "waitCondition": "Requires public-only OpsTruth verification and protected release. Model spend remains paused. No publisher-funded reviewer account or private access.",
+        "staleDate": "2027-01-02"
+      }
+    },
+    {
+      "id": "E-161",
+      "date": "2026-12-26",
+      "identity": "Controlled customer-fork acceptance and ChatGPT guidance candidate",
+      "situation": "A fresh ChatGPT session used an existing GitHub account with a saved but unused API key. The installed app asked for independent verifier identity. A separate OpsTruth identity read supplied the pin.",
+      "verification": "DoneState #205 signed merge 46288e29e79fc947a25a7ed539e79ffabffc0c57, Pages 9177af24, Worker 614a37e6-5713-42ac-92b1-b5634453814a at 100%, 25 bindings and hourly schedule preserved. OpsTruth #49 at 46105d5ad8e9e3b7efd6af2d3fab67fbfa813e85. Run a0d5ecfd-571b-4c96-891c-2b92f1787223 VERIFIED. GitHub OneClickPostFactory/donestate-review-fixture#1 head 089250435b17fdf063466724828e33b2997815ca on ab56672. Snapshot df82128d038fc313d81d638856dafd3d0dfde10f30cf5365f41040fcd803bd6c.",
+      "content": "No-key preview followed by explicit start. Only fixtures/invoice.json total 50 to 55. No merge. Separate instruction candidate compares an independently checked release pin with live status before preview.",
+      "measurement": "One controlled PR. Independent npm test 8/9 to 9/9. Daily count 0 to 1, lastUsedAt null before and after, modelUsage none. No adoption claim.",
+      "outcome": "Controlled live acceptance. Published instructions unchanged. Drain deterministic runs before reverting Worker to 43318ced-2514-46c9-b9b6-09fdfaab40dd. Preserve verifier until drain.",
+      "accountability": {
+        "owner": "Proof & State maintainers",
+        "status": "active",
+        "nextAction": "Review the isolated onboarding instructions against the publisher package. Test with a never-keyed account before general first-use acceptance.",
+        "waitCondition": "Keep both published listings unchanged pending separate approval. Refresh the independently checked release pin if OpsTruth rotates.",
         "staleDate": "2027-01-02"
       }
     }
