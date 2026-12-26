@@ -198,6 +198,8 @@ async function validateLocalSourceEvidence(root, checkpoint) {
   const fixture = report.crossServiceFixture;
   requireValue(fixture?.schema === "release-recovery-cross-service-fixture.v1" && fixture.fixtureOnly === true &&
     fixture.outcome === "VERIFIED" && fixture.additionalPublicationRequests === 0 &&
+    fixture.publicationAgeDays === 90 && fixture.signerResponseLost === true &&
+    fixture.signingCalls === 1 && fixture.reconciliationReads === 1 &&
     fixture.reconstructedBetweenStages === true && fixture.completionPreserved === true &&
     fixture.terminalDuplicateNoOp === true, "source/check report lacks bounded cross-service fixture evidence");
 }

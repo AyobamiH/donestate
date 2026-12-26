@@ -550,7 +550,7 @@
       "owner": "DoneState and AgentProof maintainers",
       "lastUpdated": "2026-12-26",
       "staleDate": "2027-01-02",
-      "nextAction": "Sign recovered provider and controller changes, verify both exact heads and OpsTruth through the required CI and reviews, then reconcile only the original published transaction. Require a bound receipt, independent signed decision, durable settlement and fresh disabled-state readback.",
+      "nextAction": "Verify successor checks and integration across the three repositories, then reconcile only the original effect. Preserve original publication time, require fresh observations and a signed independent decision before settlement.",
       "waitCondition": "Release 416342082 already exists. No repeat publication. PR #201 requires signed integration and protected CI. The production recovery controller remains disabled.",
       "reentryCondition": "Resume from PR #201 and its provider counterpart once source pins, reviewer parity, platform checks and recovery-only authority are verified.",
       "dependencies": [
@@ -573,7 +573,8 @@
         "E-141",
         "E-142",
         "E-143",
-        "E-145"
+        "E-145",
+        "E-153"
       ]
     },
     {
@@ -982,7 +983,8 @@
       "evidenceIds": [
         "E-150",
         "E-151",
-        "E-152"
+        "E-152",
+        "E-153"
       ]
     }
   ],
@@ -3238,6 +3240,27 @@
         "status": "active",
         "nextAction": "Confirm three A5 suites and four native jobs for the same head. Compare live rules with the baseline before changing required checks. Recheck protected governance after integration.",
         "waitCondition": "GitHub refused Actions run 51871208346 for billing. Fleet commit statuses alone lack provider pinning and PR impact coverage. No waiver or bypass.",
+        "staleDate": "2027-01-02"
+      }
+    },
+    {
+      "id": "E-153",
+      "date": "2026-12-26",
+      "identity": "Test historical provenance and align CLI acceptance with governed checks",
+      "situation": "A two-day fixture masked the live provenance_time refusal for a publication older than 31 days. The CLI acceptance harness also named retired CI contexts in the proposed transition.",
+      "content": "Require the independent recovery fixture to survive 90 days, a lost response and exactly one signer call. Resolve the CLI check names from the versioned CI contract.",
+      "verification": "The synthetic clock advances from October 2026 to January 2027. AgentProof and OpsTruth source pins and command evidence accompany the checkpoint. The preceding Pages receipt covers c316fcd only.",
+      "measurement": "90 simulated days, 5 alarms, one signing attempt, one read-only reconciliation, zero repeat publications.",
+      "outcome": "Engineering evidence only. Keep live recovery disabled pending coordinated acceptance.",
+      "artifact": {
+        "path": "docs/evidence/agentproof-90-days-20261226.json",
+        "sha256": "4468d35f8e3cae893d706f671d1379d88ce015c69cc0b5d4aaf8bbccece9394f"
+      },
+      "accountability": {
+        "owner": "DoneState and AgentProof maintainers",
+        "status": "blocked",
+        "nextAction": "Verify successor checks and integration across the three repositories, then reconcile only the original effect. Preserve original publication time, require fresh observations and a signed independent decision before settlement.",
+        "waitCondition": "Release 416342082 already exists. No repeat publication. PR #201 requires signed integration and protected CI. The production recovery controller remains disabled.",
         "staleDate": "2027-01-02"
       }
     }

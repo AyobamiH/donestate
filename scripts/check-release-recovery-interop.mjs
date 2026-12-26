@@ -29,9 +29,9 @@ const provenanceBytes=Buffer.from(JSON.stringify({...manifest,signature:{algorit
  signatureBase64:roles.provenance.signature(RELEASE_PROVENANCE_DOMAIN+canonicalJson(manifest))}}));
 const otSubject={...partial,provenanceAssetId:505,provenanceDigest:"sha256:"+hash(provenanceBytes)};
 const subject={...otSubject,schema:"agentproof.release.subject.v1",provider:"github",prerelease:true,makeLatest:false};
-// Freeze synthetic evidence time so this archived check stays reproducible after
-// the production provenance policy's 31-day freshness window has elapsed.
-const f=await recoveryFixture({subject,roles,ageMs:2*24*60*60*1000});
+// Exercise an old publication with a fresh observation. A two-day fixture
+// cannot distinguish publication-time provenance from readback-time freshness.
+const f=await recoveryFixture({subject,roles,ageMs:90*24*60*60*1000});
 const common={...f.env,RECOVERY_REQUIRED:"true",RECOVERY_RUN_ID:f.record.runId,
  RECOVERY_HANDOFF_PUBLIC_KEY_PEM:f.env.HANDOFF_PUBLIC_KEY_PEM,RECOVERY_HANDOFF_FINGERPRINT:f.env.HANDOFF_FINGERPRINT};
 const a={...common,ROLE:"approval",SIGNING_PUBLIC_KEY_PEM:roles.authority.publicKeyPem,
@@ -107,7 +107,7 @@ try{
  for(const [name,base,path] of [["agentproof",apRoot,"services/release-provider/src/readback-recovery.mjs"],
   ["opstruth",otRoot,"services/release-verifier/src/worker.mjs"]])
   sourceHashes[name]=hash(await readFile(resolve(base,path)));
- console.log(JSON.stringify({schema:"release-recovery-cross-service-fixture.v1",fixtureOnly:true,
+ console.log(JSON.stringify({schema:"release-recovery-cross-service-fixture.v1",fixtureOnly:true,publicationAgeDays:90,
   observedAt:new ActualDate().toISOString(),fixtureClock:new ActualDate(f.now).toISOString(),
   outcome:state.status,outageReason,reconstructedBetweenStages:true,
   completionPreserved:true,additionalPublicationRequests:0,providerGetCount:calls.length,

@@ -1,8 +1,10 @@
 # DoneState release.v1 consequence verification gate
 
-<!-- Current release recovery evidence: E-145 -->
+<!-- Current release recovery evidence: E-153 -->
 
 Release acceptance: **PENDING**.
+
+[E-153](evidence/agentproof-90-days-20261226.json) tests a 90-day delay and a lost signer response. Original publication and fresh observation times have different roles. A fixture decision cannot settle the production run.
 
 **26 December 2026.** [E-145](evidence/agentproof-reconciliation-20261226.json) preserves the original publication. The interrupted signer fixture reconciled through a read-only RPC. Keep publication disabled. Signed integration, protected checks and a production receipt with an independent decision remain outstanding.
 
