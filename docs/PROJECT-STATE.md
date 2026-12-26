@@ -10,7 +10,7 @@ Repository, CI, deployment, runtime, credentials, Marketplace review, directory 
 
 ## Recovery order
 
-1. **R0 — Restore self-documenting governance.** The ledger, generated state, PR template, change-impact gate, stale-state check, reviewable main-governance design, and bounded branch-retirement lifecycle are merged and green; provider ruleset and ordinary merged-branch auto-deletion remain separately evidenced owner settings. (3 complete)
+1. **R0 — Restore self-documenting governance.** The ledger, generated state, PR template, change-impact gate, stale-state check, reviewable main-governance design, and bounded branch-retirement lifecycle are merged and green; provider ruleset and ordinary merged-branch auto-deletion remain separately evidenced owner settings. (3 complete, 1 active)
 2. **R1 — Keep distribution-channel truth current.** Owned-domain, OpenAI and GitHub Marketplace states are represented independently; lifecycle events remain monotonic where applicable and publisher operating decisions are documented. (5 complete)
 3. **R2 — Synchronize Proof & State.** Proof & State points to exact DoneState commits and external review states. (1 complete)
 4. **R3 — Separate Marketplace development from production.** A separate development OAuth App and draft listing can test lifecycle events without changing either production app. (1 active)
@@ -27,6 +27,7 @@ Repository, CI, deployment, runtime, credentials, Marketplace review, directory 
 | GOV-001 — Enforce the Evidence Story Bank and documentation closure | complete | DoneState maintainers | Keep consequential changes coupled to the canonical ledger, generated state, governance impact check, and exact post-merge evidence. | Wait: None. Re-entry: Reopen if the default branch becomes red because a consequential change bypasses the ledger or generated state. | 2026-12-01 |
 | GOV-003 — Activate reviewed main-branch governance | complete | Repository owner | Keep GitHub ruleset 22247029 active on main with the exact Stage 1 mechanical baseline. Add one independent human approval later only as an additive Stage 2 strengthening step. | Wait: None. Re-entry: Reopen if GitHub no longer reports ruleset 22247029 active on main, any required check or destructive-ref rule drifts, normal merges use the owner bypass, or a future Stage 2 change weakens the mechanical baseline. | 2026-12-01 |
 | GOV-004 — Retire completed work branches without deleting evidence | complete | DoneState maintainers | Preserve automatic ordinary head-branch deletion in DoneState and OpsTruth, and preserve DoneState runtime retirement only for exact merged VERIFIED maintenance-run branches. | Wait: None. Re-entry: Reopen if either repository reports delete_branch_on_merge=false, merged ordinary branches begin accumulating, or DoneState deletes an unverified, unmerged, foreign, historical, or otherwise ineligible evidence branch. | 2026-12-01 |
+| CI-002 — Verify A5 Pro suites and retain app-pinned Linux coverage | active | Repository owner AyobamiH | Confirm three A5 suites and four native jobs for the same head. Compare live rules with the baseline before changing required checks. Recheck protected governance after integration. | Wait: GitHub refused Actions run 51871208346 for billing. Fleet commit statuses alone lack provider pinning and PR impact coverage. No waiver or bypass. Re-entry: Resume on a failed build, stale branch, changed provider rules, quota refusal or unresolved reviewer finding; never manufacture a pass. | 2027-01-02 |
 
 ### R1 — Keep distribution-channel truth current
 
@@ -1374,3 +1375,34 @@ Repository, CI, deployment, runtime, credentials, Marketplace review, directory 
 - **Content:** Persist intent before signing, reconcile by read-only receipt lookup, enforce CI impact checks and reject cancelled builds. Retain reviewer access and refresh audited dependencies.
 - **Measurement:** One fixture signing attempt, one reconciliation read, zero repeat publications. 234 Worker tests, 33 controller tests. No new live verdict.
 - **Evidence artifact:** [docs/evidence/agentproof-reconciliation-20261226.json](../docs/evidence/agentproof-reconciliation-20261226.json) (SHA-256: `eb03b5c52df871254a507d78417521a4d6a1e00fe3d8ef488162b4fb2539ca8f`)
+
+### E-150 — Owner-authorised isolated native Cloudflare CI provider migration
+
+- **Date:** 2026-10-21
+- **Situation:** Native hosted Linux builds have succeeded on the separate recovery branches, while current merge rules still require legacy Actions. The owner authorised completing the provider transition without paying for Actions or weakening protections.
+- **Verification:** The proposed CI-only change starts from current protected main, extracts the previously hosted-verified CI runner and manifest, pins App 85455 and exact pipeline hashes, and keeps every non-check rule plus historical provider observations unchanged. Negative source-policy tests cover spoofed App identity, pipeline drift, lost review/strict freshness, changed bypasses and paid authority. No provider application, protected merge or main hosted acceptance is inferred from source files. The main hosted dependency audit then failed on high-severity advisories. Only the exact seven-file dependency and MCP request/input-bound repair from already-tested source 5fe2b9a6d3684cd9c52217ac39df81be31698904 was reused, with recorded file hashes. Required audit and SDK refusal tests remain; no release recovery or reviewer-login code was imported and no runtime deployment was performed.
+- **Accountability:** owner=Repository owner AyobamiH; status=active; next=Record actual exact-head hosted check, provider policy readback, normal protected merge and exact-main hosted result in the migration journal and follow-up evidence.; wait=The CI-only source must pass and the external protection transition must be independently read back; unrelated recovery/reviewer work remains separate.; stale=2026-10-28
+- **Outcome:** Source migration candidate; no new customer action, signing, release, publication or platform-coverage claim.
+- **Content:** Pinned native CI source policy, negative tests, unchanged protected baseline and bounded static-receipt rollout.
+- **Measurement:** Zero production deployments, payment actions, release publications or independent adoption credits from this migration.
+
+### E-151 — OpsTruth native provider migrated and merged; exact-main acceptance remains open
+
+- **Date:** 2026-10-21
+- **Situation:** The isolated migration stalled after a real Cloudflare build failed on HTTP403 during source read. Existing native pilot successes and newer prepared migration source were recovered rather than duplicated.
+- **Verification:** One bounded retry passed on identical OpsTruth migration head 976160b1bdf28ccd764efdebeaf0f01adb842a19. Cloudflare deployment726bd7b2-336a-4b85-be92-f216c1385d9e, static receipt and native App85455 check119298398539 agreed. Source policy and every non-check rule matched before and after applying the required-check array; PR46 merged normally to92233a44532d1d9c4c730873ee0e1fbd2eaf962f with zero unresolved review threads and no bypass. The next exact-main build-start invocation was refused by the tool safety check, not by Cloudflare. DoneState source publication499 was reconciled before resuming.
+- **Accountability:** owner=Repository owner AyobamiH; status=active; next=Finish exact-main OpsTruth hosted acceptance, and exact migration-head native CI for DoneState and AgentProof. Apply only the pinned required-check transition after genuine results; retain separate macOS validation. Reconcile recovery branches with accepted main without overwriting either evidence ledger.; wait=OpsTruth PR46 merged after native pass and verified App85455 migration. Next exact-main build-start invocation was blocked by the execution tool before provider contact. DoneState and AgentProof migration enforcement remains unapplied; AgentProof macOS is still separate and unmet.; stale=2026-10-28
+- **Outcome:** One provider migration and protected merge completed. Three-project CI closeout and original-release recovery remain incomplete; exact-main and remaining platform acceptance are explicit gates.
+- **Content:** Preserved native failure/pass evidence, required-check before/after readback, normal merge and precise unexecuted next action. No new production signing authority, payment, or publication.
+- **Measurement:** One real static CI retry, one CI-provider ruleset update, one protected merge, zero production application deployments or release publications.
+- **Evidence artifact:** [docs/evidence/native-ci-provider-progress-20261021.json](../docs/evidence/native-ci-provider-progress-20261021.json) (SHA-256: `50d622c4507933bdff1ecd5ad885b8dccc743684b0f198e5046168c8f1c3f863`)
+
+### E-152 — Preserve the independent CI check during A5 Pro migration
+
+- **Date:** 2026-12-26
+- **Situation:** GitHub refused Actions run 51871208346 for billing. Fleet commit statuses alone lack provider pinning and PR impact coverage. No waiver or bypass.
+- **Verification:** A5 Pro admitted PR #201 at 11fffa8 for all three suites. Cloudflare inspection confirmed the existing static CI project. #202 supplies a bounded quota policy.
+- **Accountability:** owner=Repository owner AyobamiH; status=active; next=Confirm three A5 suites and four native jobs for the same head. Compare live rules with the baseline before changing required checks. Recheck protected governance after integration.; wait=GitHub refused Actions run 51871208346 for billing. Fleet commit statuses alone lack provider pinning and PR impact coverage. No waiver or bypass.; stale=2027-01-02
+- **Outcome:** Candidate only. Prior rules remain the rollback baseline.
+- **Content:** Combine the exact provider policy from #202 with cancellation handling and reviewer parity in #201. Require A5 Pro statuses alongside Cloudflare App 85455. Keep strict checks and review threads.
+- **Measurement:** Three fleet suites and four native jobs required. No live enforcement claimed.

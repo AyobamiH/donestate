@@ -51,9 +51,16 @@ function projectSummary(project, spec) {
   };
 }
 
-async function capacity(options, report, now) {
+async function capacity(options, report, now, project, spec) {
   const evidence = await readEvidence(options['capacity-evidence']);
   validateCapacity(evidence.value, now());
+  if (evidence.value.schema === 'cloudflare-pages-capacity/v3') {
+    requireThat(evidence.value.repository === spec.repository && evidence.value.commit === options.sha &&
+      evidence.value.branch === options.branch && evidence.value.projectId === project.id,
+    'STATIC_BUDGET_SUBJECT_MISMATCH');
+    assertProject(project, spec);
+    requireThat(project.uses_functions === false, 'STATIC_ONLY_COST_BOUNDARY_REQUIRED');
+  }
   report.capacity = {
     evidence: evidence.reference, schema: evidence.value.schema, mode: evidence.value.mode,
     observedAt: evidence.value.observedAt,
@@ -61,7 +68,9 @@ async function capacity(options, report, now) {
     allowPlanChange: evidence.value.allowPlanChange, allowFunctions: evidence.value.allowFunctions,
     plan: evidence.value.plan, includedMonthlyBuildLimit: evidence.value.includedMonthlyBuildLimit,
     headroomVerification: evidence.value.headroomVerification, billingAssessment: evidence.value.billingAssessment,
-    verification: 'operator-reviewed-provider-evidence; not independently measured by this helper',
+    verification: evidence.value.schema === 'cloudflare-pages-capacity/v3' ?
+      'owner-authorised one static Pages build; no current plan/headroom claim; provider quota refusal stops' :
+      'operator-reviewed-provider-evidence; not independently measured by this helper',
   };
 }
 
@@ -201,7 +210,7 @@ export async function execute(options, { token, fetchImpl = fetch, now = Date.no
         if (JSON.stringify(currentScope(project)) === JSON.stringify(desired)) {
           report.outcome = 'ALREADY_ACTIVATED';
         } else {
-          await capacity(options, report, now);
+          await capacity(options, report, now, project, spec);
           await http.api(`/${spec.name}`, { method: 'PATCH', body });
           project = (await http.api(`/${spec.name}`)).value;
           assertProject(project, spec);
@@ -229,7 +238,7 @@ export async function execute(options, { token, fetchImpl = fetch, now = Date.no
             controls.preview_deployment_setting === 'none' || !controls.preview_branch_includes.includes(options.branch),
           'REQUESTED_BRANCH_ALREADY_AUTOMATIC');
           await noConcurrentManagedBuild(http, spec, deployments);
-          await capacity(options, report, now);
+          await capacity(options, report, now, project, spec);
           await branchHead(http, spec, options.branch, options.sha);
           let started;
           if (options.action === 'retry') {

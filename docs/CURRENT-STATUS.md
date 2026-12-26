@@ -1,5 +1,8 @@
 # Current status
 
+**26 December 2026 · CI-002.** The candidate requires A5 Pro Node 22, Node 24 and provider checks plus the app-pinned Cloudflare Pages build for all four Linux jobs. The reviewed scope is PR #201. Historical preview and rollout records below do not authorise changes. Retain the existing rules until the exact candidate passes. See [source policy](../governance/native-ci-provider-policy.json).
+
+
 <!-- Current GitHub Marketplace evidence: E-013 -->
 
 The canonical recovery order, owners, wait conditions, stale dates, and Evidence Story Bank are generated from `governance/project-ledger.json` into [Project state](PROJECT-STATE.md). Any consequential code, workflow, contract, deployment, distribution, or external-state change must update that ledger in the same change. Generated project state is never hand-edited.

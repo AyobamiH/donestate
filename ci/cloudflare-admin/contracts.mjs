@@ -223,7 +223,20 @@ export function validateCapacity(evidence, now = Date.now()) {
     evidence.plan === 'free' && evidence.includedMonthlyBuildLimit === 500 &&
     evidence.headroomVerification === 'not-exposed-by-published-api' &&
     evidence.billingAssessment === 'fixed-plan-quota-inference';
-  requireThat(measured || included, 'CAPACITY_EVIDENCE_REQUIRED');
+  // Pages uses fixed plan build quotas, not Workers Builds per-minute overage.
+  // An owner-approved static-only request does not require billing-read access.
+  // This authorises one quota-enforced attempt; it never invents headroom or a plan.
+  const staticQuota = evidence.schema === 'cloudflare-pages-capacity/v3' &&
+    evidence.mode === 'static-pages-fixed-quota' && evidence.availableBuilds === null &&
+    evidence.plan === null && evidence.headroomVerification === 'unknown-provider-enforced' &&
+    evidence.planVerification === 'not-claimed' && evidence.allowPlanChange === false &&
+    evidence.allowFunctions === false && evidence.allowPaidUsage === false &&
+    evidence.onQuotaRefusal === 'stop-no-upgrade' && evidence.owner === 'AyobamiH' &&
+    typeof evidence.repository === 'string' && Object.hasOwn(PROJECTS, evidence.repository) &&
+    /^[a-f0-9]{40}$/.test(evidence.commit ?? '') &&
+    /^[a-f0-9-]{36}$/.test(evidence.projectId ?? '') &&
+    evidence.costBasis === 'published-static-pages-fixed-plan-quota';
+  requireThat(measured || included || staticQuota, 'CAPACITY_EVIDENCE_REQUIRED');
   const age = now - Date.parse(evidence.observedAt);
   requireThat(Number.isFinite(age) && age >= -60_000 && age <= 15 * 60_000, 'CAPACITY_EVIDENCE_STALE');
 }

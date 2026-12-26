@@ -214,3 +214,24 @@ test('canceled retry still enforces capacity and exact current source', async t 
   const moved = await fixture(t, 'retry', { deployment: canceledDeployment(), branchHead: 'a'.repeat(40) });
   assert.equal(moved.report.error.code, 'CURRENT_GITHUB_BRANCH_HEAD_MISMATCH');assert.equal(moved.writes.length, 0);
 });
+
+// Static Pages builds are quota-limited; do not demand or broaden billing credentials.
+const fixedQuotaBudget = {
+  schema: 'cloudflare-pages-capacity/v3', accountId: '6ddcbcb8474f1a7e460b2f0aabec0e2f',
+  observedAt, mode: 'static-pages-fixed-quota', availableBuilds: null, maxNewBuilds: 1,
+  plan: null, headroomVerification: 'unknown-provider-enforced', planVerification: 'not-claimed',
+  allowOverage: false, allowPlanChange: false, allowFunctions: false, allowPaidUsage: false,
+  onQuotaRefusal: 'stop-no-upgrade', owner: 'AyobamiH', repository: spec.repository,
+  commit, branch, projectId: project.id, costBasis: 'published-static-pages-fixed-plan-quota',
+  source: 'https://developers.cloudflare.com/pages/platform/limits/',
+};
+test('bounded static Pages budget does not pretend to know plan or remaining quota', () =>
+  assert.doesNotThrow(() => validateCapacity(fixedQuotaBudget, Date.parse(observedAt))));
+for (const [name, value] of Object.entries({allowPaidUsage:true,allowPlanChange:true,allowFunctions:true,
+  allowOverage:true,maxNewBuilds:2,plan:'free',availableBuilds:500,headroomVerification:'measured',
+  planVerification:'fresh-readback',onQuotaRefusal:'upgrade',repository:'untrusted/repo',commit:'main'})) {
+  test('static quota budget refuses '+name, () => assert.throws(() =>
+    validateCapacity({...fixedQuotaBudget,[name]:value}, Date.parse(observedAt))));
+}
+test('static quota budget expires and cannot redate a stale plan observation', () =>
+  assert.throws(() => validateCapacity(fixedQuotaBudget, Date.parse(observedAt)+16*60*1000)));
