@@ -435,7 +435,7 @@ export function createServer(): McpServer {
       let githubToken = identity.accessToken;
       let credentialSource = "github_oauth";
       if (selected) {
-        if (selected.mode !== "pr_only") throw new Error("BLOCKED_AUTHORITY: selected repository is observe-only");
+        if (selected.mode !== "pr_only") throw new Error("BLOCKED_AUTHORITY: selected repository is observe-only. Keep it read-only unless the user expressly approves pr_only and an installation is available. Check list_maintenance_repositories.");
         const installation = await maintenanceRegistry().installationToken(identity.login, input.repository, "pr_only");
         githubToken = installation.token;
         credentialSource = "github_app_installation";

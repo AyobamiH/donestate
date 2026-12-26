@@ -1,5 +1,7 @@
 # Current status
 
+The publisher portal on 26 December shows [DoneState](https://chatgpt.com/plugins/plugin_asdk_app_6abf3b8d3cb08191b1b4e670a707e652) v0.3.3 published and listed publicly, four skills, 20 published tools, an authorised MCP server, a verified domain and no findings in the latest scan. The date of the last successful scheduled scan and first use from a new independent account remain unconfirmed.
+
 **26 December 2026 · CI-002.** The candidate requires A5 Pro Node 22, Node 24 and provider checks plus the app-pinned Cloudflare Pages build for all four Linux jobs. The reviewed scope is PR #201. Historical preview and rollout records below do not authorise changes. Retain the existing rules until the exact candidate passes. See [source policy](../governance/native-ci-provider-policy.json).
 
 

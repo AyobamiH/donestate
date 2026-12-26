@@ -46,7 +46,7 @@ function registry(env: DoneStateEnv) {
 export async function createGitHubAppSetup(env: DoneStateEnv, login: string, origin: string): Promise<{
   setupUrl: string; expiresAt: string; status: Awaited<ReturnType<ReturnType<typeof registry>["githubAppStatus"]>>;
 }> {
-  if (!env.PLATFORM_OWNER_LOGIN || login !== env.PLATFORM_OWNER_LOGIN) throw new Error("only the Proof & State platform owner can configure the GitHub App");
+  if (!env.PLATFORM_OWNER_LOGIN || login !== env.PLATFORM_OWNER_LOGIN) throw new Error("Only the Proof & State platform owner can configure the GitHub App. For a one-off change to an unselected public repository with write access, check get_openai_credential_status and use create_objective after approval.");
   const parsedOrigin = new URL(origin);
   if (parsedOrigin.origin !== origin || parsedOrigin.protocol !== "https:") throw new Error("GitHub App setup requires the production HTTPS origin");
   const ticket = randomToken();

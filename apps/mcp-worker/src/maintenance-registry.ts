@@ -575,7 +575,7 @@ export class MaintenanceRegistry extends DurableObject<DoneStateEnv> {
       "SELECT * FROM selected_repositories WHERE owner_login = ? AND repository = ?",
       login, repository,
     ).toArray()[0];
-    if (!row) throw new Error("repository is not selected for this DoneState identity");
+    if (!row) throw new Error("Repository is not selected for this DoneState identity. Confirm the exact owner/name with the user before calling select_maintenance_repository in observe mode for discovery.");
     return repositoryRecord(row);
   }
 

@@ -194,6 +194,11 @@ describe("OAuth authorisation security policy", () => {
     expect(response.status).toBe(200);
     expect(page).toContain("Proof &amp; State");
     expect(page).toContain("Owned service live");
+    expect(page).toContain('href="https://chatgpt.com/plugins/plugin_asdk_app_6abf3b8d3cb08191b1b4e670a707e652"');
+    expect(page).toContain('OpenAI</span><span class="status-value live">Published');
+    expect(page).toContain('GitHub Marketplace</span><span class="status-value review">Review continues');
+    expect(page).toContain("public repository");
+    expect(page).toContain("model usage");
     expect(page).toContain("https://donestate.proofandstate.com/mcp");
     expect(page).toContain("Get started");
     expect(page).toContain("OpenAI");

@@ -349,7 +349,8 @@ function home(env: DoneStateEnv): Response {
         <h1 id="page-title">Give an agent an outcome. Keep the boundary.</h1>
         <p class="lede">DoneState executes authorised repository work, publishes a reviewable branch or pull request, and stops for independent verification. You keep merge authority.</p>
         <div class="actions">
-          <a class="button" href="https://proofandstate.com/docs/donestate/get-started">Get started</a>
+          <a class="button" href="https://chatgpt.com/plugins/plugin_asdk_app_6abf3b8d3cb08191b1b4e670a707e652">Open in ChatGPT</a>
+          <a class="button secondary" href="https://proofandstate.com/docs/donestate/get-started">Get started</a>
           <a class="button secondary" href="https://proofandstate.com/docs/donestate/reference/mcp-tools">Browse all tools</a>
           <a class="button secondary" href="https://proofandstate.com/donestate">Product overview</a>
         </div>
@@ -367,7 +368,7 @@ function home(env: DoneStateEnv): Response {
           </div>
           <ul class="status-list">
             <li class="status-row"><span class="status-label">Proof &amp; State</span><span class="status-value live">Available now</span></li>
-            <li class="status-row"><span class="status-label">OpenAI</span><span class="status-value review">Review continues</span></li>
+            <li class="status-row"><span class="status-label">OpenAI</span><span class="status-value live">Published</span></li>
             <li class="status-row"><span class="status-label">GitHub Marketplace</span><span class="status-value review">Review continues</span></li>
           </ul>
         </div>
@@ -380,9 +381,9 @@ function home(env: DoneStateEnv): Response {
         <p>The interface stays simple because consequence boundaries remain explicit underneath it.</p>
       </div>
       <div class="workflow">
-        <article class="step"><span class="step-index">01</span><h3>Connect</h3><p>Add the remote MCP endpoint, complete GitHub OAuth, and connect your own execution credential through the secure account settings flow.</p></article>
-        <article class="step"><span class="step-index">02</span><h3>Authorise</h3><p>Choose the repository outcome and grant only the consequence classes that objective actually needs.</p></article>
-        <article class="step"><span class="step-index">03</span><h3>Review proof</h3><p>DoneState publishes reviewable work and independent verification evidence. The repository owner decides whether anything merges.</p></article>
+        <article class="step"><span class="step-index">01</span><h3>Connect</h3><p>Open DoneState in ChatGPT or add the MCP endpoint. Connect GitHub. For coding, use the secure setup link to add your own OpenAI API key. Your API account pays for model usage.</p></article>
+        <article class="step"><span class="step-index">02</span><h3>Authorise</h3><p>Choose a public repository you can write to. Describe one change and how to check it. Approve the scope and pull request before execution.</p></article>
+        <article class="step"><span class="step-index">03</span><h3>Review proof</h3><p>Inspect the pull request and the independent verifier’s result for the same commit. A pending check is unfinished. You decide whether to merge.</p></article>
       </div>
     </section>
 

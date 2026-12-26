@@ -16,6 +16,8 @@ test("production requires exactly one existing credential secret", () => {
 test("production only deploys main after a successful read and cannot provision a replacement key", () => {
   const workflow = readFileSync(new URL("../.github/workflows/deploy-worker.yml", import.meta.url), "utf8");
   assert.match(workflow, /deploy:\n    if: github.ref == 'refs\/heads\/main'/);
+  const pkg = JSON.parse(readFileSync(new URL("../apps/mcp-worker/package.json", import.meta.url), "utf8"));
+  assert.equal(workflow.match(/wranglerVersion: (\S+)/)?.[1], pkg.devDependencies.wrangler);
   assert.doesNotMatch(workflow, /secret put|openssl rand|feat\/chatgpt-plugin/);
   assert.match(workflow, /set -euo pipefail\s+\.\/node_modules\/\.bin\/wrangler secret list --name donestate-mcp --format json \| node ..\/..\/scripts\/check-worker-key.mjs\s+- id: deploy/);
 });

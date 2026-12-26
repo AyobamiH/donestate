@@ -20,6 +20,11 @@ function extractState(page: string): string {
 }
 
 describe("GitHub App manifest setup", () => {
+  it("directs non-owners to public work without a platform setup ticket", async () => {
+    await expect(createGitHubAppSetup(testEnv, "visitor", "https://done.example"))
+      .rejects.toThrow(/platform owner.*public repository.*create_objective/);
+  });
+
   afterEach(() => {
     vi.unstubAllGlobals();
   });

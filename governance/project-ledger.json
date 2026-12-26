@@ -389,8 +389,8 @@
       "owner": "Proof & State maintainers",
       "lastUpdated": "2026-12-26",
       "staleDate": "2027-01-02",
-      "nextAction": "Continue improving the public first-job and recovery path while distribution runs alongside development. Review incoming consenting external use for independently verified usefulness, eligible repeat jobs, real offer/payment evidence and support burden; fix the largest evidenced constraint. Customer recruitment and a fixed cohort size are not development gates.",
-      "waitCondition": "Owned-domain GA is accepted under E-118. External customer evidence may arrive naturally as the product is used; no supplied customer observation currently establishes demand, retention, payment or market fit. Missing observations do not pause development.",
+      "nextAction": "Verify the published first-job path with a fresh authorised customer. Separate owner activity, permission refusals and genuine service failures in follow-up measurements.",
+      "waitCondition": "Publisher analytics through 24 December show 39 installs, 30 connections and 8 first successes in the connected funnel. A successful first call does not prove an independently verified job.",
       "reentryCondition": "Review real observations as they arrive, within seven days of first entry. Preserve channel/cohort separation, consent, independent-verifier authority and existing permission boundaries. Post-Once publishing integration is a later reconciliation, not certified by this slice.",
       "dependencies": [
         "CUST-001",
@@ -402,7 +402,8 @@
         "E-048",
         "E-119",
         "E-120",
-        "E-131"
+        "E-131",
+        "E-157"
       ]
     },
     {
@@ -452,8 +453,8 @@
       "owner": "DoneState maintainers",
       "lastUpdated": "2026-12-26",
       "staleDate": "2027-01-02",
-      "nextAction": "Retain the source ZIP checksum and check CI on the exact head. Verify independent installation before any distribution claim.",
-      "waitCondition": "Source plugin 0.3.0, publisher package 0.3.3 and approved app v1.0.0 have separate version histories. The local ZIP does not establish the uploaded package bytes.",
+      "nextAction": "Test a new authorised installation via the public directory and compare publisher metadata with the installable revision.",
+      "waitCondition": "The approved listing has four skills and 20 tools. Its 0.3.3 package is distinct from the local 0.3.0 ZIP. Do not upload an older package.",
       "reentryCondition": "Repeat archive validation after any plugin edit and verify identity in the publisher console.",
       "dependencies": [
         "MKT-001",
@@ -463,7 +464,8 @@
       "evidenceIds": [
         "E-126",
         "E-136",
-        "E-154"
+        "E-154",
+        "E-157"
       ]
     },
     {
@@ -855,8 +857,8 @@
       "owner": "Publisher owner",
       "lastUpdated": "2026-12-26",
       "staleDate": "2027-01-02",
-      "nextAction": "Check publisher MCP authorisation for the approved app. Reconnect if needed and confirm a successful daily scan. Verify public discovery through an independent account.",
-      "waitCondition": "OpenAI approved DoneState v1.0.0 on 2 November. On 1 December it reported existing tools live and daily MCP scans unable to authenticate. The current owner connection works. Directory search alone does not confirm public availability.",
+      "nextAction": "Verify the next scheduled scan and legacy transport dependencies before retiring any hostname.",
+      "waitCondition": "The publisher reports public listing, authorisation and no scan findings. A new independent install and dated daily scan are still unconfirmed.",
       "reentryCondition": "Use only asdk_app_6abf3b8d3cb08191b1b4e670a707e652. Preserve reviewer isolation and do not publish a new version without separate approval.",
       "dependencies": [],
       "evidenceIds": [
@@ -867,7 +869,8 @@
         "E-126",
         "E-136",
         "E-144",
-        "E-154"
+        "E-154",
+        "E-157"
       ]
     },
     {
@@ -3316,6 +3319,23 @@
         "status": "active",
         "nextAction": "Confirm three A5 suites and four native jobs for the same head. Compare live rules with the baseline before changing required checks. Recheck protected governance after integration.",
         "waitCondition": "GitHub refused Actions run 51871208346 for billing. Fleet commit statuses alone lack provider pinning and PR impact coverage. No waiver or bypass.",
+        "staleDate": "2027-01-02"
+      }
+    },
+    {
+      "id": "E-157",
+      "date": "2026-12-26",
+      "identity": "Reconcile the published ChatGPT route and first-use guidance",
+      "situation": "The owned homepage still reported review. The publisher shows v0.3.3 publicly listed, domain verified, authorised and no outstanding findings. The agent must preserve owner-only App configuration and explicit selection.",
+      "verification": "The authenticated owner created a controlled objective and separately discovered selected maintenance work. Neither proves new-customer acceptance. Three targeted cases failed on the old homepage and refusal messages. The deployment workflow now pins the same Wrangler as the checked Worker.",
+      "content": "Direct ChatGPT link, user-funded public first-job path, actionable owner-only and selection errors, version alignment and a deployment pin regression test.",
+      "measurement": "Publisher connected funnel, last 90 days through 24 December UTC, 39 installs, 30 connected, 8 first successes. Usage reported 354 calls across 11 users. Creation, discovery and App setup showed 100% error rates where measured. Aggregates cannot identify the causes.",
+      "outcome": "Candidate only. Preserve separate GitHub Marketplace status. Verify independent installation and operational outcomes after deployment.",
+      "accountability": {
+        "owner": "Proof & State maintainers",
+        "status": "active",
+        "nextAction": "Verify the published first-job path with a fresh authorised customer. Separate owner activity, permission refusals and genuine service failures in follow-up measurements.",
+        "waitCondition": "Publisher analytics through 24 December show 39 installs, 30 connections and 8 first successes in the connected funnel. A successful first call does not prove an independently verified job.",
         "staleDate": "2027-01-02"
       }
     }

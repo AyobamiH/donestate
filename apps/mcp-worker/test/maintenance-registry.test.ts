@@ -16,6 +16,15 @@ async function webhookSignature(secret: string, body: string): Promise<string> {
 }
 
 describe("MaintenanceRegistry", () => {
+  it("explains discovery selection without silently enrolling a repository", async () => {
+    const registry = env.MAINTENANCE_REGISTRY.getByName("first-job-selection");
+    await runInDurableObject(registry, async (instance: MaintenanceRegistry) => {
+      await expect(instance.discover("visitor", "visitor/example"))
+        .rejects.toThrow(/select_maintenance_repository.*observe/);
+    });
+    expect(await registry.listRepositories("visitor")).toEqual([]);
+  });
+
   it("stores only aggregate daily funnel counts without customer identifiers", async () => {
     const registry = env.MAINTENANCE_REGISTRY.getByName("privacy-minimal-funnel-registry");
     const now = Date.parse("2026-10-02T12:30:00Z");
