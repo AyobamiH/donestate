@@ -290,8 +290,8 @@ export class CredentialVault extends DurableObject<DoneStateEnv> {
     ownerLogin: string,
     ticketDigest: string,
     origin: string,
-    expiresAtMs: number,
-  ): void {
+    requestedExpiryMs?: number,
+  ): number {
     this.assertAccountWritable();
     this.assertOwner(ownerLogin);
     if (!/^[a-f0-9]{64}$/.test(ticketDigest)) throw new Error("setup ticket digest is invalid");
@@ -300,6 +300,8 @@ export class CredentialVault extends DurableObject<DoneStateEnv> {
       throw new Error("setup origin is invalid");
     }
     const nowMs = Date.now();
+    // Issue and redeem against the same clock. Older callers may request shorter expiry.
+    const expiresAtMs = requestedExpiryMs ?? nowMs + 600_000;
     if (!Number.isSafeInteger(expiresAtMs) || expiresAtMs <= nowMs || expiresAtMs > nowMs + 600_000) {
       throw new Error("setup ticket expiration is invalid");
     }
@@ -314,6 +316,7 @@ export class CredentialVault extends DurableObject<DoneStateEnv> {
       origin,
       expiresAtMs,
     );
+    return expiresAtMs;
   }
 
   consumeSetupTicket(ownerLogin: string, ticketDigest: string, origin: string): boolean {

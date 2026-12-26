@@ -36,6 +36,23 @@ describe("execution credential setup", () => {
     expect(replay.status).toBe(400);
   });
 
+  it("keeps a single-use link available after a prefetch or a temporary lookup miss", async () => {
+    const setup = await createCredentialSetup(env, "prefetch-user", "https://done.example");
+    const open = (headers = {}) => credentialSettingsHandler.fetch(new Request(setup.setupUrl, { headers }), env);
+    for (const headers of [{ "Sec-Purpose": "prefetch;prerender" }, { Purpose: "prefetch" }]) {
+      const preview = await open(headers);
+      expect(preview.status).toBe(204);
+      expect(preview.headers.get("Set-Cookie")).toBeNull();
+    }
+    const miss = await credentialSettingsHandler.fetch(new Request(setup.setupUrl), {
+      ...env, OAUTH_KV: { get: async () => null, delete: async () => { throw new Error("must not delete on miss"); } } as unknown as KVNamespace,
+    });
+    expect(miss.status).toBe(400);
+    expect(await miss.text()).toContain("try the same link");
+    expect((await open()).status).toBe(200);
+    expect((await open()).status).toBe(400);
+  });
+
   it("rejects a non-HTTPS production origin", async () => {
     await expect(createCredentialSetup(env, "setup-user", "http://done.example")).rejects.toThrow(
       "production HTTPS origin",
@@ -82,6 +99,7 @@ describe("execution credential setup", () => {
     const successPage = await finish.text();
 
     expect(finish.status).toBe(200);
+    expect(successPage).toContain("Return to the same chat");
     expect(successPage).toContain("OpenAI connected");
     expect(successPage).toContain("return to your MCP client");
     expect(successPage).not.toContain("return to ChatGPT");

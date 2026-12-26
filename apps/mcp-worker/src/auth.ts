@@ -204,6 +204,7 @@ async function consent(request: Request, env: AuthEnv): Promise<Response> {
 <p class="scope"><strong>Client scopes:</strong> ${scopes}</p>
 ${grant.accountControls ? "" : '<p class="hint reviewer-notice"><strong>OpenAI reviewers:</strong> use the dedicated test account form below, not Continue with GitHub.</p>'}
 ${permissions}
+${grant.accountControls ? "" : '<p>Choose the GitHub account you want to connect. It determines your DoneState access. Coding runs use the OpenAI API key linked to that account and incur charges on its API account.</p>'}
 <p class="hint"><a href="https://proofandstate.com/privacy">Privacy</a> · <a href="https://proofandstate.com/terms">Terms</a> · <a href="https://github.com/AyobamiH/donestate/issues">Support</a></p>
 <form method="post" action="/authorize"><input type="hidden" name="approval_state" value="${escapeHtml(approvalState)}"><input type="hidden" name="csrf" value="${csrf}"><div class="actions"><a class="cancel" href="/">Cancel</a><button class="approve" type="submit">Continue with GitHub</button></div></form>
 <p class="hint">${grant.accountControls ? "Sign in with the GitHub account whose DoneState service data you intend to inspect." : "Cloud Browser users: if GitHub asks you to confirm access, use your password or authenticator app. Passkeys are not supported in Cloud Browser."}</p>
@@ -227,6 +228,7 @@ async function approve(request: Request, env: AuthEnv): Promise<Response> {
   if (!grant) return new Response("Required DoneState resource and scope were not requested", { status: 400 });
   const callback = githubCallbackUrl(request, env);
   const upstream = new URL("https://github.com/login/oauth/authorize");
+  upstream.searchParams.set("prompt", "select_account");
   upstream.searchParams.set("client_id", requiredSecret(env, "GITHUB_CLIENT_ID"));
   upstream.searchParams.set("redirect_uri", callback);
   upstream.searchParams.set("scope", grant.accountControls ? "read:user" : "public_repo read:user");

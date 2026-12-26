@@ -5,7 +5,7 @@ import { createServer } from "../src/server";
 import { credentialSettingsHandler } from "../src/credential-settings";
 import { OPENAI_REVIEW_LOGIN } from "../src/review-access";
 
-async function rpc(method: string, params: unknown, login = OPENAI_REVIEW_LOGIN, scopes = ["donestate:execute"]) {
+async function rpc(method: string, params: unknown, login = OPENAI_REVIEW_LOGIN, scopes = ["donestate:execute"], reviewMode = true) {
   const handler = createMcpHandler(createServer);
   const response = await handler.fetch(new Request("https://done.example/mcp", {
     method: "POST",
@@ -14,7 +14,7 @@ async function rpc(method: string, params: unknown, login = OPENAI_REVIEW_LOGIN,
   }), { authInfo: {
     token: "test-only-oauth-token", clientId: "test-client", scopes,
     resource: new URL("https://done.example/mcp"),
-    extra: { props: { login, accessToken: "github-app-isolated-reviewer", origin: "https://done.example", reviewMode: true } },
+    extra: { props: { login, accessToken: "github-app-isolated-reviewer", origin: "https://done.example", reviewMode } },
   } });
   expect(response.status).toBe(200);
   const text = await response.text();
@@ -22,6 +22,22 @@ async function rpc(method: string, params: unknown, login = OPENAI_REVIEW_LOGIN,
 }
 
 describe("reviewer MCP regression", () => {
+  it("guides an unfunded user to secure setup without issuing or revoking a link", async () => {
+    const login = "first-use-fixture";
+    const call = (name: string) => rpc("tools/call", { name, arguments: {} }, login, ["donestate:execute"], false);
+    const link = await call("create_openai_credential_setup");
+    const result = await call("get_openai_credential_status");
+    const status = JSON.parse(result.result.content[0].text);
+    expect(status.connected).toBe(false);
+    expect(status.nextAction).toContain("create_openai_credential_setup");
+    expect(status.nextAction).toContain("never paste");
+    expect(status.nextAction).toContain("API account");
+    expect(status.setupUrl).toBeUndefined();
+    const page = await credentialSettingsHandler.fetch(new Request(link.result.structuredContent.setupUrl), env);
+    expect(page.status).toBe(200);
+    expect(await page.text()).toContain(login);
+  });
+
   it("publishes an explicit settings-link schema without accepting credentials", async () => {
     const wire = await rpc("tools/list", {});
     const tool = wire.result.tools.find((item: { name: string }) => item.name === "create_openai_credential_setup");

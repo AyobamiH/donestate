@@ -226,8 +226,12 @@ export function createServer(): McpServer {
     async (_input, context) => {
       requireExecutionScope(context);
       const identity = authProps(context);
+      const status = await credentialVault(identity.login).status(identity.login);
       return textResult({
-        ...await credentialVault(identity.login).status(identity.login),
+        ...status,
+        ...(!status.connected && !isReviewIdentity(identity.login) ? {
+          nextAction: "For coding, offer create_openai_credential_setup. OpenAI charges the API account linked to your key. Enter it only on the secure settings page, never paste it into chat. If a link was already issued, use the latest one within 10 minutes. Recheck status before resuming the original request.",
+        } : {}),
         billingOwner: isReviewIdentity(identity.login) ? "publisher_review_demo" : "authenticated_user",
       });
     },
@@ -237,7 +241,7 @@ export function createServer(): McpServer {
     "create_openai_credential_setup",
     {
       title: "Open DoneState account settings",
-      description: "Use when the user asks to open DoneState account settings or manage their execution credential. Create a single-use HTTPS link that expires after 10 minutes and replaces the previous unused link for this account. The link opens the authenticated DoneState account console. The external console lets the user inspect account state and manage their execution credential, selected repositories and eligible account-data deletion. This tool creates the access link only: it does not change a credential or delete account data, accepts no passwords or API keys, and never returns a stored secret. Any credential entry happens on the HTTPS website outside ChatGPT.",
+      description: "Use when the user asks to open DoneState account settings or manage their execution credential. Create a single-use HTTPS link that expires after 10 minutes and replaces the previous unused link for this account. The link opens the authenticated DoneState account console. The external console lets the user inspect account state and manage their execution credential, selected repositories and eligible account-data deletion. This tool creates the access link only: it does not change a credential or delete account data, accepts no passwords or API keys, and never returns a stored secret. Any credential entry happens on the HTTPS website outside ChatGPT. Show setupUrl as a clickable private link with its expiry. Do not fetch it or issue a replacement unless requested. After setup, recheck get_openai_credential_status and resume the original request.",
       inputSchema: z.object({}).strict(),
       outputSchema: z.object({ setupUrl: z.string().url(), expiresAt: z.string().datetime() }).strict(),
       // Issuing a new link revokes the previous unused ticket; this is not additive.
@@ -424,7 +428,7 @@ export function createServer(): McpServer {
       const accountAdmission = await maintenanceRegistry().requireAccountWritable(identity.login);
       const credential = await credentialVault(identity.login).status(identity.login);
       if (!credential.connected) {
-        throw new Error("BLOCKED_CAPABILITY: connect your own OpenAI API key with create_openai_credential_setup before creating an objective");
+        throw new Error("BLOCKED_CAPABILITY: offer create_openai_credential_setup for a secure link to connect your own OpenAI API key. Your API account pays for coding. Never paste a key into chat. Recheck get_openai_credential_status before resuming");
       }
       assertRepository(input.repository);
       assertRef(input.baseRef);
