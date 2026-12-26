@@ -37,22 +37,23 @@ const decision = {state:"VERIFIED",signed:true,report:fixture.report(receipt,Dat
 const bindings = Object.fromEntries(Object.entries(fixture.env).filter(([,value]) => typeof value === "string"));
 const persist = await mkdtemp(join(tmpdir(),"donestate-readback-workerd-"));
 let runtime;
-function options(seed) {
+function options(seed, seedRecord = interrupted, persistencePath = persist, forbidSign = false) {
   const common = {modules:true,compatibilityDate:"2026-10-18",compatibilityFlags:["nodejs_compat"]};
-  return convertV4MiniflareOptions({resourcePersistencePath:persist,workers:[
+  return convertV4MiniflareOptions({resourcePersistencePath:persistencePath,workers:[
     {name:"caller",...common,serviceBindings:{DS:{name:"donestate",entrypoint:"ReleaseRecovery"}},
       script:`export default {async fetch(_request,env){return Response.json(await env.DS.status());}};`},
     {name:"donestate",...common,script:bundle.outputFiles[0].text,
       durableObjects:{RUNS:{className:"ReleaseRun",useSQLite:true}},
-      bindings:{...bindings,TEST_SEED_ENABLED:seed,TEST_RECORD:seed ? interrupted : null},
+      bindings:{...bindings,TEST_SEED_ENABLED:seed,TEST_RECORD:seed ? seedRecord : null},
       serviceBindings:{AGENTPROOF_READBACK:{name:"approval",entrypoint:"ReleaseRecovery"},
         AGENTPROOF_RECEIPTS:{name:"receipt",entrypoint:"ReleaseRecovery"},
         OPSTRUTH_RELEASE:{name:"opstruth",entrypoint:"ReleaseRecovery"}}},
     {name:"approval",...common,bindings:{PACKET:packet},script:`import {WorkerEntrypoint} from "cloudflare:workers";
       export class ReleaseRecovery extends WorkerEntrypoint {async observe(){return this.env.PACKET;}}
       export default {fetch(){return new Response(null,{status:404});}};`},
-    {name:"receipt",...common,bindings:{RECEIPT:receipt},script:`import {WorkerEntrypoint} from "cloudflare:workers";
-      export class ReleaseRecovery extends WorkerEntrypoint {async sign(){return {state:"signed",receipt:this.env.RECEIPT};}}
+    {name:"receipt",...common,bindings:{RECEIPT:receipt,FORBID_SIGN:forbidSign},script:`import {WorkerEntrypoint} from "cloudflare:workers";
+      export class ReleaseRecovery extends WorkerEntrypoint {async sign(){if(this.env.FORBID_SIGN) throw new Error("sign must not be replayed");return {state:"signed",receipt:this.env.RECEIPT};}
+        async readReceipt(){return {state:"signed",receipt:this.env.RECEIPT};}}
       export default {fetch(){return new Response(null,{status:404});}};`},
     {name:"opstruth",...common,bindings:{DECISION:decision},script:`import {WorkerEntrypoint} from "cloudflare:workers";
       export class ReleaseRecovery extends WorkerEntrypoint {async verify(){return this.env.DECISION;}}
@@ -93,6 +94,33 @@ try {
   console.log(JSON.stringify({runtime:"workerd",persistedSQLiteRestart:true,nativeAlarmStages:3,
     namedBindings:true,status:terminal.status,originalCompletionPreserved:true,
     publicRecoveryRouteStatus:denial.status,publicationRequests:0}));
+  // A fresh SQLite store starts with an interrupted signing claim. It must use
+  // the read-only private RPC after restart, never the mutating signer method.
+  await runtime.dispose();
+  const ambiguity = structuredClone(interrupted);
+  ambiguity.readbackRecovery.stage = "SIGN";
+  ambiguity.readbackRecovery.execution = {request:fixture.request,completion:fixture.completion,
+    publicationResponse:fixture.publicationResponse};
+  ambiguity.readbackRecovery.observation = packet.observation;
+  ambiguity.readbackRecovery.observationHistory = [packet.observation];
+  const settings = options(true,ambiguity,persist+"-sign",true);
+  runtime = new Miniflare(settings);
+  worker = await runtime.getWorker("donestate");
+  await worker.fetch("http://donestate/__test/seed");
+  await worker.fetch("http://donestate/__test/arm");
+  const reconciliationDeadline = Date.now()+15000;
+  do {
+    terminal = await (await runtime.dispatchFetch("http://caller/")).json();
+    if (terminal.readbackRecovery?.state === "COMPLETED") break;
+    assert.notEqual(terminal.readbackRecovery?.state,"BLOCKED",JSON.stringify(terminal.readbackRecovery?.lastError));
+    await new Promise(resolve => setTimeout(resolve,100));
+  } while (Date.now() < reconciliationDeadline);
+  assert.equal(terminal.status,"VERIFIED");
+  assert.equal(terminal.readbackRecovery.attempts,3);
+  assert.deepEqual(terminal.receipt,receipt);
+  console.log(JSON.stringify({runtime:"workerd",interruptedSignerReconciled:true,
+    signingReplayed:false,privateReadReceiptRpc:true,status:terminal.status}));
 } finally {
   await runtime?.dispose();await rm(persist,{recursive:true,force:true});
+  await rm(persist+"-sign",{recursive:true,force:true});
 }

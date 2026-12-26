@@ -7,7 +7,7 @@ export function validateGovernanceImpact(changed) {
   const impactful = changed.filter((file) =>
     file !== generatedState &&
     (
-      /^(src|apps|plugins|schemas|scripts|services|test|evidence)\//.test(file) ||
+      /^(src|apps|plugins|schemas|scripts|services|ci|test|evidence)\//.test(file) ||
       /^\.github\/(workflows|ISSUE_TEMPLATE)\//.test(file) ||
       /^(README|SECURITY|CHANGELOG|CONTRIBUTING|AGENTS)\.md$/.test(file) ||
       /^docs\//.test(file) ||

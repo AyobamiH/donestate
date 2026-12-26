@@ -60,7 +60,11 @@ const ns=(storage,env,Class)=>({idFromName:name=>name,get:name=>{
  assert.equal(name,subject.repositoryId+":"+subject.releaseId);
  return {fetch:request=>new Class({storage},env).fetch(request)};}});
 a.RELEASE_LEDGER=ns(aStorage,a,ReleaseFence);s.RECEIPT_LEDGER=ns(sStorage,s,ReleaseReceiptLedger);
-f.handlers.observe=input=>recoveryRpc(a,"observe",input);f.handlers.sign=input=>recoveryRpc(s,"sign",input);
+let signingCalls=0,reconciliationReads=0;
+f.handlers.observe=input=>recoveryRpc(a,"observe",input);
+f.handlers.sign=async input=>{signingCalls++;await recoveryRpc(s,"sign",input);
+ throw new Error("synthetic response lost after the real signer ledger committed");};
+f.handlers.readReceipt=input=>{reconciliationReads++;return recoveryRpc(s,"receipt",input);};
 f.handlers.verify=input=>evaluateRecovery(input,ot,f.now);
 const actualFetch=globalThis.fetch,ActualDate=globalThis.Date,calls=[];let outage=true;
 globalThis.Date=class extends ActualDate{constructor(...args){super(...(args.length?args:[f.now]));}static now(){return f.now;}};
@@ -92,6 +96,7 @@ try{
  }
  assert.equal(state.status,"VERIFIED",JSON.stringify(state.readbackRecovery.lastError));
  assert.equal(state.readbackRecovery.state,"COMPLETED");
+ assert.equal(signingCalls,1);assert.equal(reconciliationReads,1);
  assert.deepEqual(aStorage.kv.get("release"),original);
  assert.equal(state.receipt.payload.attemptedAt,f.completion.attemptedAt);
  assert.equal(state.receipt.payload.verifiedAt,f.completion.verifiedAt);
@@ -106,5 +111,5 @@ try{
   observedAt:new ActualDate().toISOString(),fixtureClock:new ActualDate(f.now).toISOString(),
   outcome:state.status,outageReason,reconstructedBetweenStages:true,
   completionPreserved:true,additionalPublicationRequests:0,providerGetCount:calls.length,
-  alarmAttempts:state.readbackRecovery.attempts,terminalDuplicateNoOp:true,sourceHashes},null,2));
+  alarmAttempts:state.readbackRecovery.attempts,signingCalls,reconciliationReads,signerResponseLost:true,terminalDuplicateNoOp:true,sourceHashes},null,2));
 }finally{globalThis.fetch=actualFetch;globalThis.Date=ActualDate;}

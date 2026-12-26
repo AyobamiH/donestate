@@ -12,7 +12,7 @@ const LEASE_MS = 90000;
 const RETRYABLE = new Set(["public_readback_unavailable","public_readback_transport_unavailable",
   "readback_provider_unavailable","provider_read_unavailable","provider_not_available","recovery_service_unavailable",
   "readback_observation_expired","readback_expired","handoff_expired",
-  "recovery_service_timeout","recovery_readback_expired_or_future"]);
+  "recovery_service_timeout","recovery_readback_expired_or_future","recovery_receipt_not_observed"]);
 const REFRESH_REQUIRED = new Set(["readback_observation_expired","readback_expired","handoff_expired",
   "recovery_readback_expired_or_future"]);
 const iso = now => new Date(now).toISOString();
@@ -85,7 +85,7 @@ export class ReadbackRecovery {
       const recovery = {schema:"donestate.release-readback-recovery.v1",state:"SCHEDULED",stage:"OBSERVE",
         policyDigest:configured.policyDigest,completionDigest:configured.completionDigest,
         attempts:0,failures:0,startedAt:iso(now),deadlineAt:iso(now+configured.maxDurationMs),
-        nextWakeAt:iso(now),lease:null,lastError:null,execution:null,observation:null,observationHistory:[]};
+        nextWakeAt:iso(now),lease:null,lastError:null,signIntent:null,execution:null,observation:null,observationHistory:[]};
       return this.put({...current,readbackRecovery:recovery,
         audit:event(current,"begin_published_readback_recovery",{
           policyDigest:configured.policyDigest,completionDigest:configured.completionDigest,
@@ -112,13 +112,20 @@ export class ReadbackRecovery {
       if (!recovery || TERMINAL.has(current.status) || ["BLOCKED","COMPLETED"].includes(recovery.state)) return null;
       if (timestamp(recovery.nextWakeAt) > now) return null;
       if (timestamp(recovery.deadlineAt) <= now || recovery.attempts >= configured.maxAttempts) return null;
-      let stage = recovery.stage;
+      // A persisted signing claim may have escaped the isolate, even without a response.
+      const signMayHaveRun = !!recovery.signIntent ||
+        (recovery.stage === "SIGN" && (recovery.state === "RUNNING" || recovery.lastError));
+      let stage = recovery.stage === "SIGN" && signMayHaveRun ? "RECONCILE_SIGN" : recovery.stage;
       if (stage !== "OBSERVE" && (!recovery.observation ||
         timestamp(recovery.observation.expiresAt) <= now+CALL_TIMEOUT_MS+5000)) stage = "OBSERVE";
-      demand(["OBSERVE","SIGN","VERIFY"].includes(stage),"recovery_stage_invalid",409);
+      demand(["OBSERVE","SIGN","RECONCILE_SIGN","VERIFY"].includes(stage),"recovery_stage_invalid",409);
       const lease = {token:randomUUID(),expiresAt:iso(now+LEASE_MS)};
+      const signIntent = recovery.signIntent ?? ((stage === "SIGN" || signMayHaveRun) ? {
+        state:"ATTEMPT_RECORDED",at:iso(now),
+        requestDigest:digest(recovery.execution.request),completionDigest:digest(recovery.execution.completion),
+      } : null);
       return this.put({...current,readbackRecovery:{...recovery,state:"RUNNING",stage,
-        attempts:recovery.attempts+1,lease,nextWakeAt:lease.expiresAt},
+        attempts:recovery.attempts+1,lease,signIntent,nextWakeAt:lease.expiresAt},
         audit:event(current,"attempt_published_readback_recovery",{
           stage,attempt:recovery.attempts+1,nextWakeAt:lease.expiresAt},now)});
     });
@@ -160,7 +167,7 @@ export class ReadbackRecovery {
     const handoff = current.receipt ? await this.freshHandoff(current,current.receipt,result,now) : null;
     return this.finish(claim,{recovery:{execution,observation:result.observation,
       observationHistory:[...current.readbackRecovery.observationHistory,result.observation],
-      stage:current.receipt ? "VERIFY" : "SIGN"},run:handoff ? {
+      stage:current.receipt ? "VERIFY" : current.readbackRecovery.signIntent ? "RECONCILE_SIGN" : "SIGN"},run:handoff ? {
         handoff,handoffHistory:[...current.handoffHistory,handoff]} : {}},"record_fresh_release_readback",{
       completionDigest:digest(result.completion),observationDigest:digest(result.observation),
       handoffDigest:handoff ? digest(handoff) : null},this.clock());
@@ -173,13 +180,31 @@ export class ReadbackRecovery {
     const result = await boundedCall(() => this.env.AGENTPROOF_RECEIPTS.sign({request,completion,observation}));
     exact(result,["state","receipt"]);
     demand(result.state === "signed","recovery_receipt_missing",409);
-    const now = this.clock(), current = this.bound();
-    const outcome = verifyRecoveryReceipt(result.receipt,current,this.env,evidence,now);
-    const handoff = await this.freshHandoff(current,result.receipt,evidence,now);
-    return this.finish(claim,{run:{receipt:result.receipt,handoff,
+    return this.acceptReceipt(claim,result.receipt,evidence);
+  }
+  async reconcileSign(claim) {
+    const evidence = {...claim.readbackRecovery.execution,observation:claim.readbackRecovery.observation};
+    verifyReadbackEvidence(evidence,this.bound(),this.env,this.clock());
+    demand(typeof this.env.AGENTPROOF_RECEIPTS?.readReceipt === "function","recovery_binding_missing",503);
+    const {request,completion} = evidence;
+    const result = await boundedCall(() => this.env.AGENTPROOF_RECEIPTS.readReceipt({request,completion}));
+    exact(result,["state","receipt"]);
+    if (result.state === "absent") {
+      demand(result.receipt === null,"recovery_response_invalid",409);
+      // Absence does not prove the first call cannot still commit. Only look again.
+      throw new Refusal("recovery_receipt_not_observed",503);
+    }
+    demand(result.state === "signed","recovery_receipt_missing",409);
+    return this.acceptReceipt(claim,result.receipt,evidence);
+  }
+  async acceptReceipt(claim,receipt,evidence) {
+    const now = this.clock(), current = this.bound(), {observation} = evidence;
+    const outcome = verifyRecoveryReceipt(receipt,current,this.env,evidence,now);
+    const handoff = await this.freshHandoff(current,receipt,evidence,now);
+    return this.finish(claim,{run:{receipt,handoff,
       handoffHistory:[...current.handoffHistory,handoff],outcome,status:"AWAITING_INDEPENDENT_VERIFICATION"},
       recovery:{stage:"VERIFY"}},"accept_recovered_receipt_and_issue_handoff",{
-      receiptPayloadDigest:result.receipt.proof.payloadDigest,handoffDigest:digest(handoff),
+      receiptPayloadDigest:receipt.proof.payloadDigest,handoffDigest:digest(handoff),
       observationDigest:digest(observation)},this.clock());
   }
   async verify(claim) {
@@ -216,7 +241,7 @@ export class ReadbackRecovery {
     const delay = REFRESH_REQUIRED.has(code) ? 1000 : Math.min(3600000,60000*2**Math.min(failures-1,6));
     const next = Math.min(now+delay,timestamp(recovery.deadlineAt));
     return this.finish(claim,{recovery:{failures,nextWakeAt:iso(next),
-      stage:REFRESH_REQUIRED.has(code) ? "OBSERVE" : recovery.stage,
+      stage:REFRESH_REQUIRED.has(code) ? "OBSERVE" : recovery.signIntent && !current.receipt ? "RECONCILE_SIGN" : recovery.stage,
       lastError:{reasonCode:code,stage:recovery.stage,at:iso(now),...(diagnostic ? {diagnostic} : {})}}},
       "retry_published_readback_recovery",{reasonCode:code,stage:recovery.stage,
         attempt:recovery.attempts,nextWakeAt:iso(next),...(diagnostic ? {diagnostic} : {})},now);
@@ -236,7 +261,7 @@ export class ReadbackRecovery {
       // Persist the next wakeup before any RPC. A killed isolate leaves a recoverable lease.
       await this.schedule(claim);
       const result = await ({OBSERVE:() => this.observe(claim),SIGN:() => this.sign(claim),
-        VERIFY:() => this.verify(claim)})[claim.readbackRecovery.stage]();
+        RECONCILE_SIGN:() => this.reconcileSign(claim),VERIFY:() => this.verify(claim)})[claim.readbackRecovery.stage]();
       return this.schedule(result);
     } catch (error) {
       const code = reason(error), now = this.clock();

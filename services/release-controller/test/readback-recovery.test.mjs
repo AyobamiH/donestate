@@ -78,7 +78,8 @@ test("crash after durable lease and lost signer response preserve receipt identi
   f.recovery = f.restart();
   const terminal = await finish(f);
   assert.equal(terminal.status,"VERIFIED");assert.deepEqual(terminal.receipt,persistedReceipt);
-  assert.equal(f.calls.filter(call => call.method === "sign").length,2);
+  assert.equal(f.calls.filter(call => call.method === "sign").length,1);
+  assert.equal(f.calls.filter(call => call.method === "readReceipt").length,1);
   assert.deepEqual(terminal.readbackRecovery.execution.completion,f.completion);
 });
 
@@ -249,4 +250,61 @@ test("bootstrap repairs an interruption between persisting a pending stage and s
   f.storage.setAlarm = real;
   await f.restart().arm();assert.equal(await f.storage.getAlarm(),f.now);
   assert.equal(f.calls.length,0);
+});
+
+
+test("sign timeout reconciles the persisted receipt and never repeats signing", async t => {
+  const f = await recoveryFixture();
+  await f.recovery.arm(); await tick(f);
+  t.mock.timers.enable({apis:["setTimeout"]});
+  f.handlers.sign = () => new Promise(() => {});
+  const pending = tick(f);
+  for (let i=0;i<20 && !f.calls.some(call => call.method === "sign");i++) await Promise.resolve();
+  assert.equal(f.calls.filter(call => call.method === "sign").length,1);
+  assert.equal(f.recovery.get().readbackRecovery.signIntent.state,"ATTEMPT_RECORDED");
+  f.now += 75000; t.mock.timers.tick(75000); await pending;
+  assert.equal(f.recovery.get().readbackRecovery.stage,"RECONCILE_SIGN");
+  const terminal = await finish(f);
+  assert.equal(terminal.status,"VERIFIED");
+  assert.equal(f.calls.filter(call => call.method === "sign").length,1);
+  assert.equal(f.calls.filter(call => call.method === "readReceipt").length,1); audit(terminal);
+});
+
+test("interrupted signing lease only reconciles, including when absence persists beyond observation expiry", async () => {
+  const f = await recoveryFixture({maxAttempts:8});
+  await f.recovery.arm(); await tick(f);
+  f.now = Date.parse(f.recovery.get().readbackRecovery.nextWakeAt);
+  const attempted = f.recovery.claim(f.now);
+  assert.equal(attempted.readbackRecovery.stage,"SIGN");
+  assert.equal(attempted.readbackRecovery.signIntent.completionDigest,digest(f.completion));
+  f.now += 301000;
+  f.recovery = f.restart();
+  const stopped = await finish(f);
+  assert.equal(stopped.readbackRecovery.state,"BLOCKED");
+  assert.equal(stopped.readbackRecovery.lastError.reasonCode,"recovery_retry_budget_exhausted");
+  assert.equal(stopped.status,"AUTHORISED");assert.equal(stopped.receipt,null);
+  assert.equal(f.calls.filter(call => call.method === "sign").length,0);
+  assert(f.calls.filter(call => call.method === "readReceipt").length>0);
+  assert(f.calls.filter(call => call.method === "observe").length>1);audit(stopped);
+});
+
+test("legacy interrupted signing records cannot replay the mutating call", async () => {
+  const f = await recoveryFixture({maxAttempts:5});await f.recovery.arm();await tick(f);
+  const current = f.recovery.get();
+  f.storage.kv.put("run",{...current,readbackRecovery:{...current.readbackRecovery,
+    signIntent:undefined,state:"RUNNING",stage:"SIGN",lease:{token:"old-lease",expiresAt:new Date(f.now).toISOString()},nextWakeAt:new Date(f.now).toISOString()}});
+  const stopped = await finish(f);
+  assert.equal(stopped.readbackRecovery.state,"BLOCKED");
+  assert.equal(f.calls.filter(call => call.method === "sign").length,0);
+  assert(f.calls.some(call => call.method === "readReceipt"));
+});
+
+test("reconciliation rejects substituted receipt evidence without another signer call", async () => {
+  const f = await recoveryFixture();await f.recovery.arm();await tick(f);
+  f.handlers.sign = () => {throw new Error("lost response");};await tick(f);
+  f.handlers.readReceipt = (_input,receipt) => ({state:"signed",receipt:{...receipt,
+    proof:{...receipt.proof,payloadDigest:"f".repeat(64)}}});
+  const stopped = await finish(f);
+  assert.equal(stopped.readbackRecovery.state,"BLOCKED");assert.equal(stopped.status,"AUTHORISED");
+  assert.equal(f.calls.filter(call => call.method === "sign").length,1);assert.equal(stopped.receipt,null);
 });

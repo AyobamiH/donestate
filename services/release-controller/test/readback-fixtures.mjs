@@ -87,6 +87,10 @@ export async function recoveryFixture({ageMs = 172800000, maxAttempts = 96, subj
     calls.push({role:"receipt",method:"sign",input});
     signedReceipt ??= receipt();
     return handlers.sign ? handlers.sign(input,signedReceipt) : {state:"signed",receipt:signedReceipt};
+  },readReceipt:async input => {
+    calls.push({role:"receipt",method:"readReceipt",input});
+    return handlers.readReceipt ? handlers.readReceipt(input,signedReceipt) :
+      signedReceipt ? {state:"signed",receipt:signedReceipt} : {state:"absent",receipt:null};
   }};
   env.OPSTRUTH_RELEASE = {verify:async input => {
     calls.push({role:"opstruth",method:"verify",input});

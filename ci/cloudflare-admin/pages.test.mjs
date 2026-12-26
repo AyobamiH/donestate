@@ -148,7 +148,7 @@ test('successful deployments remain ineligible for explicit retry', async t => {
   deployment.is_skipped = false;
   deployment.latest_stage = { name: 'deploy', status: 'success', ended_on: observedAt };
   const { report, writes } = await fixture(t, 'retry', { deployment });
-  assert.equal(report.error.code, 'RETRY_REQUIRES_VERIFIED_FAILURE_OR_SKIP');
+  assert.equal(report.error.code, 'RETRY_REQUIRES_VERIFIED_FAILURE_CANCEL_OR_SKIP');
   assert.equal(writes.length, 0);
 });
 
@@ -166,7 +166,7 @@ test('failure without settlement timestamp cannot be retried', async t => {
   deployment.is_skipped = false;
   deployment.latest_stage = { name: 'build', status: 'failure', ended_on: null };
   const { report, writes } = await fixture(t, 'retry', { deployment });
-  assert.equal(report.error.code, 'RETRY_REQUIRES_VERIFIED_FAILURE_OR_SKIP');
+  assert.equal(report.error.code, 'RETRY_REQUIRES_VERIFIED_FAILURE_CANCEL_OR_SKIP');
   assert.equal(writes.length, 0);
 });
 test('skipped deployment from another source cannot be retried', async t => {
@@ -175,4 +175,42 @@ test('skipped deployment from another source cannot be retried', async t => {
   const { report, writes } = await fixture(t, 'retry', { deployment });
   assert.equal(report.error.code, 'DEPLOYMENT_SOURCE_SHA_OR_BRANCH_MISMATCH');
   assert.equal(writes.length, 0);
+});
+
+
+function canceledDeployment(ended = observedAt) {
+  const value = skippedDeployment(); value.is_skipped = false;
+  value.latest_stage = { name: 'build', status: 'canceled', ended_on: ended };
+  value.stages[3] = value.latest_stage;
+  return value;
+}
+test('canceled status is explicit and does not require nonexistent logs', async t => {
+  const { report, calls, writes } = await fixture(t, 'status', { deployment: canceledDeployment() });
+  assert.equal(report.outcome, 'BUILD_CANCELED');assert.equal(report.receipt, undefined);
+  assert.equal(report.logs, undefined);assert.equal(calls.length, 2);assert.equal(writes.length, 0);
+});
+test('ordinary trigger refuses cancellation instead of claiming a usable deployment', async t => {
+  const { report, writes } = await fixture(t, 'trigger', { deployment: canceledDeployment() });
+  assert.equal(report.outcome, 'BLOCKED');
+  assert.equal(report.error.code, 'EXPLICIT_RETRY_REQUIRED_AFTER_CANCELED_DEPLOYMENT');
+  assert.equal(writes.length, 0);
+});
+test('settled canceled deployment permits exactly one explicit source-checked retry', async t => {
+  const { report, writes } = await fixture(t, 'retry', { deployment: canceledDeployment() });
+  assert.equal(report.outcome, 'BUILD_REQUESTED_SOURCE_READ_BACK');
+  assert.equal(report.retryReason, 'terminal-canceled');assert.equal(writes.length, 1);
+});
+test('unsettled or contradictory cancellation cannot be retried', async t => {
+  const unsettled = await fixture(t, 'retry', { deployment: canceledDeployment(null) });
+  assert.equal(unsettled.report.error.code, 'RETRY_REQUIRES_VERIFIED_FAILURE_CANCEL_OR_SKIP');
+  assert.equal(unsettled.writes.length, 0);
+  const contradictory = canceledDeployment();contradictory.stages[2].status = 'active';
+  const active = await fixture(t, 'retry', { deployment: contradictory });
+  assert.equal(active.report.error.code, 'EXISTING_BUILD_STILL_IN_PROGRESS');assert.equal(active.writes.length, 0);
+});
+test('canceled retry still enforces capacity and exact current source', async t => {
+  const noCapacity = await fixture(t, 'retry', { deployment: canceledDeployment(), options: { 'capacity-evidence': undefined } });
+  assert.equal(noCapacity.report.error.code, 'ABSOLUTE_EXTERNAL_FILE_REQUIRED');assert.equal(noCapacity.writes.length, 0);
+  const moved = await fixture(t, 'retry', { deployment: canceledDeployment(), branchHead: 'a'.repeat(40) });
+  assert.equal(moved.report.error.code, 'CURRENT_GITHUB_BRANCH_HEAD_MISMATCH');assert.equal(moved.writes.length, 0);
 });

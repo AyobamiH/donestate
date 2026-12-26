@@ -28,3 +28,12 @@ test("existing source and workflow coupling remains enforced", () => {
   }
   assert.equal(validateGovernanceImpact([]), 0);
 });
+
+
+test("native runner and administrator changes require canonical evidence and generated state", () => {
+  for (const path of ["ci/cloudflare/run.mjs", "ci/cloudflare/manifest.json", "ci/cloudflare-admin/pages.mjs", "ci/cloudflare-admin/pages.test.mjs"]) {
+    assert.throws(() => validateGovernanceImpact([path]), /ledger must change/);
+    assert.throws(() => validateGovernanceImpact([path, ledger]), /governance:render/);
+    assert.equal(validateGovernanceImpact([path, ledger, state]), 1);
+  }
+});

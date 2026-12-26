@@ -6,9 +6,11 @@ The canonical recovery order, owners, wait conditions, stale dates, and Evidence
 
 ## Release recovery checkpoint — 21 October 2026
 
-<!-- Current release recovery evidence: E-143 -->
+<!-- Current release recovery evidence: E-145 -->
 
 Release acceptance: **PENDING**.
+
+**26 December 2026.** [E-145](evidence/agentproof-reconciliation-20261226.json) preserves the original publication. The interrupted signer fixture reconciled through a read-only RPC. Keep publication disabled. Signed integration, protected checks and a production receipt with an independent decision remain outstanding.
 
 **21 October native CI:** [E-143's current checkpoint](evidence/agentproof-native-ci-partial-checkpoint-20261021.json) records successful exact-head Cloudflare Linux builds and Codex source reviews for AgentProof and OpsTruth. Fresh Account Read entitlements supported three explicit builds under a fixed-plan, one-build bound; remaining monthly quota is not measured. DoneState passed its core Node 22/24 jobs, then failed the hosted-plugin audit. Compatible dependency updates and enforced MCP body/input limits now pass local full checks, audit and deployment dry run; the final DoneState native build and review remain pending. Required-check policy is unchanged, real macOS remains separate, and release acceptance remains pending.
 
