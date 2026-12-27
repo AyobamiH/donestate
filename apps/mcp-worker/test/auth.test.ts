@@ -477,3 +477,8 @@ describe("OAuth authorisation security policy", () => {
     expect(await response.text()).toBe("Authorization failed");
   });
 });
+
+it("supports the fail-closed redirect mode in the native Worker before GitHub sign-in", () => {
+  const request = new Request("https://api.github.com/user", { redirect: "error" });
+  expect(request.redirect).toBe("error");
+});
