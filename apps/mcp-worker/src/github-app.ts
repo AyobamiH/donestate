@@ -95,9 +95,10 @@ export async function createGitHubAppJwt(credentials: GitHubAppCredentials, nowS
   return `${input}.${base64Url(new Uint8Array(signature))}`;
 }
 
-async function appRequest<T>(jwt: string, path: string, init: RequestInit = {}): Promise<T> {
+export async function appRequest<T>(jwt: string, path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(`${GITHUB_API}${path}`, {
     ...init,
+    redirect: "error",
     headers: {
       Accept: "application/vnd.github+json",
       Authorization: `Bearer ${jwt}`,
@@ -115,7 +116,9 @@ async function appRequest<T>(jwt: string, path: string, init: RequestInit = {}):
 
 export async function repositoryInstallationId(credentials: GitHubAppCredentials, repository: string): Promise<number> {
   const jwt = await createGitHubAppJwt(credentials);
-  const result = await appRequest<{ id: number }>(jwt, `/repos/${repository}/installation`);
+  const result = await appRequest<{ id: number; app_id: number; repository_selection: string; suspended_at: string | null; account: { type: string; login: string } }>(jwt, `/repos/${repository}/installation`);
+  if (result.app_id !== credentials.appId || result.repository_selection !== "selected" || result.suspended_at !== null ||
+      result.account?.type !== "User" || result.account.login !== repository.split("/")[0]) throw Error("Selected personal installation required");
   if (!Number.isSafeInteger(result.id) || result.id < 1) throw new Error("GitHub App installation id is invalid");
   return result.id;
 }
@@ -125,28 +128,35 @@ export async function createInstallationToken(
   installationId: number,
   mode: "read" | "pr_only",
   repository: string,
+  customer = false,
+  repositoryId?: number,
 ): Promise<GitHubInstallationToken> {
   assertRepository(repository);
   if (!Number.isSafeInteger(installationId) || installationId < 1) throw new Error("GitHub App installation id is invalid");
   const jwt = await createGitHubAppJwt(credentials);
-  const permissions = mode === "read"
+  const permissions = customer
+    ? { metadata: "read", contents: mode === "read" ? "read" : "write", pull_requests: mode === "read" ? "read" : "write" } as const
+    : mode === "read"
     ? { actions: "read", contents: "read", issues: "read", metadata: "read", pull_requests: "read" } as const
     : { actions: "read", contents: "write", issues: "read", metadata: "read", pull_requests: "write" } as const;
   const result = await appRequest<{
     token: string;
     expires_at: string;
-    permissions?: { contents?: string; pull_requests?: string };
-    repositories?: { full_name: string }[];
+    permissions?: { metadata?: string; contents?: string; pull_requests?: string };
+    repositories?: { full_name: string; id?: number }[];
   }>(
     jwt,
     `/app/installations/${installationId}/access_tokens`,
-    { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ permissions, repositories: [repository.split("/")[1]] }) },
+    { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ permissions, ...(repositoryId ? { repository_ids: [repositoryId] } : { repositories: [repository.split("/")[1]] }) }) },
   );
   if (!result.token || !Number.isFinite(Date.parse(result.expires_at))) throw new Error("GitHub returned an invalid installation token");
   if (result.permissions?.contents !== permissions.contents
     || result.permissions?.pull_requests !== permissions.pull_requests) {
     throw new Error("GitHub did not grant the requested installation token permissions");
   }
+  if (customer && (!(Date.parse(result.expires_at) > Date.now()) || result.permissions?.metadata !== "read" ||
+      Object.keys(result.permissions ?? {}).some(k => !Object.hasOwn(permissions, k)) ||
+      (repositoryId !== undefined && result.repositories?.[0]?.id !== repositoryId))) throw Error("Invalid selected token scope");
   if (result.repositories?.length !== 1 || result.repositories[0]?.full_name?.toLowerCase() !== repository.toLowerCase()) {
     throw new Error("GitHub did not confirm the exact installation token repository scope");
   }

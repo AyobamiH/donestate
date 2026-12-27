@@ -30,21 +30,45 @@ async function call(name: string, input: unknown) {
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: input } }),
   }), { authInfo: {
     token: "test", clientId: "test-client", scopes: ["donestate:execute"], resource: new URL("https://done.example/mcp"),
-    extra: { props: { login, accessToken: "test-github", origin: "https://done.example" } },
+    extra: { props: { login, githubId: 42, origin: "https://done.example" } },
   } });
   const text = await response.text();
   return JSON.parse(text.startsWith("{") ? text : text.split("\n").find(line => line.startsWith("data: "))!.slice(6)).result;
 }
 
+const installation = {id:8,app_id:4761698,repository_selection:"selected",suspended_at:null,account:{type:"User",id:42,login}};
+const project = {id:123,full_name:repository,default_branch:"main",owner:installation.account,private:false,archived:false,disabled:false};
+async function setup() {
+  const pair = await crypto.subtle.generateKey({name:"RSASSA-PKCS1-v1_5",modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},true,["sign","verify"]);
+  const bytes = await crypto.subtle.exportKey("pkcs8",(pair as CryptoKeyPair).privateKey) as ArrayBuffer;
+  const pem = ["-----BEGIN " + "PRIVATE KEY-----",btoa(String.fromCharCode(...new Uint8Array(bytes))),"-----END PRIVATE KEY-----"].join("\n");
+  const registry = env.MAINTENANCE_REGISTRY.getByName("global");
+  await registry.configureGitHubApp("AyobamiH",{id:4761698,slug:"donestate-test",name:"Test",htmlUrl:"https://github.com/apps/donestate-test",pem,webhookSecret:"test"});
+  return registry;
+}
+function github(url:string, init:RequestInit, grant = installation, allowWrite=false) {
+  const path = url.replace("https://api.github.com","");
+  if (path === "/users/customer/installation" || path === "/repos/customer/project/installation") return Response.json(grant);
+  if (path === "/app/installations/8/access_tokens") {
+    const body = JSON.parse(String(init.body));
+    const {permissions} = body;
+    if (permissions.contents === "write") {
+      expect(allowWrite).toBe(true);
+      expect(body.repository_ids).toEqual([123]);
+    } else if (permissions.contents) expect(body.repositories).toEqual(["project"]);
+    else expect(permissions).toEqual({metadata:"read"});
+    return Response.json({permissions,token:permissions.contents ?? "metadata",expires_at:"2099-01-01T00:00:00Z",repositories:[project]});
+  }
+}
 afterEach(() => vi.unstubAllGlobals());
 describe("no-key PR", () => {
   it("guides a keyless customer from discovery to one pinned preview without writes", async () => {
     const head = "a".repeat(40), tree = "b".repeat(40), blob = "c".repeat(40);
-    const repo = { full_name: repository, default_branch: "main", owner: { type: "User", login },
-      permissions: { push: true }, private: false, archived: false, disabled: false };
+    await setup();
+    const repo = project;
     const raw = '{"total":50,"apiKey":"hidden","nested":{}}';
     const routes = new Map<string, unknown>([
-      ["/users/customer/repos?type=owner&sort=updated&per_page=30", [repo, {...repo,private:true,full_name:"customer/private"}, {...repo,archived:true,full_name:"customer/archive"}]],
+      ["/installation/repositories?per_page=100", {repositories:[repo, {...repo,private:true,full_name:"customer/private"}, {...repo,archived:true,full_name:"customer/archive"}]}],
       ["/repos/" + repository, repo],
       ["/repos/" + repository + "/git/ref/heads/main", { object: { sha: head } }],
       ["/repos/" + repository + "/git/trees/" + head, {tree:[{path:"fixtures",mode:"040000",type:"tree",sha:tree}]}],
@@ -55,6 +79,7 @@ describe("no-key PR", () => {
       ["/repos/" + repository + "/git/blobs/" + blob, {sha:blob,encoding:"base64",content:btoa(raw)}],
     ]);
     vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit) => {
+      const res = github(url,init); if (res) return res;
       expect(init.method ?? "GET").toBe("GET");
       const data = routes.get(url.replace("https://api.github.com",""));
       if (!data) throw Error("unexpected network request");
@@ -74,9 +99,29 @@ describe("no-key PR", () => {
     expect(plan).toMatchObject({modelUsage:"none",run:{state:"RECEIVED",objective:{baseHeadSha:head}}});
     expect(await env.CREDENTIAL_VAULT.getByName(login).status(login)).toMatchObject({connected:false,dailyRunsUsed:0});
     routes.set("/repos/" + repository, {...repo,private:true});
-    expect((await call("guide_first_pr",{repository})).isError).toBe(true);
+    expect(await guide({repository})).toMatchObject({status:"selection_unconfirmed"});
   });
 
+  it("rejects all, suspended, foreign, changed and revoked installations before a write", async () => {
+    const registry = await setup();
+    let grant = installation, writes = 0;
+    vi.stubGlobal("fetch", async (url:string,init:RequestInit) => {
+      if (init.body && JSON.parse(String(init.body)).permissions.contents === "write") writes++;
+      return github(url,init,grant,true) ?? Response.json(project);
+    });
+    await runInDurableObject(registry, async instance => {
+    const preview = await instance.customerAccess(login,42,repository);
+    for (const bad of [{repository_selection:"all"},{suspended_at:"today"},{app_id:1},{id:0},{account:{...installation.account,id:7}}]) {
+      grant = {...installation,...bad} as typeof installation;
+      await expect(instance.customerAccess(login,42,repository,preview.binding)).rejects.toThrow();
+    }
+    grant = installation;
+    await expect(instance.customerAccess(login,42,repository,preview.binding + "0")).rejects.toThrow();
+    expect(writes).toBe(0);
+    expect((await instance.customerAccess(login,42,repository,preview.binding)).token).toBe("write");
+    expect(writes).toBe(1);
+    });
+  });
   it("rejects unsafe choices before reading GitHub", async () => {
     const fetch = vi.fn();
     vi.stubGlobal("fetch", fetch);
@@ -86,9 +131,11 @@ describe("no-key PR", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
   it("admits a public owner without a credential, pins the base and stops before execution", async () => {
-    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+    await setup();
+    vi.stubGlobal("fetch", vi.fn(async (url: string,init:RequestInit) => {
+      const res = github(url,init); if (res) return res;
       if (String(url) === "https://api.github.com/repos/" + repository)
-        return Response.json({ default_branch: "main", permissions: { push: true }, private: false, full_name: repository, owner: { login, type: "User" } });
+        return Response.json(project);
       if (String(url).endsWith("/git/ref/heads/main")) return Response.json({ object: { sha: "a".repeat(40) } });
       throw new Error("unexpected network request");
     }));

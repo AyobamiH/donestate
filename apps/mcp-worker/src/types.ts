@@ -164,7 +164,8 @@ export interface GitHubAuthProps {
   login: string;
   name: string | null;
   email: string | null;
-  accessToken: string;
+  accessToken?: string;
+  githubId?: number;
   origin: string;
   reviewMode?: boolean;
 }

@@ -1,3 +1,4 @@
+import { selectedAccess } from "./selected-access";
 import { migrateMaintenanceRegistry } from "./maintenance-schema";
 import { assertReviewRepository, assertReviewSelection, isReviewIdentity, REVIEW_MAX_CHANGED_FILES, REVIEW_MAX_DURATION_MS } from "./review-access";
 import { DurableObject } from "cloudflare:workers";
@@ -149,6 +150,12 @@ export class MaintenanceRegistry extends DurableObject<DoneStateEnv> {
     return { appId: row.app_id, privateKeyPem: await unsealSecret(row.sealed_private_key, this.env.TOKEN_ENCRYPTION_KEY) };
   }
 
+  async customerAccess(login: string, accountId: number, repo?: string, binding?: string) {
+    if (repo && (await this.listRepositories(login)).some(r => r.repository.toLowerCase() === repo.toLowerCase()))
+      throw Error("Keep scheduled or observed repositories outside one-off PRs.");
+    return selectedAccess(await this.appCredentials(), login, accountId, repo, binding);
+  }
+
   async selectRepository(login: string, input: {
     repository: string;
     defaultBranch: string;
@@ -173,9 +180,11 @@ export class MaintenanceRegistry extends DurableObject<DoneStateEnv> {
     }
     let installationId: number | null = null;
     try {
+      if (input.repository.split("/")[0] !== (isReviewIdentity(login) ? this.env.PLATFORM_OWNER_LOGIN : login))
+        throw Error("An installation must belong to this account.");
       installationId = await repositoryInstallationId(await this.appCredentials(), input.repository);
     } catch (error) {
-      if (input.scheduleEnabled || input.autoRepair) throw error;
+      if (input.scheduleEnabled || input.autoRepair || input.mode === "pr_only") throw error;
     }
     await this.assertAccountWritable(login, accountGeneration);
     const now = new Date().toISOString();
@@ -583,14 +592,17 @@ export class MaintenanceRegistry extends DurableObject<DoneStateEnv> {
     const selected = this.repository(login, repository);
     if (!selected.installationId) throw new Error("selected repository has no GitHub App installation");
     if (mode === "pr_only" && selected.mode !== "pr_only") throw new Error("selected repository is observe-only");
-    return createInstallationToken(await this.appCredentials(), selected.installationId, mode, selected.repository);
+    const app = await this.appCredentials();
+    if (repository.split("/")[0] !== (isReviewIdentity(login) ? this.env.PLATFORM_OWNER_LOGIN : login) ||
+        await repositoryInstallationId(app, repository) !== selected.installationId) throw Error("Installation changed.");
+    return createInstallationToken(app, selected.installationId, mode, selected.repository);
   }
 
-  async discover(login: string, repository: string, fallbackToken?: string): Promise<{ repository: string; findings: MaintenanceFinding[] }> {
+  async discover(login: string, repository: string): Promise<{ repository: string; findings: MaintenanceFinding[] }> {
     const accountGeneration = await this.assertAccountWritable(login);
     const selected = this.repository(login, repository);
-    let token = fallbackToken;
-    if (selected.installationId) token = (await createInstallationToken(await this.appCredentials(), selected.installationId, "read", selected.repository)).token;
+    let token: string | undefined;
+    if (selected.installationId) token = (await this.installationToken(login, selected.repository, "read")).token;
     if (!token) throw new Error("no read credential is available for maintenance discovery");
     const candidates = await discoverMaintenanceCandidates(token, repository);
     await this.assertAccountWritable(login, accountGeneration);
@@ -646,7 +658,7 @@ export class MaintenanceRegistry extends DurableObject<DoneStateEnv> {
       throw new Error("independent OpsTruth verification is not configured");
     }
     assertFingerprint(this.env.OPSTRUTH_VERIFIER_FINGERPRINT);
-    const installation = await createInstallationToken(await this.appCredentials(), selected.installationId, "pr_only", selected.repository);
+    const installation = await this.installationToken(login, selected.repository, "pr_only");
     const baseHeadSha = await getBranchHead(installation.token, selected.repository, selected.defaultBranch);
     if (!baseHeadSha) throw new Error("selected default branch does not exist");
     const runId = crypto.randomUUID();
@@ -758,7 +770,7 @@ export class MaintenanceRegistry extends DurableObject<DoneStateEnv> {
       const selected = this.repository(ownerLogin, subject.repository);
       if (selected.mode !== "pr_only" || !selected.installationId) return false;
       const token = installationToken
-        ?? (await createInstallationToken(await this.appCredentials(), selected.installationId, "pr_only", selected.repository)).token;
+        ?? (await this.installationToken(ownerLogin, selected.repository, "pr_only")).token;
       const deletion = await deleteBranchRef(token, subject.repository, subject.headRef);
       const now = new Date().toISOString();
       this.ctx.storage.sql.exec(
@@ -799,7 +811,7 @@ export class MaintenanceRegistry extends DurableObject<DoneStateEnv> {
       ownerLogin, repository,
     ).toArray();
     if (rows.length === 0) return 0;
-    const installation = await createInstallationToken(await this.appCredentials(), selected.installationId, "pr_only", selected.repository);
+    const installation = await this.installationToken(ownerLogin, selected.repository, "pr_only");
     let retired = 0;
     for (const row of rows) {
       try {
@@ -882,6 +894,7 @@ export class MaintenanceRegistry extends DurableObject<DoneStateEnv> {
     const valid = await crypto.subtle.verify("HMAC", key, signature, new TextEncoder().encode(input.body));
     if (!valid) throw new Error("GitHub webhook signature is invalid");
     const payload = JSON.parse(input.body) as {
+      installation?: { id?: number };
       action?: string;
       repository?: { full_name?: string };
       issue?: { number?: number; title?: string; body?: string | null; html_url?: string; labels?: Array<{ name?: string }> };
@@ -904,7 +917,8 @@ export class MaintenanceRegistry extends DurableObject<DoneStateEnv> {
       const owners = this.ctx.storage.sql.exec<RepositoryRow>(
         "SELECT * FROM selected_repositories WHERE repository = ?",
         repository,
-      ).toArray();
+      ).toArray().filter(r => r.installation_id && r.installation_id === payload.installation?.id &&
+        repository.split("/")[0] === (isReviewIdentity(r.owner_login) ? this.env.PLATFORM_OWNER_LOGIN : r.owner_login));
       const candidates: MaintenanceCandidate[] = [];
       if (input.eventName === "issues" && ["opened", "labeled", "edited", "reopened"].includes(payload.action ?? "")
         && payload.issue?.labels?.some((label) => label.name === "donestate:repair")

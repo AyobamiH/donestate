@@ -124,7 +124,7 @@ describe("OAuth authorisation security policy", () => {
     env.OAUTH_PROVIDER.completeAuthorization = complete;
     vi.stubGlobal("fetch", vi.fn(async (url: string) => url.includes("access_token")
       ? Response.json({ access_token: "fixture-github-token" })
-      : Response.json({ login: "fixture-user", name: null, email: null })));
+      : Response.json({ id: 42, login: "fixture-user", name: null, email: null })));
     const callback = new URL("https://done.example/callback");
     callback.searchParams.set("state", github.searchParams.get("state")!); callback.searchParams.set("code", "fixture-code");
     expect((await authHandler.fetch(new Request(callback), env)).status).toBe(302);
@@ -139,7 +139,7 @@ describe("OAuth authorisation security policy", () => {
     env.OAUTH_PROVIDER.completeAuthorization = complete;
     vi.stubGlobal("fetch", vi.fn(async (url: string) => url.includes("access_token")
       ? Response.json({ access_token: "fixture-github-token" })
-      : Response.json({ login: "fixture-user", name: null, email: null })));
+      : Response.json({ id: 42, login: "fixture-user", name: null, email: null })));
     const callback = new URL("https://donestate.proofandstate.com/callback");
     callback.searchParams.set("state", github.searchParams.get("state")!); callback.searchParams.set("code", "fixture-code");
     expect((await authHandler.fetch(new Request(callback), env)).status).toBe(302);
@@ -269,10 +269,11 @@ describe("OAuth authorisation security policy", () => {
     const github = new URL(response.headers.get("Location")!);
     expect(github.searchParams.getAll("prompt")).toEqual(["select_account"]);
     expect(github.searchParams.has("login")).toBe(false);
-    expect(github.searchParams.get("scope")).toBe("public_repo read:user");
+    expect(github.searchParams.get("scope")).toBe("read:user");
     const page = await (await authHandler.fetch(new Request("https://done.example/authorize"), env)).text();
     expect(page).toContain("Your first pull request, without an API key");
-    expect(page).toContain("all your public repositories");
+    expect(page).toContain("Only select repositories");
+    expect(page).not.toContain("all your public repositories");
     expect(page).toContain("Choose the GitHub account");
     expect(page).toContain("OpenAI API key linked to that account");
   });

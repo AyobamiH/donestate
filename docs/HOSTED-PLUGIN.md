@@ -38,7 +38,7 @@ The reviewer OAuth path was exercised by the OpenAI Platform tool scanner after 
 | Branch | `local_read`, `local_write`, `test`, `commit`, `push`, `secret_access` |
 | Pull request | Branch authorities plus `open_pr` |
 
-The hosted public-repository OAuth path requests GitHub's `public_repo` and `read:user` scopes. Private repositories are rejected as `BLOCKED_CAPABILITY`. They require a separately designed public customer GitHub App with short-lived installation tokens before private-repository support can be enabled.
+GitHub sign-in requests only `read:user`. Reconnect older sessions for numeric account binding. Existing OAuth grants can be revoked in GitHub settings. For a first PR, install DoneState on a personal account with **Only select repositories**. The Worker checks the installation, account and repository IDs and rejects all-repository installations. Discovery uses metadata only. Preview uses a read token for one selected public repository. Execution rechecks the binding before requesting a single-repository write token. Existing maintenance selections remain separate.
 
 Remote mutations use durable intent records and provider probes. If a branch push or pull-request creation cannot be reconciled to the intended commit, the run stops at `AMBIGUOUS_EFFECT`; the mutation is not blindly replayed.
 

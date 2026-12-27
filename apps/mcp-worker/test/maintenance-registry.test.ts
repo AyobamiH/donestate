@@ -228,7 +228,7 @@ describe("MaintenanceRegistry", () => {
           owner_login, repository, default_branch, installation_id, mode, schedule_enabled, auto_repair,
           required_checks_json, created_at, updated_at
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        "operator", "owner/webhook-repository", "main", 123, "pr_only", 1, 1, JSON.stringify(["CI"]), now, now,
+        "operator", "operator/webhook-repository", "main", 123, "pr_only", 1, 1, JSON.stringify(["CI"]), now, now,
       );
 
       let releaseQueue!: () => void;
@@ -245,12 +245,12 @@ describe("MaintenanceRegistry", () => {
       try {
         const body = JSON.stringify({
           action: "edited",
-          repository: { full_name: "owner/webhook-repository" },
+          installation: { id: 123 }, repository: { full_name: "operator/webhook-repository" },
           issue: {
             number: 68,
             title: "Replacement canary",
             body: "bounded repair",
-            html_url: "https://github.com/owner/webhook-repository/issues/68",
+            html_url: "https://github.com/operator/webhook-repository/issues/68",
             labels: [{ name: "donestate:repair" }],
           },
         });
