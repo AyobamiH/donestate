@@ -389,8 +389,8 @@
       "owner": "Proof & State maintainers",
       "lastUpdated": "2026-12-27",
       "staleDate": "2027-01-02",
-      "nextAction": "The owner accepted the controlled zero-model-use PR. Review the 0.3.4 candidate for publication and verify installed guidance after release. Observe first use by a never-keyed customer organically without making it a release prerequisite.",
-      "waitCondition": "Keep both published listings unchanged pending separate approval. Refresh the independently checked release pin if OpsTruth rotates.",
+      "nextAction": "Verify protected Worker and 0.3.5 release independently, then observe an unaided customer PR with signed proof.",
+      "waitCondition": "Require protected checks, publisher declarations and directory approval. Never assume a greeting authorises a repository read or write.",
       "reentryCondition": "Review real observations as they arrive, within seven days of first entry. Preserve channel/cohort separation, consent, independent-verifier authority and existing permission boundaries. Post-Once publishing integration is a later reconciliation, not certified by this slice.",
       "dependencies": [
         "CUST-001",
@@ -407,7 +407,8 @@
         "E-158",
         "E-159",
         "E-160",
-        "E-161"
+        "E-161",
+        "E-162"
       ]
     },
     {
@@ -3408,6 +3409,23 @@
         "status": "active",
         "nextAction": "The owner accepted the controlled zero-model-use PR. Review the 0.3.4 candidate for publication and verify installed guidance after release. Observe first use by a never-keyed customer organically without making it a release prerequisite.",
         "waitCondition": "Keep both published listings unchanged pending separate approval. Refresh the independently checked release pin if OpsTruth rotates.",
+        "staleDate": "2027-01-02"
+      }
+    },
+    {
+      "id": "E-162",
+      "date": "2026-12-27",
+      "identity": "Guided first public JSON pull request",
+      "situation": "A customer opened DoneState without a task and received a generic question. Version 0.3.4 was subsequently verified publicly listed with four matching skills and 20 tools.",
+      "verification": "Onboarding #206 merged eef98aab883015cf97a3e1970bad2025d97eddf8. New test exercises a credential-free discovery session through pinned preview with mocked GitHub. Existing signed verification remains mandatory.",
+      "content": "Start with a choice, inspect only after selection, explain public repository access, confirm one correction and resume the same run through OpsTruth.",
+      "measurement": "Worker suite 250 tests passed locally. Discovery uses GET only. Preview consumed zero runs. No new production acceptance claimed.",
+      "outcome": "0.3.5 source candidate. Keep public release, protected deployment and actual customer completion separate.",
+      "accountability": {
+        "owner": "Proof & State maintainers",
+        "status": "active",
+        "nextAction": "Verify protected Worker and 0.3.5 release independently, then observe an unaided customer PR with signed proof.",
+        "waitCondition": "Require protected checks, publisher declarations and directory approval. Never assume a greeting authorises a repository read or write.",
         "staleDate": "2027-01-02"
       }
     }

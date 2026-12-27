@@ -271,6 +271,8 @@ describe("OAuth authorisation security policy", () => {
     expect(github.searchParams.has("login")).toBe(false);
     expect(github.searchParams.get("scope")).toBe("public_repo read:user");
     const page = await (await authHandler.fetch(new Request("https://done.example/authorize"), env)).text();
+    expect(page).toContain("Your first pull request, without an API key");
+    expect(page).toContain("all your public repositories");
     expect(page).toContain("Choose the GitHub account");
     expect(page).toContain("OpenAI API key linked to that account");
   });

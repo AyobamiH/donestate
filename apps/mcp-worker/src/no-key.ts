@@ -11,6 +11,11 @@ function reject(reason: string): never {
   throw new RunFailure("BLOCKED_SAFETY", "No-key JSON: " + reason);
 }
 
+export function supportedPath(path: string) {
+  return !(!path || path.length > 180 || !/^(?:data|examples|fixtures|locales)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.json$/.test(path) ||
+      /\/(?:package|package-lock|tsconfig|composer|credentials|secrets)\.json$/i.test(path));
+}
+
 type Proposal = Pick<HostedObjective, "repository" | "goal" | "publication" | "validationProfile" | "verificationRequirements" | "trustedVerifierFingerprints" | "maxChangedFiles" | "maxDurationMs">;
 export function noKeyPlan(input: Proposal, login: string, signer?: string) {
   if (!signer || input.trustedVerifierFingerprints.length !== 1 || input.trustedVerifierFingerprints[0] !== signer)
@@ -22,8 +27,7 @@ export function noKeyPlan(input: Proposal, login: string, signer?: string) {
   const match = /^No-key JSON: (\S+) (\/[a-zA-Z0-9_-]{1,64}) (.+) -> (.+)$/.exec(input.goal.trim());
   if (!match) reject(NO_KEY_GUIDE);
   const [, path, pointer, from, to] = match;
-  if (!path || path.length > 180 || !/^(?:data|examples|fixtures|locales)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.json$/.test(path) ||
-      /\/(?:package|package-lock|tsconfig|composer|credentials|secrets)\.json$/i.test(path) ||
+  if (!path || !supportedPath(path) ||
       !pointer || /^\/(?:__proto__|constructor|prototype)$/.test(pointer)) reject("unsupported file or pointer");
   function scalar(raw: string) {
     if (raw.length > 256) reject("value too long");

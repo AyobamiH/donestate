@@ -43,9 +43,9 @@ async function fixture(login: string) {
 }
 
 describe("separate authenticated account controls", () => {
-  it("preserves the canonical 20-tool inventory and keeps account tools separate", async () => {
+  it("preserves the canonical 21-tool inventory and keeps account tools separate", async () => {
     const result = await rpc(auth("execution-fixture", ["donestate:execute"], `${origin}/mcp`), "tools/list", {}, env, true);
-    expect(result.tools).toHaveLength(20);
+    expect(result.tools).toHaveLength(21);
     expect(result.tools.map((tool: { name: string }) => tool.name)).not.toContain("inspect_account");
     expect(result.tools.map((tool: { name: string }) => tool.name)).not.toContain("delete_account_data");
   });
