@@ -6,6 +6,14 @@
 
 It is deliberately not another coding model. Codex, Pi, OpenClaw or another process can be the harness. DoneState owns the parts that should not depend on model judgement: admission, authority, budgets, leases, idempotency, state transitions, audit evidence and completion semantics.
 
+## Try a first pull request without a model key
+
+Connect DoneState to GitHub and choose a public repository on your personal account outside scheduled maintenance. Pick one existing top-level string, boolean or safe integer in a small JSON file under `data/`, `examples/`, `fixtures/` or `locales/`. Adapt this example to your own file.
+
+> Preview a no-key JSON correction in my repository on main. Change the total in fixtures/invoice.json from 50 to 55. Show me the base commit, one-file limit and verification plan. Wait for my approval before starting.
+
+Check the preview shows `no_key_json_v1` and model usage `none`. If the installed guide asks for a model key, stop and request the no-key option from credential status. Approve only the intended change. Starting counts towards the daily limit and opens a PR. OpsTruth checks the changed file and value independently. This path does not run project tests or merge the PR. Broader coding tasks require separate agreement to use a funded key.
+
 ## Why it exists
 
 Most coding-agent workflows still make a person supervise tool calls or trust an agent's claim that the work is finished. DoneState changes the unit of control:
@@ -195,7 +203,7 @@ Apache-2.0.
 
 ## Distribution status · 26 December 2026
 
-OpenAI approved DoneState v1.0.0 on 2 November 2026 under app ID `asdk_app_6abf3b8d3cb08191b1b4e670a707e652`. Its 1 December notice said existing tools remained live and daily MCP scans needed reconnection. The publisher portal on 26 December shows [DoneState](https://chatgpt.com/plugins/plugin_asdk_app_6abf3b8d3cb08191b1b4e670a707e652) v0.3.3 published and listed publicly, four skills, 20 published tools, an authorised MCP server, a verified domain and no findings in the latest scan. The date of the last successful scheduled scan and first use from a new independent account remain unconfirmed. The approved app, submitted metadata and skills (0.3.3), and local plugin source (0.3.0) have separate version histories.
+OpenAI approved DoneState v1.0.0 on 2 November 2026 under app ID `asdk_app_6abf3b8d3cb08191b1b4e670a707e652`. Its 1 December notice said existing tools remained live and daily MCP scans needed reconnection. The publisher portal on 26 December shows [DoneState](https://chatgpt.com/plugins/plugin_asdk_app_6abf3b8d3cb08191b1b4e670a707e652) v0.3.3 published and listed publicly, four skills, 20 published tools, an authorised MCP server, a verified domain and no findings in the latest scan. The date of the last successful scheduled scan and first use from a new independent account remain unconfirmed. The approved app, submitted metadata and skills (0.3.3), and previous local plugin source (0.3.0) have separate version histories. On 27 December the public directory still showed 0.3.3. The local 0.3.4 candidate updates the first-use prompt and run-objective guide. It has not been published.
 
 Run `node scripts/validate-plugin.mjs` from the repository root. Linux CI builds and reads back the ZIP with Python 3. To save the same archive locally, use `python3 scripts/package-plugin.py --out donestate.zip` with a new destination. The script publishes nothing.
 
