@@ -1,6 +1,6 @@
 {
   "name": "donestate",
-  "version": "0.3.0",
+  "version": "0.3.4",
   "description": "Governed autonomous coding with durable execution and independent verification handoff.",
   "author": {
     "name": "AyobamiH",
@@ -32,7 +32,7 @@
     "privacyPolicyURL": "https://github.com/AyobamiH/donestate/blob/main/docs/PRIVACY.md",
     "termsOfServiceURL": "https://github.com/AyobamiH/donestate/blob/main/docs/TERMS.md",
     "defaultPrompt": [
-      "Implement this issue and open a verified PR.",
+      "Preview one JSON correction in my public repo without a model key.",
       "Run this repository objective autonomously.",
       "Maintain this selected repository with verified PR-only repairs.",
       "Show me the state of my DoneState run."
