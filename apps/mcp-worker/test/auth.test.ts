@@ -72,7 +72,8 @@ describe("OAuth authorisation security policy", () => {
   it("makes policy and support routes available before consent and on the public landing page", async () => {
     for (const path of ["/", "/authorize"]) {
       const page = await (await authHandler.fetch(new Request(`https://done.example${path}`), authorizationEnv())).text();
-      for (const target of ["https://proofandstate.com/privacy", "https://proofandstate.com/terms", "https://github.com/AyobamiH/donestate/issues"]) expect(page).toContain(`href="${target}"`);
+      expect(page).toContain("DoneState by Proof &amp; State");
+      for (const target of ["https://proofandstate.com/legal/privacy", "https://proofandstate.com/legal/terms", "https://github.com/AyobamiH/donestate/issues"]) expect(page).toContain(`href="${target}"`);
     }
   });
 

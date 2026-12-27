@@ -13,6 +13,10 @@ const mcp = JSON.parse(await readFile(new URL(".mcp.json", pluginRoot), "utf8"))
 const app = JSON.parse(await readFile(new URL(".app.json", pluginRoot), "utf8"));
 assert.equal(app.apps.donestate.id, "asdk_app_6abf3b8d3cb08191b1b4e670a707e652");
 assert.equal(manifest.name, "donestate");
+assert.equal(manifest.author.name, "Proof & State");
+assert.equal(manifest.interface.developerName, manifest.author.name);
+assert.equal(manifest.homepage, "https://proofandstate.com/donestate");
+assert.equal(manifest.interface.websiteURL, manifest.homepage);
 assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
 assert.equal(manifest.skills, "./skills/");
 assert.equal(manifest.mcpServers, "./.mcp.json");

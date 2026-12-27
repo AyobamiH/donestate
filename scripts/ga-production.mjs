@@ -29,7 +29,7 @@ export async function publicPreflight(fetcher = fetch) {
     }
     if (name === "landing") {
       check(body.includes("/authorize") || body.includes("/mcp"), "LANDING_ONBOARDING_PATH_MISSING");
-      for (const target of ["https://proofandstate.com/privacy", "https://proofandstate.com/terms", "https://github.com/AyobamiH/donestate/issues"]) {
+      for (const target of ["https://proofandstate.com/legal/privacy", "https://proofandstate.com/legal/terms", "https://github.com/AyobamiH/donestate/issues"]) {
         check(body.includes(`href="${target}"`), "LANDING_POLICY_OR_SUPPORT_LINK_MISSING");
       }
       probe.bodyPublished = true;
