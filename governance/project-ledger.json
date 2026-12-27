@@ -3471,8 +3471,8 @@
       "date": "2026-12-27",
       "identity": "DoneState publisher and consent consistency",
       "situation": "The live callback completed with read:user after #209. The installation required GitHub confirmation. App 4761698 still belongs to AyobamiH.",
-      "verification": "The two legacy policy URLs returned 404. The published legal routes and product homepage returned HTTP 200.",
-      "content": "Identify Proof & State in the plugin manifest and consent page. Keep repository ownership and source links accurate.",
+      "verification": "The two legacy policy URLs returned 404. The published legal routes and product homepage returned HTTP 200. GitHub confirms active AyobamiH admin membership in ProofAndState.",
+      "content": "Identify Proof & State in the plugin manifest and consent page. Keep repository ownership and source links accurate. Resolve new installation links using the authenticated GitHub App ID and current slug only when required.",
       "measurement": "Check publisher metadata and policy routes on the landing and consent pages.",
       "outcome": "Source candidate only. Transfer and customer acceptance outstanding.",
       "accountability": {

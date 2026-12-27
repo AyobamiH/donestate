@@ -1532,8 +1532,8 @@ Repository, CI, deployment, runtime, credentials, Marketplace review, directory 
 
 - **Date:** 2026-12-27
 - **Situation:** The live callback completed with read:user after #209. The installation required GitHub confirmation. App 4761698 still belongs to AyobamiH.
-- **Verification:** The two legacy policy URLs returned 404. The published legal routes and product homepage returned HTTP 200.
+- **Verification:** The two legacy policy URLs returned 404. The published legal routes and product homepage returned HTTP 200. GitHub confirms active AyobamiH admin membership in ProofAndState.
 - **Accountability:** owner=Proof & State maintainers; status=active; next=Verify the destination organisation, transfer the existing App and confirm selected access, exact fixture diff and signed OpsTruth proof.; wait=Require verified organisation control, protected release checks and customer confirmation. Keep paid execution paused.; stale=2027-01-02
 - **Outcome:** Source candidate only. Transfer and customer acceptance outstanding.
-- **Content:** Identify Proof & State in the plugin manifest and consent page. Keep repository ownership and source links accurate.
+- **Content:** Identify Proof & State in the plugin manifest and consent page. Keep repository ownership and source links accurate. Resolve new installation links using the authenticated GitHub App ID and current slug only when required.
 - **Measurement:** Check publisher metadata and policy routes on the landing and consent pages.

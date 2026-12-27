@@ -99,7 +99,8 @@ describe("no-key PR", () => {
     expect(plan).toMatchObject({modelUsage:"none",run:{state:"RECEIVED",objective:{baseHeadSha:head}}});
     expect(await env.CREDENTIAL_VAULT.getByName(login).status(login)).toMatchObject({connected:false,dailyRunsUsed:0});
     routes.set("/repos/" + repository, {...repo,private:true});
-    expect(await guide({repository})).toMatchObject({status:"selection_unconfirmed"});
+    routes.set("/app", {id: installation.app_id, slug: "donestate-renamed"});
+    expect(await guide({repository})).toMatchObject({status:"selection_unconfirmed", installUrl:"https://github.com/apps/donestate-renamed/installations/new"});
   });
 
   it("rejects all, suspended, foreign, changed and revoked installations before a write", async () => {
