@@ -8,11 +8,11 @@ It is deliberately not another coding model. Codex, Pi, OpenClaw or another proc
 
 ## Try a first pull request without a model key
 
-Connect DoneState to GitHub and choose a public repository on your personal account outside scheduled maintenance. Pick one existing top-level string, boolean or safe integer in a small JSON file under `data/`, `examples/`, `fixtures/` or `locales/`. Adapt this example to your own file.
+Open DoneState in ChatGPT and select the guided first pull request. GitHub requests public repository read and write access. Connecting alone does not authorise a change. Use your usual GitHub sign-in method.
 
-> Preview a no-key JSON correction in my repository on main. Change the total in fixtures/invoice.json from 50 to 55. Show me the base commit, one-file limit and verification plan. Wait for my approval before starting.
+Choose discovery or name a public personal repository outside scheduled maintenance. Select a small JSON file under `data/`, `examples/`, `fixtures/` or `locales/`. Choose an existing top-level string, boolean or safe integer and give the corrected value. Discovery reads public data only. It never starts an objective.
 
-Check the preview shows `no_key_json_v1` and model usage `none`. If the installed guide asks for a model key, stop and request the no-key option from credential status. Approve only the intended change. Starting counts towards the daily limit and opens a PR. OpsTruth checks the changed file and value independently. This path does not run project tests or merge the PR. Broader coding tasks require separate agreement to use a funded key.
+Review the one-file preview, base commit and limits. Starting requires separate approval and counts towards the daily limit. OpsTruth checks the value and changed file independently. Keep the run ID until the status is `VERIFIED`. This path never uses a model key, runs project scripts or merges the PR.
 
 ## Why it exists
 

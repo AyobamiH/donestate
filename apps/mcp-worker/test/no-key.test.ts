@@ -1,3 +1,4 @@
+import { guideFirstPr } from "../src/first-pr";
 import { env, runInDurableObject } from "cloudflare:test";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createMcpHandler } from "agents/mcp/server";
@@ -37,6 +38,53 @@ async function call(name: string, input: unknown) {
 
 afterEach(() => vi.unstubAllGlobals());
 describe("no-key PR", () => {
+  it("guides a keyless customer from discovery to one pinned preview without writes", async () => {
+    const head = "a".repeat(40), tree = "b".repeat(40), blob = "c".repeat(40);
+    const repo = { full_name: repository, default_branch: "main", owner: { type: "User", login },
+      permissions: { push: true }, private: false, archived: false, disabled: false };
+    const raw = '{"total":50,"apiKey":"hidden","nested":{}}';
+    const routes = new Map<string, unknown>([
+      ["/users/customer/repos?type=owner&sort=updated&per_page=30", [repo, {...repo,private:true,full_name:"customer/private"}, {...repo,archived:true,full_name:"customer/archive"}]],
+      ["/repos/" + repository, repo],
+      ["/repos/" + repository + "/git/ref/heads/main", { object: { sha: head } }],
+      ["/repos/" + repository + "/git/trees/" + head, {tree:[{path:"fixtures",mode:"040000",type:"tree",sha:tree}]}],
+      ["/repos/" + repository + "/git/trees/" + tree, {tree:[
+        {path:"invoice.json",mode:"100644",type:"blob",sha:blob,size:raw.length},
+        {path:"link.json",mode:"120000",type:"blob",sha:blob,size:raw.length},
+        {path:"secrets.json",mode:"100644",type:"blob",sha:blob,size:raw.length}]}],
+      ["/repos/" + repository + "/git/blobs/" + blob, {sha:blob,encoding:"base64",content:btoa(raw)}],
+    ]);
+    vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit) => {
+      expect(init.method ?? "GET").toBe("GET");
+      const data = routes.get(url.replace("https://api.github.com",""));
+      if (!data) throw Error("unexpected network request");
+      return Response.json(data);
+    }));
+    const status = JSON.parse((await call("get_openai_credential_status", {})).content[0].text);
+    expect(status).toMatchObject({connected:false, firstPr:expect.stringContaining("without a task")});
+    const guide = async (args: object) => JSON.parse((await call("guide_first_pr", args)).content[0].text);
+    expect((await guide({})).repositories).toEqual([repository]);
+    expect((await guide({repository})).files).toEqual([path]);
+    const result = await guide({repository,path});
+    expect(result.fields).toEqual(["total"]);
+    expect(JSON.stringify(result)).not.toContain("hidden");
+    const choice = await guide({repository,path,field:"total"});
+    expect(choice).toMatchObject({before:50, baseRef:"main", baseHeadSha:head});
+    const plan = JSON.parse((await call("create_objective", {...args,baseRef:choice.baseRef})).content[0].text);
+    expect(plan).toMatchObject({modelUsage:"none",run:{state:"RECEIVED",objective:{baseHeadSha:head}}});
+    expect(await env.CREDENTIAL_VAULT.getByName(login).status(login)).toMatchObject({connected:false,dailyRunsUsed:0});
+    routes.set("/repos/" + repository, {...repo,private:true});
+    expect((await call("guide_first_pr",{repository})).isError).toBe(true);
+  });
+
+  it("rejects unsafe choices before reading GitHub", async () => {
+    const fetch = vi.fn();
+    vi.stubGlobal("fetch", fetch);
+    for (const input of [{repository:"other/project"},{repository,path:"../secret.json"},{repository,path,field:"__proto__"},{path}])
+      expect((await call("guide_first_pr", input)).isError).toBe(true);
+    await expect(guideFirstPr("test",login,[repository],{repository})).rejects.toThrow("maintenance");
+    expect(fetch).not.toHaveBeenCalled();
+  });
   it("admits a public owner without a credential, pins the base and stops before execution", async () => {
     vi.stubGlobal("fetch", vi.fn(async (url: string) => {
       if (String(url) === "https://api.github.com/repos/" + repository)
