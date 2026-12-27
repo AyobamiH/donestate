@@ -4,7 +4,7 @@
   "name": "donestate-mcp-development",
   "main": "src/server.ts",
   "compatibility_date": "2026-08-28",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public", "fetch_redirect_error"],
   "workers_dev": true,
   "preview_urls": false,
   "routes": [],

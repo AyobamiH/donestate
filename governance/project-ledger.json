@@ -389,8 +389,8 @@
       "owner": "Proof & State maintainers",
       "lastUpdated": "2026-12-27",
       "staleDate": "2027-01-02",
-      "nextAction": "Release the protected Worker and verify selected installation through a signed, unmerged customer PR.",
-      "waitCondition": "Require protected builds, GitHub owner verification and selected-only installation. Verify directory delivery separately.",
+      "nextAction": "Verify deployed callback, selected installation, GitHub diff and signed OpsTruth proof on the isolated fixture.",
+      "waitCondition": "Require protected checks and GitHub account confirmation. Keep paid execution paused.",
       "reentryCondition": "Review real observations as they arrive, within seven days of first entry. Preserve channel/cohort separation, consent, independent-verifier authority and existing permission boundaries. Post-Once publishing integration is a later reconciliation, not certified by this slice.",
       "dependencies": [
         "CUST-001",
@@ -409,7 +409,8 @@
         "E-160",
         "E-161",
         "E-162",
-        "E-163"
+        "E-163",
+        "E-164"
       ]
     },
     {
@@ -3444,6 +3445,23 @@
         "status": "active",
         "nextAction": "Release the protected Worker and verify selected installation through a signed, unmerged customer PR.",
         "waitCondition": "Require protected builds, GitHub owner verification and selected-only installation. Verify directory delivery separately.",
+        "staleDate": "2027-01-02"
+      }
+    },
+    {
+      "id": "E-164",
+      "date": "2026-12-27",
+      "identity": "Worker redirect compatibility for profile-only sign-in",
+      "situation": "After #208, GitHub requested read:user but the production callback returned HTTP 500. The existing GitHub App is now public.",
+      "verification": "Live Worker tail reported unsupported redirect mode. A native Request regression reproduced the same exception without a credential or network access.",
+      "content": "Enable fetch_redirect_error across hosted and test configurations. Keep redirects forbidden for credential-bearing calls.",
+      "measurement": "One new regression failed before the change. Require native Worker and protected builds before rollout.",
+      "outcome": "Callback compatibility correction. Live acceptance pending.",
+      "accountability": {
+        "owner": "Proof & State maintainers",
+        "status": "active",
+        "nextAction": "Verify deployed callback, selected installation, GitHub diff and signed OpsTruth proof on the isolated fixture.",
+        "waitCondition": "Require protected checks and GitHub account confirmation. Keep paid execution paused.",
         "staleDate": "2027-01-02"
       }
     }

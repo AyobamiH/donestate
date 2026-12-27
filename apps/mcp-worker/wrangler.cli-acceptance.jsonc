@@ -3,7 +3,7 @@
   "name": "donestate-cli-acceptance",
   "main": "src/cli-acceptance-worker.ts",
   "compatibility_date": "2026-08-28",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public", "fetch_redirect_error"],
   "workers_dev": true,
   "containers": [
     {
