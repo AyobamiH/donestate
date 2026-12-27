@@ -519,6 +519,15 @@ export class RunCoordinator extends DurableObject<DoneStateEnv> {
     let retainCredentialLease = false;
     let deferred = false;
     try {
+      let githubToken = await unsealSecret(run.sealed_github_token, this.env.TOKEN_ENCRYPTION_KEY);
+      if (githubToken.startsWith("selected-v1:")) {
+        const scoped = await this.env.MAINTENANCE_REGISTRY.getByName("global").customerAccess(
+          run.owner_login, Number(githubToken.split(":")[1]), objective.repository, githubToken);
+        if (!scoped.token) throw new RunFailure("BLOCKED_CAPABILITY", "Repository selection changed. Preview again.");
+        githubToken = scoped.token;
+      } else if (objective.executionMode === "no_key_json_v1") {
+        throw new RunFailure("BLOCKED_CAPABILITY", "Preview again using the selected GitHub App installation.");
+      }
       let openaiApiKey: string;
       try {
         const ttl = Math.min(objective.maxDurationMs + 1_800_000, 10_800_000);
@@ -534,7 +543,7 @@ export class RunCoordinator extends DurableObject<DoneStateEnv> {
           error instanceof Error ? error.message : "user-funded OpenAI execution credential is unavailable",
         );
       }
-      const githubToken = await unsealSecret(run.sealed_github_token, this.env.TOKEN_ENCRYPTION_KEY);
+
       const journal: ExecutionJournal = {
         transition: async (state, eventType, detail) => this.transition(state, eventType, detail),
         currentState: () => this.runRow()?.state ?? "FAILED_SAFE",

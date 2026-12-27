@@ -196,14 +196,14 @@ async function consent(request: Request, env: AuthEnv): Promise<Response> {
   const accessPurpose = grant.accountControls ? "account controls" : "execution plane";
   const permissions = grant.accountControls
     ? `<p>GitHub will confirm your identity. This connection cannot run coding objectives or publish repository changes.</p><ul><li>Inspect your own DoneState credential status and indexed service data</li>${grant.scopes.includes("donestate:account:delete") ? "<li>Permanently delete your indexed DoneState service data only after exact login confirmation</li>" : ""}<li>Your GitHub account, repositories and external provider credentials are outside this operation</li></ul>`
-    : `<p>GitHub asks for read and write access to all your public repositories. Connecting does not approve a change. Cancel if this scope is unsuitable.</p><ul><li>Use your separately connected OpenAI API key only for model-backed runs</li><li>Run a coding agent in an isolated sandbox</li><li>Validate and commit bounded repository changes</li><li>Push or open a pull request only when granted</li><li>Stop before claiming completion until an independent verifier signs the exact snapshot</li></ul>`;
+    : `<p>Sign in with GitHub for identity only. This step grants no repository access. Then install the DoneState GitHub App and choose <strong>Only select repositories</strong>. Pick just the repository you want to use. DoneState refuses all-repository installations. Connecting does not approve a change.</p><ul><li>Use your separately connected OpenAI API key only for model-backed runs</li><li>Run a coding agent in an isolated sandbox</li><li>Validate and commit bounded repository changes</li><li>Push or open a pull request only when granted</li><li>Stop before claiming completion until an independent verifier signs the exact snapshot</li></ul>`;
   return html(`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Authorise DoneState</title>
 <style>body{font-family:system-ui,sans-serif;background:#f5f6f8;color:#15171a;margin:0}.card{max-width:620px;margin:8vh auto;background:white;padding:32px;border:1px solid #dfe3e8;border-radius:14px;box-shadow:0 10px 32px #0001}h1{margin-top:0}.scope{background:#f3f5f7;padding:12px;border-radius:8px}li{margin:.6rem 0}.actions{display:flex;gap:12px;margin-top:24px}button,a,input{font:inherit;padding:11px 18px;border-radius:8px;text-decoration:none}.approve{border:0;background:#15171a;color:white}.cancel{border:1px solid #ccd1d7;color:#15171a}.reviewer{margin-top:24px;padding-top:20px;border-top:1px solid #dfe3e8}.reviewer h2{font-size:1.1rem}.reviewer label{display:block;margin:12px 0}.reviewer input{display:block;width:100%;box-sizing:border-box;margin-top:6px;border:1px solid #aeb6c0}.hint{font-size:.9rem;color:#4b5563}</style></head>
 <body><main class="card"><h1>Authorise DoneState</h1><p><strong>${clientName}</strong> is requesting access to your DoneState ${accessPurpose}.</p>
 <p class="scope"><strong>Client scopes:</strong> ${scopes}</p>
 ${grant.accountControls ? "" : '<p class="hint reviewer-notice"><strong>OpenAI reviewers:</strong> use the dedicated test account form below, not Continue with GitHub.</p>'}
-${grant.accountControls ? "" : '<section><h2>Your first pull request, without an API key</h2><p>After connecting, open DoneState in ChatGPT. Choose a public repository you own. We can help find a small JSON correction. You choose the new value and review the change before starting. OpsTruth independently checks the resulting pull request. Nothing is merged.</p></section>'}
+${grant.accountControls ? "" : '<section><h2>Your first pull request, without an API key</h2><p>After connecting, open DoneState in ChatGPT. Choose a public repository you own from your GitHub App selection. We can help find a small JSON correction. You choose the new value and review the change before starting. OpsTruth independently checks the resulting pull request. Nothing is merged.</p></section>'}
 ${permissions}
 ${grant.accountControls ? "" : '<p>Choose the GitHub account you want to connect. Use its usual sign-in method if passwords are unavailable. No-key JSON corrections do not invoke a model. Model-backed runs use the OpenAI API key linked to that account and incur charges on its API account.</p>'}
 <p class="hint"><a href="https://proofandstate.com/privacy">Privacy</a> · <a href="https://proofandstate.com/terms">Terms</a> · <a href="https://github.com/AyobamiH/donestate/issues">Support</a></p>
@@ -232,7 +232,7 @@ async function approve(request: Request, env: AuthEnv): Promise<Response> {
   upstream.searchParams.set("prompt", "select_account");
   upstream.searchParams.set("client_id", requiredSecret(env, "GITHUB_CLIENT_ID"));
   upstream.searchParams.set("redirect_uri", callback);
-  upstream.searchParams.set("scope", grant.accountControls ? "read:user" : "public_repo read:user");
+  upstream.searchParams.set("scope", "read:user");
   upstream.searchParams.set("state", await sealAuthorization({ ...pending, stage: "approved" }, env));
   return Response.redirect(upstream.href, 302);
 }
@@ -314,7 +314,7 @@ async function callback(request: Request, env: AuthEnv): Promise<Response> {
     login: user.login,
     name: user.name,
     email: user.email,
-    accessToken,
+    githubId: user.id,
     origin: grant.accountControls ? (pending.authorizationOrigin ?? url.origin) : url.origin,
   };
   const { redirectTo } = await env.OAUTH_PROVIDER.completeAuthorization({

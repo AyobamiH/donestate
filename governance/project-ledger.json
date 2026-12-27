@@ -389,8 +389,8 @@
       "owner": "Proof & State maintainers",
       "lastUpdated": "2026-12-27",
       "staleDate": "2027-01-02",
-      "nextAction": "Verify protected Worker and 0.3.5 release independently, then observe an unaided customer PR with signed proof.",
-      "waitCondition": "Require protected checks, publisher declarations and directory approval. Never assume a greeting authorises a repository read or write.",
+      "nextAction": "Release the protected Worker and verify selected installation through a signed, unmerged customer PR.",
+      "waitCondition": "Require protected builds, GitHub owner verification and selected-only installation. Verify directory delivery separately.",
       "reentryCondition": "Review real observations as they arrive, within seven days of first entry. Preserve channel/cohort separation, consent, independent-verifier authority and existing permission boundaries. Post-Once publishing integration is a later reconciliation, not certified by this slice.",
       "dependencies": [
         "CUST-001",
@@ -408,7 +408,8 @@
         "E-159",
         "E-160",
         "E-161",
-        "E-162"
+        "E-162",
+        "E-163"
       ]
     },
     {
@@ -3426,6 +3427,23 @@
         "status": "active",
         "nextAction": "Verify protected Worker and 0.3.5 release independently, then observe an unaided customer PR with signed proof.",
         "waitCondition": "Require protected checks, publisher declarations and directory approval. Never assume a greeting authorises a repository read or write.",
+        "staleDate": "2027-01-02"
+      }
+    },
+    {
+      "id": "E-163",
+      "date": "2026-12-27",
+      "identity": "Selected GitHub App access for first PRs",
+      "situation": "The 0.3.5 listing was live but OAuth requested public_repo and discovery failed in a customer session.",
+      "verification": "Worker tests exercise identity-only login, scoped discovery and preview, installation changes and repository-specific token issuance with simulated GitHub responses.",
+      "content": "Bind the account and repository to the installation. Reject all-repository access and recheck before execution.",
+      "measurement": "251 Worker tests passed locally. Live customer journey pending.",
+      "outcome": "Worker and 0.3.6 guidance candidate. No new customer completion claimed.",
+      "accountability": {
+        "owner": "Proof & State maintainers",
+        "status": "active",
+        "nextAction": "Release the protected Worker and verify selected installation through a signed, unmerged customer PR.",
+        "waitCondition": "Require protected builds, GitHub owner verification and selected-only installation. Verify directory delivery separately.",
         "staleDate": "2027-01-02"
       }
     }

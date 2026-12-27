@@ -8,7 +8,7 @@ It is deliberately not another coding model. Codex, Pi, OpenClaw or another proc
 
 ## Try a first pull request without a model key
 
-Open DoneState in ChatGPT and select the guided first pull request. GitHub requests public repository read and write access. Connecting alone does not authorise a change. Use your usual GitHub sign-in method.
+Open DoneState in ChatGPT and select the guided first pull request. Sign in with GitHub for profile access only. Follow the DoneState GitHub App link, choose **Only select repositories**, pick one public personal repository, then return to ChatGPT. All-repository installations are rejected. Connecting alone does not authorise a change. Use your usual GitHub sign-in method.
 
 Choose discovery or name a public personal repository outside scheduled maintenance. Select a small JSON file under `data/`, `examples/`, `fixtures/` or `locales/`. Choose an existing top-level string, boolean or safe integer and give the corrected value. Discovery reads public data only. It never starts an objective.
 

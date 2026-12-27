@@ -16,6 +16,7 @@ export class GitHubError extends Error {
 export async function githubRequest<T>(token: string, path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(`${GITHUB_API}${path}`, {
     ...init,
+    redirect: "error",
     headers: {
       Accept: "application/vnd.github+json",
       Authorization: `Bearer ${token}`,
@@ -219,11 +220,12 @@ export async function createPullRequest(
 }
 
 export async function getAuthenticatedUser(token: string): Promise<{
+  id: number;
   login: string;
   name: string | null;
   email: string | null;
 }> {
-  const user = await githubRequest<{ login: string; name: string | null; email: string | null }>(token, "/user");
+  const user = await githubRequest<{ id: number; login: string; name: string | null; email: string | null }>(token, "/user");
   return { ...user, email: user.email ?? null };
 }
 

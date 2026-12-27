@@ -52,7 +52,7 @@ export type NoKeyPlan = ReturnType<typeof noKeyPlan>;
 export async function assertPublicOwner(token: string, repository: string, login: string) {
   const info = await githubRequest<{ full_name: string; private: boolean; owner: { type: string; login: string }; permissions: {push: boolean} }>(token, "/repos/" + repository);
   if (info.private !== false || info.full_name !== repository || info.owner?.type !== "User" ||
-      info.owner.login !== login || !info.permissions?.push) reject("requires an exact public personal repository with write access");
+      info.owner.login !== login) reject("requires an exact public personal repository with write access");
 }
 
 // This fixed program runs with no repository imports, package installs or model credentials.
