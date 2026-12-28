@@ -1,4 +1,4 @@
-import { selectedAccess } from "./selected-access";
+import { currentInstallationUrl, selectedAccess } from "./selected-access";
 import { migrateMaintenanceRegistry } from "./maintenance-schema";
 import { assertReviewRepository, assertReviewSelection, isReviewIdentity, REVIEW_MAX_CHANGED_FILES, REVIEW_MAX_DURATION_MS } from "./review-access";
 import { DurableObject } from "cloudflare:workers";
@@ -148,6 +148,10 @@ export class MaintenanceRegistry extends DurableObject<DoneStateEnv> {
   private async appCredentials(): Promise<GitHubAppCredentials> {
     const row = this.appRow();
     return { appId: row.app_id, privateKeyPem: await unsealSecret(row.sealed_private_key, this.env.TOKEN_ENCRYPTION_KEY) };
+  }
+
+  async customerInstallationUrl(): Promise<string> {
+    return currentInstallationUrl(await this.appCredentials());
   }
 
   async customerAccess(login: string, accountId: number, repo?: string, binding?: string) {

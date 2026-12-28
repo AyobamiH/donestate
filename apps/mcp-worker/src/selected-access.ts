@@ -7,7 +7,13 @@ interface Installation {
 }
 type Repo = { id: number; full_name: string; private: boolean; archived: boolean; disabled: boolean; owner: { id: number } };
 const positive = (n: number) => Number.isSafeInteger(n) && n > 0;
-export function installationUrl(slug: string) {
+// GitHub changes the public slug on rename. Never send customers to a cached
+// slug that another publisher could subsequently register.
+export async function currentInstallationUrl(app: GitHubAppCredentials) {
+  const jwt = await createGitHubAppJwt(app);
+  const registration = await appRequest<{id: number; slug: string}>(jwt, "/app");
+  const { id, slug } = registration;
+  if (!positive(id) || id !== app.appId || typeof slug !== "string") throw Error("Unexpected GitHub App registration");
   if (!/^[a-z0-9-]+$/i.test(slug)) throw Error("Invalid GitHub App registration");
   return "https://github.com/apps/" + slug + "/installations/new";
 }

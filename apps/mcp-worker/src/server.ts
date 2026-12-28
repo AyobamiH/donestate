@@ -1,4 +1,3 @@
-import { installationUrl } from "./selected-access";
 import { FIRST_PR, guideFirstPr, validateChoice } from "./first-pr";
 import { assertReviewIdentity, assertReviewObjective, assertReviewRepository, isReviewIdentity, repositoryActor } from "./review-access";
 import { env } from "cloudflare:workers";
@@ -232,18 +231,15 @@ export function createServer(): McpServer {
     const registry = maintenanceRegistry();
     if (!identity.githubId) return textResult({ next: "Reconnect DoneState for identity-only GitHub sign-in, then retry." });
     validateChoice(identity.login, [], choice);
-    const app = await registry.githubAppStatus();
-    if (!app.slug) throw Error("DoneState GitHub App is unavailable.");
-    const installUrl = installationUrl(app.slug);
     const next = "Install or configure DoneState on your personal account. Choose Only select repositories and select one public repository. Return here and retry. Never grant all repositories.";
     const blocked = (await registry.listRepositories(identity.login)).map(r => r.repository.toLowerCase());
     validateChoice(identity.login, blocked, choice);
     const access = await registry.customerAccess(identity.login, identity.githubId, choice.repository).catch(() => null);
-    if (!access) return textResult({ installUrl, next, status: "selection_unconfirmed" });
+    if (!access) return textResult({ installUrl: await registry.customerInstallationUrl(), next, status: "selection_unconfirmed" });
     if (!choice.repository) {
       if (choice.path || choice.field) throw Error("Select a repository first.");
       const repositories = (access.repositories ?? []).filter(n => !blocked.includes(n.toLowerCase()));
-      return textResult({ repositories, ...(!repositories.length ? { installUrl } : {}), next: repositories.length ? "Choose a GitHub-selected repository." : next });
+      return textResult({ repositories, ...(!repositories.length ? { installUrl: await registry.customerInstallationUrl() } : {}), next: repositories.length ? "Choose a GitHub-selected repository." : next });
     }
     if (!access.token) throw Error("Missing repository access.");
     return textResult(await guideFirstPr(access.token, identity.login, blocked, choice));
