@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "DoneState",
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-29",
   "governanceRule": "Every consequential project event must update this ledger in the same change. Work is complete only when exact evidence is recorded; otherwise it remains active, blocked, planned, or deferred with an owner and re-entry condition.",
   "recoveryOrder": [
     {
@@ -387,10 +387,10 @@
       "stream": "go-to-market",
       "status": "active",
       "owner": "Proof & State maintainers",
-      "lastUpdated": "2026-12-27",
-      "staleDate": "2027-01-02",
-      "nextAction": "Verify the destination organisation, transfer the existing App and confirm selected access, exact fixture diff and signed OpsTruth proof.",
-      "waitCondition": "Require verified organisation control, protected release checks and customer confirmation. Keep paid execution paused.",
+      "lastUpdated": "2026-12-29",
+      "staleDate": "2027-01-05",
+      "nextAction": "Correct conflicting first-use guidance on the owned website through its repository owner; prove a never-keyed customer with a fresh selected-only installation, real PR and independent VERIFIED result. Review current aggregate funnel and separate actual repeat use.",
+      "waitCondition": "No existing authorised never-keyed identity was available in the inspected signed-in accounts. Preserve existing credentials and installations. Paid execution remains paused. Website and directory release states must be observed independently.",
       "reentryCondition": "Review real observations as they arrive, within seven days of first entry. Preserve channel/cohort separation, consent, independent-verifier authority and existing permission boundaries. Post-Once publishing integration is a later reconciliation, not certified by this slice.",
       "dependencies": [
         "CUST-001",
@@ -411,7 +411,8 @@
         "E-162",
         "E-163",
         "E-164",
-        "E-165"
+        "E-165",
+        "E-166"
       ]
     },
     {
@@ -459,10 +460,10 @@
       "stream": "verification",
       "status": "active",
       "owner": "DoneState maintainers",
-      "lastUpdated": "2026-12-26",
-      "staleDate": "2027-01-02",
-      "nextAction": "Test a new authorised installation via the public directory and compare publisher metadata with the installable revision.",
-      "waitCondition": "The approved listing has four skills and 20 tools. Its 0.3.3 package is distinct from the local 0.3.0 ZIP. Do not upload an older package.",
+      "lastUpdated": "2026-12-29",
+      "staleDate": "2027-01-05",
+      "nextAction": "Retain public 0.3.6 readback and validate exact source archive. Exercise new authorised installation and verify separate Codex channel.",
+      "waitCondition": "Live ChatGPT directory 0.3.6 observed with four skills. A separate fresh installation from a never-keyed identity is outstanding; do not upload an older package.",
       "reentryCondition": "Repeat archive validation after any plugin edit and verify identity in the publisher console.",
       "dependencies": [
         "MKT-001",
@@ -473,7 +474,8 @@
         "E-126",
         "E-136",
         "E-154",
-        "E-157"
+        "E-157",
+        "E-166"
       ]
     },
     {
@@ -3481,6 +3483,23 @@
         "nextAction": "Verify the destination organisation, transfer the existing App and confirm selected access, exact fixture diff and signed OpsTruth proof.",
         "waitCondition": "Require verified organisation control, protected release checks and customer confirmation. Keep paid execution paused.",
         "staleDate": "2027-01-02"
+      }
+    },
+    {
+      "id": "E-166",
+      "date": "2026-12-29",
+      "identity": "Published no-key first-PR entry and conflicting public website guidance",
+      "situation": "The published ChatGPT listing offers a bounded free JSON correction, but the public website quickstart instructs all hosted customers to connect a funded model key. Historical account and existing installation acceptance cannot prove a never-keyed new customer.",
+      "verification": "GitHub main cbbfee63341c37965ef8774fa6c7fc0b3a90e178. Live directory v0.3.6, Proof & State, four skills, guided first PR prompt and public legal URLs. npm view donestate version returned 0.2.0. GitHub App public page github.com/apps/donestate names ProofAndState; current installation entry loads. GitHub PR OneClickPostFactory/donestate-review-fixture#4 open/unmerged, bot author, head 934c6dc1e602c7c233c719457999ed50b56b3bd5 and base ab56672b2f009f152d3dc0c0464add7e9e2f0e8c, only fixtures/invoice.json total 50 to 55. Prior acceptance reported 9/9 tests and signed OpsTruth VERIFIED with model usage none. The website get-started page still says hosted execution uses a funded OpenAI key. Source-only docs correction; no deployment or new customer outcome claimed.",
+      "content": "Separate no-key first-use and funded model-backed paths, explicit preview/approval, retry and returning-user guidance; retain exact historical evidence and independent verifier boundary.",
+      "measurement": "One fresh directory readback, one npm registry readback, one independent GitHub PR/diff readback, one live website discrepancy. No new objective, model charge, installation mutation or subscription.",
+      "outcome": "Existing controlled customer PR is preserved. Current source documentation aligned in candidate. Website release and never-keyed first-time outcome remain unverified.",
+      "accountability": {
+        "owner": "Proof & State maintainers",
+        "status": "active",
+        "nextAction": "Integrate checked docs; coordinate owned website entry correction; observe an authorised fresh customer completing the supported journey and a repeat result.",
+        "waitCondition": "Require protected checks, authorised never-keyed identity, selected-only installation and independently verified result. Preserve paid-execution pause.",
+        "staleDate": "2027-01-05"
       }
     }
   ]

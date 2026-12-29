@@ -22,13 +22,25 @@ Use the canonical remote MCP endpoint:
 
 The client must support remote HTTP MCP plus the OAuth flow exposed by the service. The protocol surface is client-neutral; a client that has not been accepted end to end should still be treated as a new integration until its authentication, tool calls and browser handoffs have been proven.
 
-## Current customer path
+## Current customer path: guided no-key first PR
+
+Start from the [DoneState ChatGPT listing](https://chatgpt.com/plugins/plugin_asdk_app_6abf3b8d3cb08191b1b4e670a707e652) or add the remote endpoint to a compatible MCP client.
+
+1. Sign in with GitHub for profile access only. For a first PR, use the App installation link returned by DoneState, choose **Only select repositories**, and select one eligible public personal repository you own. Return to the client; do not select all repositories.
+2. Ask for the guided first PR. Choose discovery or name the repository before any inspection. Choose a small JSON file under `data/`, `examples/`, `fixtures/` or `locales/` and an existing top-level string, boolean or safe integer. Give the expected old and corrected new values.
+3. Review the preview: exact base commit, one file, old/new value, duration and consequence scope. Discovery and preview do not start an objective or spend model credits. Give separate approval to start; the started run counts towards the displayed daily run quota.
+4. Keep the run ID. Review the real PR and use the same run's status and configured independent OpsTruth verification, rather than starting another if proof is pending. Only a matching trusted decision produces `VERIFIED`.
+5. For another supported correction, return to the existing selected repository, recheck its current base and old value, and approve a new preview. Retrieve earlier results by their original run IDs. Do not re-execute an ambiguous effect.
+
+This deterministic path does not require or use a model API key, invoke repository scripts, merge the PR, or create a paid subscription. Broader model-backed coding is a different workflow; it requires the customer's own funded OpenAI API account. ChatGPT subscription fees do not fund that API usage. File/duration quotas are not a monetary spending ceiling. Check provider budget controls before separately authorising paid work.
+
+## Model-backed hosted path
 
 1. Add the endpoint to a compatible MCP client.
 2. Complete DoneState OAuth and sign in with GitHub.
 3. Run `get_openai_credential_status`.
 4. If no execution credential is connected, run `create_openai_credential_setup`, open the single-use HTTPS setup URL and save your own OpenAI API key there. Do not paste the key into the MCP conversation.
-5. Start with a public GitHub repository where the authenticated GitHub identity has push access. The objective's `repository` argument selects its exact target; a maintenance-registry selection is a separate policy and does not grant the customer GitHub write access.
+5. For a one-off public personal repository objective, the authenticated identity must own the repository and select it through the DoneState GitHub App. The objective's `repository` argument selects its exact target; a maintenance-registry selection is a separate policy and does not grant the customer GitHub write access.
 6. Create one bounded objective with `create_objective`. Grant only the consequence classes that objective needs.
 7. Inspect progress with `get_objective`.
 8. For an independently verified result, use `create_verification_handoff` or `request_opstruth_verification` as appropriate for the configured verifier contract.
