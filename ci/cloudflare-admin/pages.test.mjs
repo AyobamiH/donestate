@@ -78,6 +78,16 @@ async function fixture(t, action, changes = {}) {
         : reply({ latest_deployment: skippedDeployment() });
     }
     if (url.includes('/deployments?page=')) {
+      if (changes.historyPages) {
+        const page = Number(new URL(url).searchParams.get('page'));
+        const items = changes.historyPages[page - 1] ?? [];
+        const total = changes.historyPages.flat().length;
+        return reply(items, { result_info: {
+          page, per_page: 10, count: items.length,
+          total_count: total + (changes.historyChanges && page > 1 ? 1 : 0),
+          total_pages: changes.historyPages.length,
+        } });
+      }
       return reply([deployment], { result_info: { per_page: 10, total_count: 1, total_pages: 1 } });
     }
     if (url.endsWith('/deployments/' + deploymentId)) return reply(deployment);
@@ -116,6 +126,41 @@ test('explicit retry of source-checked skipped deployment requests exactly one b
   assert.equal(report.createdDeploymentId, retriedId);
   assert.equal(writes.length, 1);
 });
+function accumulatedHistory() {
+  const records = Array.from({ length: 63 }, (_, index) => ({
+    ...skippedDeployment(),
+    id: `00000000-0000-4000-8000-${String(index + 100).padStart(12, '0')}`,
+  }));
+  records[0] = skippedDeployment();
+  return Array.from({ length: 7 }, (_, index) => records.slice(index * 10, (index + 1) * 10));
+}
+
+test('complete seven-page history allows one explicit skipped-build retry', async t => {
+  const { report, writes, calls } = await fixture(t, 'retry', { historyPages: accumulatedHistory() });
+  assert.equal(report.outcome, 'BUILD_REQUESTED_SOURCE_READ_BACK');
+  assert.equal(calls.filter(call => call.url.includes('/deployments?page=')).length, 7);
+  assert.equal(writes.length, 1);
+});
+
+test('an older active deployment beyond the former limit blocks mutation', async t => {
+  const pages = accumulatedHistory();
+  pages[6][2] = { ...activeDeployment(), id: pages[6][2].id };
+  const { report, writes } = await fixture(t, 'retry', { historyPages: pages });
+  assert.equal(report.error.code, 'EXISTING_BUILD_STILL_IN_PROGRESS');
+  assert.equal(writes.length, 0);
+});
+
+test('a changing or repeated provider inventory fails closed', async t => {
+  const changed = await fixture(t, 'retry', { historyPages: accumulatedHistory(), historyChanges: true });
+  assert.equal(changed.report.error.code, 'DEPLOYMENT_HISTORY_CHANGED');
+  assert.equal(changed.writes.length, 0);
+  const pages = accumulatedHistory();
+  pages[4][0] = pages[0][0];
+  const repeated = await fixture(t, 'retry', { historyPages: pages });
+  assert.equal(repeated.report.error.code, 'DUPLICATE_OR_INVALID_DEPLOYMENT_HISTORY_ID');
+  assert.equal(repeated.writes.length, 0);
+});
+
 test('retry still refuses unavailable capacity', async t => {
   const { report, writes } = await fixture(t, 'retry', { options: { 'capacity-evidence': undefined } });
   assert.equal(report.outcome, 'BLOCKED');

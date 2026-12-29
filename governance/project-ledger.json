@@ -988,10 +988,10 @@
       "stream": "governance",
       "status": "active",
       "owner": "Repository owner AyobamiH",
-      "lastUpdated": "2026-12-26",
-      "staleDate": "2027-01-02",
-      "nextAction": "Confirm three A5 suites and four native jobs for the same head. Compare live rules with the baseline before changing required checks. Recheck protected governance after integration.",
-      "waitCondition": "GitHub refused Actions run 51871208346 for billing. Fleet commit statuses alone lack provider pinning and PR impact coverage. No waiver or bypass.",
+      "lastUpdated": "2026-12-29",
+      "staleDate": "2027-01-05",
+      "nextAction": "Complete exact-head A5 and app-pinned Pages checks; the controller must reconcile the full stable deployment inventory before one quota-enforced static retry. Recheck protected governance after integration.",
+      "waitCondition": "The prior main provider suite failed during Vitest startup because the optional Linux workerd binary was missing despite the lockfile entry. A Pages retry refused before mutation when 63 deployments exceeded the former 30-entry history limit. No waiver or bypass.",
       "reentryCondition": "Resume on a failed build, stale branch, changed provider rules, quota refusal or unresolved reviewer finding; never manufacture a pass.",
       "dependencies": [
         "GOV-003"
@@ -1001,7 +1001,8 @@
         "E-151",
         "E-152",
         "E-153",
-        "E-156"
+        "E-156",
+        "E-167"
       ]
     }
   ],
@@ -3501,6 +3502,23 @@
         "waitCondition": "Require protected checks, authorised never-keyed identity, selected-only installation and independently verified result. Preserve paid-execution pause.",
         "staleDate": "2027-01-05"
       }
+    },
+    {
+      "id": "E-167",
+      "date": "2026-12-29",
+      "identity": "Protected Pages history admission and native Worker baseline",
+      "situation": "The Pages controller stopped after three ten-entry pages; the provider reported 63 deployments across seven pages. The exact candidate was skipped by disabled automatic builds. Prior main provider CI failed because a Linux workerd optional binary was unavailable after npm ci.",
+      "verification": "A5 exact cbbfee63341c37965ef8774fa6c7fc0b3a90e178 baseline: 23 no-key/OAuth/installation/verifier and 42 coordinator/publication/executor/vault/contract tests passed. Cloudflare readback: Worker version 70566d21-f342-4e42-9d5f-7c96ce54648c at 100% traffic with cbbfee63341c37965ef8774fa6c7fc0b3a90e178 release message. Candidate Pages controller fixture: 42 tests passed, including seven-page inventory, active older build, duplicate IDs and count change; no live retry yet.",
+      "accountability": {
+        "owner": "Repository owner AyobamiH",
+        "status": "active",
+        "nextAction": "Integrate the tested controller correction and admit one exact static Pages retry; obtain all required statuses.",
+        "waitCondition": "Protected CI and full stable inventory required. No source integration, new deployment or independent customer acceptance claimed.",
+        "staleDate": "2027-01-05"
+      },
+      "outcome": "Candidate replaces a prematurely bounded history scan with a complete bounded scan and consistency rules; all existing mutation, quota and source admission checks remain.",
+      "content": "Durable acceptance depends on a protected delivery gate that continues to work as provider history accumulates.",
+      "measurement": "65 existing Worker tests and 42 Pages controller fixture tests; no new provider mutation or model usage from these tests."
     }
   ]
 }
