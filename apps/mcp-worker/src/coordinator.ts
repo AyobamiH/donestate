@@ -1,9 +1,11 @@
+import { migrateCoordinator } from "./coordinator-storage";
+import { SandboxCleanup, cleanupTarget } from "./sandbox-cleanup";
 import { assertReviewObjective } from "./review-access";
 import { DurableObject } from "cloudflare:workers";
 import { canonicalJson, digest } from "./canonical";
 import { sealSecret, unsealSecret, verifyAttestation } from "./crypto";
 import type { DoneStateEnv } from "./environment";
-import { destroyExecutionSandbox, executeObjective, parseExecutionCheckpoint, type ActionSettlement, type ExecutionCheckpoint, type ExecutionCheckpointDraft, type ExecutionJournal, type ImplementationActionStart } from "./executor";
+import { executeObjective, parseExecutionCheckpoint, type ActionSettlement, type ExecutionCheckpoint, type ExecutionCheckpointDraft, type ExecutionJournal, type ImplementationActionStart } from "./executor";
 import { noKeyPlan } from "./no-key";
 import { requestOpsTruthAttestation, requestOpsTruthVerification } from "./opstruth";
 import { privateVerificationChannel } from "./private-verification";
@@ -19,9 +21,8 @@ import {
   type VerificationAttestation,
   type VerificationHandoff,
   type VerificationResponseV2,
-  type VerifierDecisionSummary,
 } from "./types";
-import { revokedVerifierFingerprints, validateVerificationResponse } from "./verification-contract";
+import { revokedVerifierFingerprints, validateVerificationResponse, verifierDecisionSummary } from "./verification-contract";
 import { validateHostedObjective } from "./validation";
 
 interface RunRow extends Record<string, SqlStorageValue> {
@@ -74,105 +75,17 @@ const TERMINAL_STATES = new Set<RunState>([
   "CANCELLED",
 ]);
 
-function verifierDecisionSummary(stored: string | null): VerifierDecisionSummary | null {
-  if (!stored) return null;
-  try {
-    const value: unknown = JSON.parse(stored);
-    if (!value || typeof value !== "object" || Array.isArray(value)) return null;
-    const attestation = value as Record<string, unknown>;
-    const schema = attestation.schema;
-    const decision = attestation.decision;
-    const signature = attestation.signature;
-    if (
-      (schema !== "donestate.verification-attestation.v1" && schema !== "donestate.verification-attestation.v2")
-      || (decision !== "verified" && decision !== "failed" && decision !== "uncertain")
-      || typeof attestation.issuedAt !== "string"
-      || typeof attestation.issuedBy !== "string"
-      || !Array.isArray(attestation.evidenceRefs)
-      || !attestation.evidenceRefs.every((reference) => typeof reference === "string")
-      || !signature
-      || typeof signature !== "object"
-      || Array.isArray(signature)
-      || typeof (signature as Record<string, unknown>).signerFingerprint !== "string"
-      || (schema === "donestate.verification-attestation.v2" && typeof attestation.verificationReportDigest !== "string")
-    ) return null;
-    return {
-      schema,
-      decision,
-      issuedAt: attestation.issuedAt,
-      issuedBy: attestation.issuedBy,
-      evidenceRefs: [...attestation.evidenceRefs],
-      ...(schema === "donestate.verification-attestation.v2"
-        ? { verificationReportDigest: attestation.verificationReportDigest as string }
-        : {}),
-      signerFingerprint: (signature as Record<string, unknown>).signerFingerprint as string,
-    };
-  } catch {
-    return null;
-  }
-}
-
 export class RunCoordinator extends DurableObject<DoneStateEnv> {
   constructor(ctx: DurableObjectState, env: DoneStateEnv) {
     super(ctx, env);
     ctx.blockConcurrencyWhile(async () => this.migrate());
   }
 
+  private readonly cleanup = new SandboxCleanup(this.ctx.storage);
+
   private migrate(): void {
-    this.ctx.storage.sql.exec(`
-      CREATE TABLE IF NOT EXISTS run (
-        id TEXT PRIMARY KEY,
-        owner_login TEXT NOT NULL,
-        state TEXT NOT NULL,
-        objective_json TEXT NOT NULL,
-        sealed_github_token TEXT NOT NULL,
-        created_at TEXT NOT NULL,
-        updated_at TEXT NOT NULL,
-        last_error TEXT,
-        branch_name TEXT,
-        branch_head_sha TEXT,
-        pull_request_number INTEGER,
-        pull_request_url TEXT,
-        verification_snapshot_digest TEXT,
-        attestation_json TEXT
-      );
-      CREATE TABLE IF NOT EXISTS actions (
-        id TEXT PRIMARY KEY,
-        authority TEXT NOT NULL,
-        state TEXT NOT NULL,
-        idempotency_key TEXT NOT NULL UNIQUE,
-        intent_digest TEXT,
-        result_json TEXT,
-        updated_at TEXT NOT NULL
-      );
-      CREATE TABLE IF NOT EXISTS events (
-        sequence INTEGER PRIMARY KEY,
-        event_type TEXT NOT NULL,
-        from_state TEXT,
-        to_state TEXT NOT NULL,
-        detail TEXT,
-        created_at TEXT NOT NULL,
-        previous_digest TEXT,
-        digest TEXT NOT NULL
-      );
-    `);
-    const runColumns = this.ctx.storage.sql.exec<{ name: string }>("PRAGMA table_info(run)").toArray();
-    if (!runColumns.some((column) => column.name === "verification_response_json")) {
-      this.ctx.storage.sql.exec("ALTER TABLE run ADD COLUMN verification_response_json TEXT");
-    }
-    if (!runColumns.some((column) => column.name === "execution_checkpoint_json")) {
-      this.ctx.storage.sql.exec("ALTER TABLE run ADD COLUMN execution_checkpoint_json TEXT");
-    }
-    this.ctx.storage.sql.exec(`
-      CREATE TABLE IF NOT EXISTS verification_replays (
-        run_id TEXT NOT NULL,
-        verification_nonce TEXT NOT NULL,
-        handoff_digest TEXT NOT NULL,
-        accepted_at TEXT NOT NULL,
-        PRIMARY KEY (run_id, verification_nonce),
-        UNIQUE (handoff_digest)
-      );
-    `);
+    this.cleanup.migrate();
+    migrateCoordinator(this.ctx.storage);
   }
 
   async create(objective: HostedObjective, githubToken: string): Promise<PublicRunRecord> {
@@ -216,26 +129,13 @@ export class RunCoordinator extends DurableObject<DoneStateEnv> {
   async cancel(ownerLogin: string): Promise<PublicRunRecord> {
     const run = this.assertOwner(ownerLogin);
     if (!TERMINAL_STATES.has(run.state) && run.state !== "AWAITING_VERIFICATION") {
-      const checkpoint = this.executionCheckpoint(false);
+      const checkpoint = this.executionCheckpoint(true);
       if (checkpoint) {
-        try {
-          await destroyExecutionSandbox(this.env, checkpoint.sandboxId);
-        } catch (error) {
-          console.error(JSON.stringify({
-            message: "cancelled execution sandbox cleanup failed",
-            runId: run.id,
-            error: error instanceof Error ? error.message : "unknown sandbox cleanup error",
-          }));
-        }
-        const runningImplementation = this.actions().find((action) => action.id === "implement" && action.state === "RUNNING");
-        if (runningImplementation) {
-          await this.settleImplementationAction(
-            { state: "FAILED", result: { reason: "operator_cancelled_during_implementation" } },
-            null,
-          );
-        } else {
-          this.clearExecutionCheckpoint();
-        }
+        await this.stopRun(run, checkpoint, "CANCELLED", "operator_cancelled", undefined, () => {
+          const running = this.actions().find(action => action.state === "RUNNING");
+          if (running) this.settleAction(running.id, { state: "AMBIGUOUS", result: { reason: "cancelled_before_receipt" } });
+        });
+        return this.get(ownerLogin);
       }
       await this.env.CREDENTIAL_VAULT.getByName(run.owner_login).release(run.owner_login, run.id);
       await this.transition("CANCELLED", "operator_cancelled");
@@ -261,6 +161,15 @@ export class RunCoordinator extends DurableObject<DoneStateEnv> {
     const run = this.assertOwner(ownerLogin);
     if (!TERMINAL_STATES.has(run.state) && run.state !== "AWAITING_VERIFICATION") {
       throw new Error("cancel the active objective before deleting it");
+    }
+    const outstanding = this.cleanup.pending();
+    if (outstanding?.exhausted && outstanding.due <= Date.now()) {
+      await this.cleanup.arm();
+      this.cleanup.allowOwnerRetry();
+      await this.drainCleanup(run);
+    }
+    if (this.cleanup.pending() || this.assertOwner(ownerLogin).execution_checkpoint_json) {
+      throw new Error("Sandbox cleanup is unconfirmed. Keep the account index until reconciliation.");
     }
     await this.ctx.storage.deleteAlarm();
     this.ctx.storage.sql.exec("DELETE FROM actions; DELETE FROM events; DELETE FROM run;");
@@ -476,7 +385,8 @@ export class RunCoordinator extends DurableObject<DoneStateEnv> {
 
   override async alarm(): Promise<void> {
     let run = this.runRow();
-    if (!run || TERMINAL_STATES.has(run.state) || run.state === "AWAITING_VERIFICATION") return;
+    if (run && TERMINAL_STATES.has(run.state)) return this.drainCleanup(run);
+    if (!run || run.state === "AWAITING_VERIFICATION") return;
     const objective = JSON.parse(run.objective_json) as HostedObjective;
 
     if (run.state === "RECONCILING") {
@@ -493,20 +403,21 @@ export class RunCoordinator extends DurableObject<DoneStateEnv> {
     let checkpoint: ExecutionCheckpoint | null;
     try {
       checkpoint = this.executionCheckpoint(true);
+      if (checkpoint) await this.checkTarget(run, checkpoint);
     } catch (error) {
       const running = this.actions().find((action) => action.state === "RUNNING");
-      if (running) await this.settleAction(running.id, { state: "AMBIGUOUS", result: { reason: "execution_checkpoint_invalid" } });
-      await this.transition("AMBIGUOUS_EFFECT", "execution_checkpoint_invalid", error instanceof Error ? error.message : "execution checkpoint is invalid");
+      await this.transition("AMBIGUOUS_EFFECT", "execution_checkpoint_invalid", "Invalid execution checkpoint", () => {
+        if (running) this.settleAction(running.id, { state: "AMBIGUOUS", result: { reason: "execution_checkpoint_invalid" } });
+      });
       return;
     }
     const runningAction = this.actions().find((action) => action.state === "RUNNING");
     if (runningAction && !(runningAction.id === "implement" && checkpoint?.implementationPhase === "pending")) {
-      await this.settleAction(runningAction.id, {
-        state: "AMBIGUOUS",
-        result: { reason: "durable intent exists without durable settlement after worker recovery" },
+      await this.stopRun(run, checkpoint, "AMBIGUOUS_EFFECT", "interrupted_action_detected", runningAction.id, () => {
+        this.settleAction(runningAction.id, {
+          state: "AMBIGUOUS", result: { reason: "durable intent exists without durable settlement after worker recovery" },
+        });
       });
-      await this.transition("AMBIGUOUS_EFFECT", "interrupted_action_detected", runningAction.id);
-      await this.cleanupExecutionContext(checkpoint);
       return;
     }
     if ((run.state === "VALIDATING" || run.state === "PUBLISHING") && !checkpoint) {
@@ -571,6 +482,19 @@ export class RunCoordinator extends DurableObject<DoneStateEnv> {
       const current = this.runRow();
       const resumableCheckpoint = this.executionCheckpoint(false);
       const currentRunning = this.actions().find((action) => action.state === "RUNNING");
+      // Refused admission says nothing about a previously launched implementation.
+      if (!credentialAcquired && current && !TERMINAL_STATES.has(current.state)
+        && currentRunning?.id === "implement" && resumableCheckpoint?.implementationPhase === "pending") {
+        const pending = resumableCheckpoint;
+        const reason = "implementation_recovery_authority_unavailable";
+        await this.stopRun(current, pending, "AMBIGUOUS_EFFECT", reason, "Prior implementation could not be reconciled.", () => {
+          this.settleAction("implement", { state: "AMBIGUOUS", result: {
+            reason, commandDigest: pending.commandDigest, receiptNonceDigest: pending.receiptNonceDigest,
+            actionIntentDigest: pending.actionIntentDigest, receiptDeadlineMs: pending.deadlineMs,
+          } });
+        });
+        return;
+      }
       if (!(error instanceof RunFailure)
         && current
         && !TERMINAL_STATES.has(current.state)
@@ -587,9 +511,9 @@ export class RunCoordinator extends DurableObject<DoneStateEnv> {
         ? error
         : new RunFailure("FAILED_SAFE", error instanceof Error ? error.message : "unknown execution failure");
       if (current && !TERMINAL_STATES.has(current.state)) {
-        await this.transition(failure.state, "execution_stopped", failure.message);
+        if (resumableCheckpoint) retainCredentialLease = true;
+        await this.stopRun(current, resumableCheckpoint, failure.state, "execution_stopped", failure.message);
       }
-      await this.cleanupExecutionContext(resumableCheckpoint);
       console.error(JSON.stringify({
         message: "DoneState run stopped",
         runId: objective.runId,
@@ -597,7 +521,7 @@ export class RunCoordinator extends DurableObject<DoneStateEnv> {
         error: failure.message,
       }));
     } finally {
-      if (credentialAcquired && !retainCredentialLease) {
+      if (credentialAcquired && !retainCredentialLease && !this.cleanup.pending()) {
         try {
           await credentialVault.release(run.owner_login, run.id);
         } catch (error) {
@@ -642,7 +566,12 @@ export class RunCoordinator extends DurableObject<DoneStateEnv> {
     if (!run?.execution_checkpoint_json) return null;
     try {
       const checkpoint = parseExecutionCheckpoint(JSON.parse(run.execution_checkpoint_json));
-      const implement = this.actions().find((action) => action.id === "implement");
+      const actions = this.actions();
+      const clone = actions.find(action => action.id === "clone");
+      if (clone && (clone.state !== "SUCCEEDED" || clone.result?.sandboxId !== checkpoint.sandboxId)) {
+        throw new Error("execution checkpoint does not match the settled clone");
+      }
+      const implement = actions.find((action) => action.id === "implement");
       if (!implement || checkpoint.actionIntentDigest !== implement.intentDigest) {
         throw new Error("execution checkpoint does not match the implementation action intent");
       }
@@ -657,19 +586,36 @@ export class RunCoordinator extends DurableObject<DoneStateEnv> {
     this.ctx.storage.sql.exec("UPDATE run SET execution_checkpoint_json = NULL, updated_at = ?", new Date().toISOString());
   }
 
-  private async cleanupExecutionContext(checkpoint: ExecutionCheckpoint | null): Promise<void> {
-    if (checkpoint) {
-      try {
-        await destroyExecutionSandbox(this.env, checkpoint.sandboxId);
-      } catch (error) {
-        console.error(JSON.stringify({
-          message: "execution sandbox cleanup failed",
-          runId: checkpoint.runId,
-          error: error instanceof Error ? error.message : "unknown sandbox cleanup error",
-        }));
-      }
+  private async checkTarget(run: RunRow, checkpoint: ExecutionCheckpoint) {
+    if (checkpoint.runId !== run.id || checkpoint.objectiveDigest !== await digest(JSON.parse(run.objective_json))) {
+      throw new Error("sandbox checkpoint does not match run");
     }
-    this.clearExecutionCheckpoint();
+  }
+
+  private async stopRun(
+    run: RunRow, checkpoint: ExecutionCheckpoint | null, state: RunState, event: string, detail?: string, settle?: () => void,
+  ) {
+    if (checkpoint) {
+      await this.checkTarget(run, checkpoint);
+      await this.cleanup.arm();
+    }
+    await this.transition(state, event, detail, () => {
+      if (canonicalJson(this.executionCheckpoint(true)) !== canonicalJson(checkpoint)) throw new Error("stale checkpoint");
+      settle?.();
+      if (checkpoint) this.cleanup.enqueue(checkpoint);
+    });
+    if (checkpoint) await this.drainCleanup(this.assertOwner(run.owner_login));
+  }
+
+  private async drainCleanup(run: RunRow) {
+    if (!this.cleanup.pending() || !TERMINAL_STATES.has(run.state)) return;
+    const checkpoint = this.executionCheckpoint(true);
+    if (!checkpoint) throw new Error("missing cleanup checkpoint");
+    await this.checkTarget(run, checkpoint);
+    await this.cleanup.drain(checkpoint, () => cleanupTarget(this.env, checkpoint.sandboxId), async () => {
+      const vault = this.env.CREDENTIAL_VAULT.getByName(run.owner_login);
+      if ((await vault.status(run.owner_login)).activeRunId === run.id) await vault.release(run.owner_login, run.id);
+    });
   }
 
   private runRow(): RunRow | null {
@@ -837,7 +783,7 @@ export class RunCoordinator extends DurableObject<DoneStateEnv> {
     return null;
   }
 
-  private async settleAction(id: string, settlement: ActionSettlement): Promise<void> {
+  private settleAction(id: string, settlement: ActionSettlement): void {
     const existing = this.ctx.storage.sql.exec<ActionRow>("SELECT * FROM actions WHERE id = ?", id).toArray()[0];
     if (!existing) throw new Error(`action ${id} has no durable intent`);
     if (existing.state === "SUCCEEDED" && settlement.state === "SUCCEEDED") return;
@@ -938,25 +884,30 @@ export class RunCoordinator extends DurableObject<DoneStateEnv> {
     throw new Error("event recording conflicted with another coordinator request");
   }
 
-  private async transition(toState: RunState, eventType: string, detail?: string): Promise<void> {
+  private async transition(
+    toState: RunState, eventType: string, detail?: string, settlePending?: () => void,
+  ): Promise<void> {
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const run = this.runRow();
       if (!run) throw new Error("run not found");
-      if (run.state === toState) return;
+      if (run.state === toState || (settlePending && TERMINAL_STATES.has(run.state))) return;
       const now = new Date().toISOString();
       const event = await this.nextEvent(run.state, toState, eventType, detail ?? null, now);
       const current = this.runRow();
       const currentHead = this.events().at(-1)?.digest ?? null;
       if (!current || current.state !== run.state || currentHead !== event.previousDigest) continue;
-      this.ctx.storage.sql.exec(
-        "UPDATE run SET state = ?, updated_at = ?, last_error = ? WHERE id = ? AND state = ?",
-        toState,
-        now,
-        TERMINAL_STATES.has(toState) && toState !== "VERIFIED" ? detail ?? eventType : null,
-        run.id,
-        run.state,
-      );
-      this.insertEvent(event);
+      this.ctx.storage.transactionSync(() => {
+        settlePending?.();
+        this.ctx.storage.sql.exec(
+          "UPDATE run SET state = ?, updated_at = ?, last_error = ? WHERE id = ? AND state = ?",
+          toState,
+          now,
+          TERMINAL_STATES.has(toState) && toState !== "VERIFIED" ? detail ?? eventType : null,
+          run.id,
+          run.state,
+        );
+        this.insertEvent(event);
+      });
       return;
     }
     throw new Error("state transition conflicted with another coordinator request");

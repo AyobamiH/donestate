@@ -5,6 +5,7 @@ import {
   type HostedObjective,
   type VerificationHandoff,
   type VerificationReportV1,
+  type VerifierDecisionSummary,
   type VerificationRequirementResult,
   type VerificationResponseV2,
 } from "./types";
@@ -222,4 +223,42 @@ export async function validateVerificationResponse(
     handoff,
     { now, maxAgeMs: VERIFICATION_MAX_AGE_MS, maxFutureSkewMs: VERIFICATION_MAX_FUTURE_SKEW_MS },
   );
+}
+
+export function verifierDecisionSummary(stored: string | null): VerifierDecisionSummary | null {
+  if (!stored) return null;
+  try {
+    const value: unknown = JSON.parse(stored);
+    if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+    const attestation = value as Record<string, unknown>;
+    const schema = attestation.schema;
+    const decision = attestation.decision;
+    const signature = attestation.signature;
+    if (
+      (schema !== "donestate.verification-attestation.v1" && schema !== "donestate.verification-attestation.v2")
+      || (decision !== "verified" && decision !== "failed" && decision !== "uncertain")
+      || typeof attestation.issuedAt !== "string"
+      || typeof attestation.issuedBy !== "string"
+      || !Array.isArray(attestation.evidenceRefs)
+      || !attestation.evidenceRefs.every((reference) => typeof reference === "string")
+      || !signature
+      || typeof signature !== "object"
+      || Array.isArray(signature)
+      || typeof (signature as Record<string, unknown>).signerFingerprint !== "string"
+      || (schema === "donestate.verification-attestation.v2" && typeof attestation.verificationReportDigest !== "string")
+    ) return null;
+    return {
+      schema,
+      decision,
+      issuedAt: attestation.issuedAt,
+      issuedBy: attestation.issuedBy,
+      evidenceRefs: [...attestation.evidenceRefs],
+      ...(schema === "donestate.verification-attestation.v2"
+        ? { verificationReportDigest: attestation.verificationReportDigest as string }
+        : {}),
+      signerFingerprint: (signature as Record<string, unknown>).signerFingerprint as string,
+    };
+  } catch {
+    return null;
+  }
 }

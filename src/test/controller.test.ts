@@ -237,3 +237,35 @@ test("blocks publication before external effects when the changed-file budget is
   assert.match(run.lastError ?? "", /before publication/);
   assert.equal((await store.listActions(run.id)).find((action) => action.actionId === "publish")?.state, "PENDING");
 });
+
+for (const leaseExpired of [false, true]) {
+  for (const inFlight of [false, true]) {
+    test(`duration exhausted with expired lease=${leaseExpired}, outstanding intent=${inFlight}`, async (t) => {
+      const root = await temporaryRoot();
+      let now = Date.now();
+      const store = new DoneStateStore(path.join(root, "state.sqlite"), () => new Date(now));
+      const policy = policyFor(root);
+      policy.budgets.maxDurationMs = 60_000;
+      const controller = new DoneStateController(store, "replacement");
+      const run = await controller.create(simpleObjective(root), policy);
+      await store.transition(run.id, "RECEIVED", "ADMITTED", "admitted");
+      await store.transition(run.id, "ADMITTED", "EXECUTING", "started");
+      now = Date.parse(run.createdAt) + 59_950;
+      const lease = await store.acquireLease(run.id, "original", 100);
+      if (inFlight) await store.startAction(run.id, "execute", "original", lease.fencingToken);
+      now += leaseExpired ? 101 : 60;
+      t.mock.method(Date, "now", () => now);
+      if (leaseExpired) {
+        await controller.resume(run.id);
+      } else {
+        await assert.rejects(controller.resume(run.id), { code: "LEASE_HELD" });
+      }
+      const current = await store.getRun(run.id);
+      const [action] = await store.listActions(run.id);
+      assert.equal(current.state, !leaseExpired ? "EXECUTING" : inFlight ? "AMBIGUOUS_EFFECT" : "BLOCKED_SAFETY");
+      assert.equal(action?.state, !inFlight ? "PENDING" : leaseExpired ? "AMBIGUOUS" : "RUNNING");
+      assert.equal(action?.attempts, inFlight ? 1 : 0);
+      assert.equal((await store.verifyEventChain(run.id)).valid, true);
+    });
+  }
+}

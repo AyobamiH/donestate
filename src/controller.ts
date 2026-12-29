@@ -91,10 +91,6 @@ export class DoneStateController {
       return run;
     }
     if (!RESUMABLE_STATES.includes(run.state)) return run;
-    if (Date.now() - new Date(run.createdAt).getTime() > run.policy.budgets.maxDurationMs) {
-      return this.store.transition(runId, run.state, "BLOCKED_SAFETY", "run_budget_exhausted", "Maximum run duration exceeded.");
-    }
-
     const lease = await this.store.acquireLease(runId, this.owner, LEASE_TTL_MS);
     if (!lease.acquired) {
       throw new DoneStateError("LEASE_HELD", `Run ${runId} is leased by ${lease.owner}.`, {
@@ -112,6 +108,11 @@ export class DoneStateController {
         `Action ${interrupted.actionId} has durable intent but no durable settlement.`,
       );
       return this.store.getRun(runId);
+    }
+
+    // Only the lease holder may stop the run. Resolve prior intent before limiting new work.
+    if (Date.now() - new Date(run.createdAt).getTime() > run.policy.budgets.maxDurationMs) {
+      return this.store.transition(runId, run.state, "BLOCKED_SAFETY", "run_budget_exhausted", "Maximum run duration exceeded.");
     }
 
     if (run.state === "BLOCKED_CAPABILITY") {
