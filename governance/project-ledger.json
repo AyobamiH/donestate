@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "DoneState",
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-29",
   "governanceRule": "Every consequential project event must update this ledger in the same change. Work is complete only when exact evidence is recorded; otherwise it remains active, blocked, planned, or deferred with an owner and re-entry condition.",
   "recoveryOrder": [
     {
@@ -559,11 +559,11 @@
       "stream": "verification",
       "status": "blocked",
       "owner": "DoneState and AgentProof maintainers",
-      "lastUpdated": "2026-12-26",
+      "lastUpdated": "2026-12-29",
       "staleDate": "2027-01-02",
-      "nextAction": "Verify successor checks and integration across the three repositories, then reconcile only the original effect. Preserve original publication time, require fresh observations and a signed independent decision before settlement.",
-      "waitCondition": "Release 416342082 already exists. No repeat publication. PR #201 requires signed integration and protected CI. The production recovery controller remains disabled.",
-      "reentryCondition": "Resume from PR #201 and its provider counterpart once source pins, reviewer parity, platform checks and recovery-only authority are verified.",
+      "nextAction": "Complete the remaining native service checks and protected integration, then reconcile only the existing release through the normal private path. Require its genuine signed receipt, fresh independent OpsTruth decision and original durable settlement before closure.",
+      "waitCondition": "The deployed predecessor was SCHEDULED at OBSERVE after seven quota refusals in the 03:25 readback. The typed pre-signing refusal candidate is locally validated but not deployed; no receipt or independent terminal decision is present.",
+      "reentryCondition": "Inspect the existing private recovery after its recorded next wake or a legitimate provider availability change. Preserve the original authority, publication fence, audit, attempt/deadline budget and independent signing roles.",
       "dependencies": [
         "VERIFY-004"
       ],
@@ -585,7 +585,8 @@
         "E-142",
         "E-143",
         "E-145",
-        "E-153"
+        "E-153",
+        "E-168"
       ]
     },
     {
@@ -597,7 +598,7 @@
       "lastUpdated": "2026-10-09",
       "staleDate": "2026-12-01",
       "nextAction": "Retain passing OAuth and authorised owned-domain GA evidence; monitor the published controls and review first-cohort outcomes within seven days of entry.",
-      "waitCondition": "None for the owned-domain launch slice. Actual secure GitHub account choice submitted as OneClickPostFactory. Canonical HTTPS receipt at 2026-10-09T22:25:29.744Z–22:25:33.617Z passes discovery, callback state/issuer, code exchange, authenticated read-only MCP, refresh and refreshed MCP. Own new grant revocation is confirmed and revoked access denied. Credential absent; zero model starts, credential setups or repository mutations. Client-ID SHA256 22ee9a4bcc2d7e5f5e145c2bbb4b457706fa81fb82d2499d870cfe724a037902. Fresh client consent does not establish first-ever identity history. Non-secret client registration metadata remains under the provider public API limit. E-117 records the actual healthy 19:00:45Z scheduled sweep on Worker 3c9564a7-3800-4727-b791-b5b88c354183, unchanged deployment f609425c-8f23-48c1-a0b7-d3793da78fe3, zero unresolved failures and both owned tails removed. Latest successful hosted deployment remains workflow 37973107201/source 3d56bb97c2f8bcc2d3a7e263f10b416c00eb8f7a; subsequent main 4f3dd65bbb77bd548fde7aa17bea39b4812457e5 is evidence-only with successful CI 37977860318.",
+      "waitCondition": "None for the owned-domain launch slice. Actual secure GitHub account choice submitted as OneClickPostFactory. Canonical HTTPS receipt at 2026-10-09T22:25:29.744Z\u201322:25:33.617Z passes discovery, callback state/issuer, code exchange, authenticated read-only MCP, refresh and refreshed MCP. Own new grant revocation is confirmed and revoked access denied. Credential absent; zero model starts, credential setups or repository mutations. Client-ID SHA256 22ee9a4bcc2d7e5f5e145c2bbb4b457706fa81fb82d2499d870cfe724a037902. Fresh client consent does not establish first-ever identity history. Non-secret client registration metadata remains under the provider public API limit. E-117 records the actual healthy 19:00:45Z scheduled sweep on Worker 3c9564a7-3800-4727-b791-b5b88c354183, unchanged deployment f609425c-8f23-48c1-a0b7-d3793da78fe3, zero unresolved failures and both owned tails removed. Latest successful hosted deployment remains workflow 37973107201/source 3d56bb97c2f8bcc2d3a7e263f10b416c00eb8f7a; subsequent main 4f3dd65bbb77bd548fde7aa17bea39b4812457e5 is evidence-only with successful CI 37977860318.",
       "reentryCondition": "Re-open for a real OAuth, deletion, authority, verifier or production-health regression. Future channel releases keep their own work items and provider evidence; do not replay completed acceptance effects.",
       "dependencies": [
         "VERIFY-004",
@@ -965,7 +966,7 @@
       "lastUpdated": "2026-10-09",
       "staleDate": "2026-12-01",
       "nextAction": "Retain passing OAuth and authorised owned-domain GA evidence; monitor the published controls and review first-cohort outcomes within seven days of entry.",
-      "waitCondition": "None for the owned-domain launch slice. Actual secure GitHub account choice submitted as OneClickPostFactory. Canonical HTTPS receipt at 2026-10-09T22:25:29.744Z–22:25:33.617Z passes discovery, callback state/issuer, code exchange, authenticated read-only MCP, refresh and refreshed MCP. Own new grant revocation is confirmed and revoked access denied. Credential absent; zero model starts, credential setups or repository mutations. Client-ID SHA256 22ee9a4bcc2d7e5f5e145c2bbb4b457706fa81fb82d2499d870cfe724a037902. Fresh client consent does not establish first-ever identity history. Non-secret client registration metadata remains under the provider public API limit. E-117 records the actual healthy 19:00:45Z scheduled sweep on Worker 3c9564a7-3800-4727-b791-b5b88c354183, unchanged deployment f609425c-8f23-48c1-a0b7-d3793da78fe3, zero unresolved failures and both owned tails removed. Latest successful hosted deployment remains workflow 37973107201/source 3d56bb97c2f8bcc2d3a7e263f10b416c00eb8f7a; subsequent main 4f3dd65bbb77bd548fde7aa17bea39b4812457e5 is evidence-only with successful CI 37977860318.",
+      "waitCondition": "None for the owned-domain launch slice. Actual secure GitHub account choice submitted as OneClickPostFactory. Canonical HTTPS receipt at 2026-10-09T22:25:29.744Z\u201322:25:33.617Z passes discovery, callback state/issuer, code exchange, authenticated read-only MCP, refresh and refreshed MCP. Own new grant revocation is confirmed and revoked access denied. Credential absent; zero model starts, credential setups or repository mutations. Client-ID SHA256 22ee9a4bcc2d7e5f5e145c2bbb4b457706fa81fb82d2499d870cfe724a037902. Fresh client consent does not establish first-ever identity history. Non-secret client registration metadata remains under the provider public API limit. E-117 records the actual healthy 19:00:45Z scheduled sweep on Worker 3c9564a7-3800-4727-b791-b5b88c354183, unchanged deployment f609425c-8f23-48c1-a0b7-d3793da78fe3, zero unresolved failures and both owned tails removed. Latest successful hosted deployment remains workflow 37973107201/source 3d56bb97c2f8bcc2d3a7e263f10b416c00eb8f7a; subsequent main 4f3dd65bbb77bd548fde7aa17bea39b4812457e5 is evidence-only with successful CI 37977860318.",
       "reentryCondition": "Re-open for a real OAuth, deletion, authority, verifier or production-health regression. Future channel releases keep their own work items and provider evidence; do not replay completed acceptance effects.",
       "dependencies": [
         "CUST-001",
@@ -1982,7 +1983,7 @@
       "accountability": {
         "owner": "DoneState maintainers",
         "status": "active",
-        "nextAction": "Use the Cloudflare-backed test apparatus for one real local publication → v2 handoff → OpsTruth verification loop, then reconcile the final public documentation state.",
+        "nextAction": "Use the Cloudflare-backed test apparatus for one real local publication \u2192 v2 handoff \u2192 OpsTruth verification loop, then reconcile the final public documentation state.",
         "waitCondition": "The npm publication itself is complete. Remaining work is external product acceptance and public documentation closure, not package publication.",
         "staleDate": "2026-10-10"
       },
@@ -2118,7 +2119,7 @@
       "accountability": {
         "owner": "DoneState maintainers and publisher owner",
         "status": "blocked",
-        "nextAction": "Keep controlled owned-domain access live. Reconnect the disposable customer execution credential through the secure form, then prove one fresh sign up → connect → select repo → create objective → execute → unmerged PR → OpsTruth VERIFIED → inspect account → delete account journey with evidence at every step. Complete the remaining LEGAL-001 publisher requirements before unrestricted self-serve GA. Continue external distribution channels independently.",
+        "nextAction": "Keep controlled owned-domain access live. Reconnect the disposable customer execution credential through the secure form, then prove one fresh sign up \u2192 connect \u2192 select repo \u2192 create objective \u2192 execute \u2192 unmerged PR \u2192 OpsTruth VERIFIED \u2192 inspect account \u2192 delete account journey with evidence at every step. Complete the remaining LEGAL-001 publisher requirements before unrestricted self-serve GA. Continue external distribution channels independently.",
         "waitCondition": "Customer execution credential must be reconnected securely. LEGAL-001 remains blocked on its existing publisher requirements.",
         "staleDate": "2026-10-09"
       },
@@ -2692,7 +2693,7 @@
       "date": "2026-10-09",
       "identity": "Fresh customer OAuth passes and authorised owned-domain GA decision recorded",
       "situation": "The user requested a renewed approval prompt after expired secure requests. A new short-lived client session reached GitHub; the secure chooser submitted the customer account and the actual canonical callback completed. Earlier failed and interrupted attempts remain historical.",
-      "verification": "Actual secure GitHub account choice submitted as OneClickPostFactory. Canonical HTTPS receipt at 2026-10-09T22:25:29.744Z–22:25:33.617Z passes discovery, callback state/issuer, code exchange, authenticated read-only MCP, refresh and refreshed MCP. Own new grant revocation is confirmed and revoked access denied. Credential absent; zero model starts, credential setups or repository mutations. Client-ID SHA256 22ee9a4bcc2d7e5f5e145c2bbb4b457706fa81fb82d2499d870cfe724a037902. Fresh client consent does not establish first-ever identity history. Non-secret client registration metadata remains under the provider public API limit. Receipt: evidence/ga-20261009/https-oauth-passed.json. E-117 records the actual healthy 19:00:45Z scheduled sweep on Worker 3c9564a7-3800-4727-b791-b5b88c354183, unchanged deployment f609425c-8f23-48c1-a0b7-d3793da78fe3, zero unresolved failures and both owned tails removed. Latest successful hosted deployment remains workflow 37973107201/source 3d56bb97c2f8bcc2d3a7e263f10b416c00eb8f7a; subsequent main 4f3dd65bbb77bd548fde7aa17bea39b4812457e5 is evidence-only with successful CI 37977860318. E-109 preserves selected-App execution, pinned OpsTruth VERIFIED, scoped indexed deletion and temporary Write removal. E-103/E-105 preserve live policy wording; support-drill.json preserves procedural support evidence.",
+      "verification": "Actual secure GitHub account choice submitted as OneClickPostFactory. Canonical HTTPS receipt at 2026-10-09T22:25:29.744Z\u201322:25:33.617Z passes discovery, callback state/issuer, code exchange, authenticated read-only MCP, refresh and refreshed MCP. Own new grant revocation is confirmed and revoked access denied. Credential absent; zero model starts, credential setups or repository mutations. Client-ID SHA256 22ee9a4bcc2d7e5f5e145c2bbb4b457706fa81fb82d2499d870cfe724a037902. Fresh client consent does not establish first-ever identity history. Non-secret client registration metadata remains under the provider public API limit. Receipt: evidence/ga-20261009/https-oauth-passed.json. E-117 records the actual healthy 19:00:45Z scheduled sweep on Worker 3c9564a7-3800-4727-b791-b5b88c354183, unchanged deployment f609425c-8f23-48c1-a0b7-d3793da78fe3, zero unresolved failures and both owned tails removed. Latest successful hosted deployment remains workflow 37973107201/source 3d56bb97c2f8bcc2d3a7e263f10b416c00eb8f7a; subsequent main 4f3dd65bbb77bd548fde7aa17bea39b4812457e5 is evidence-only with successful CI 37977860318. E-109 preserves selected-App execution, pinned OpsTruth VERIFIED, scoped indexed deletion and temporary Write removal. E-103/E-105 preserve live policy wording; support-drill.json preserves procedural support evidence.",
       "accountability": {
         "owner": "Publisher owner",
         "status": "complete",
@@ -3481,6 +3482,27 @@
         "nextAction": "Verify the destination organisation, transfer the existing App and confirm selected access, exact fixture diff and signed OpsTruth proof.",
         "waitCondition": "Require verified organisation control, protected release checks and customer confirmation. Keep paid execution paused.",
         "staleDate": "2027-01-02"
+      }
+    },
+    {
+      "id": "E-168",
+      "date": "2026-12-29",
+      "identity": "Original AgentProof release recovery: quota timing and typed pre-signing refusal candidate",
+      "situation": "Release 416342082 remains the original published effect. Main and all seven open PR heads were inspected; unrelated PR211 owns E-166/E-167. This unintegrated candidate is recorded as E-168 while its earlier quota artifacts retain their exact historical bytes.",
+      "verification": "The checker imports the exact 26-file DoneState source inventory. Distinct final AP34/DS49 service tests and actual OpsTruth root/fresh-service checks passed. Original interop remains one signing call/one lookup/zero publication requests over a 90-day fixture delay. The added quota fixture records two signing RPC attempts but only one issued/persisted receipt and one lookup. Fresh offline root npm ci and full checks also passed separately: AgentProof 78 compiled plus 22 script tests; DoneState 16 CI-policy plus 107 root/script tests. Original lock-SRI-verified cached tarballs seeded empty private caches. AP/DS native service checks remain pending; protected CI and deployment are separate.",
+      "content": "Preserve bounded reset/backoff timing and original durable identity. Treat a typed refusal before any signing effect differently from a lost signing acknowledgement; retain normal receipt lookup and fail-closed ambiguous outcomes.",
+      "measurement": "Live predecessor snapshot at 03:25: AUTHORISED, SCHEDULED OBSERVE, attempts7, next04:18:15.353Z, no sign intent/receipt/decision. Original deadline remains 2027-01-01T02:15:13.372Z. All source fixtures made zero additional publication requests.",
+      "outcome": "LOCAL_VALIDATED candidate only; candidate deployment NOT_OBSERVED, production acceptance PENDING, settledAt null. AGENTPROOF-001 stays blocked and RELEASE-001 remains complete and unchanged.",
+      "accountability": {
+        "owner": "DoneState and AgentProof maintainers",
+        "status": "blocked",
+        "nextAction": "Complete the remaining native service checks and protected integration, then reconcile only the existing release through the normal private path. Require its genuine signed receipt, fresh independent OpsTruth decision and original durable settlement before closure.",
+        "waitCondition": "The deployed predecessor was SCHEDULED at OBSERVE after seven quota refusals in the 03:25 readback. The typed pre-signing refusal candidate is locally validated but not deployed; no receipt or independent terminal decision is present.",
+        "staleDate": "2027-01-02"
+      },
+      "artifact": {
+        "path": "docs/evidence/agentproof-typed-quota-checkpoint-20261229.json",
+        "sha256": "dfdfdb2f820a9cfff1eed546565a84a77c0ce5756d6dcb54a46bd837343c174f"
       }
     }
   ]

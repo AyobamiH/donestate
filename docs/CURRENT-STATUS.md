@@ -9,11 +9,19 @@ The publisher portal on 26 December shows [DoneState](https://chatgpt.com/plugin
 
 The canonical recovery order, owners, wait conditions, stale dates, and Evidence Story Bank are generated from `governance/project-ledger.json` into [Project state](PROJECT-STATE.md). Any consequential code, workflow, contract, deployment, distribution, or external-state change must update that ledger in the same change. Generated project state is never hand-edited.
 
-## Release recovery checkpoint — 21 October 2026
+## Release recovery checkpoint — 29 December 2026
 
-<!-- Current release recovery evidence: E-153 -->
+<!-- Current release recovery evidence: E-168 -->
 
 Release acceptance: **PENDING**.
+
+[E-168](evidence/agentproof-typed-quota-checkpoint-20261229.json) binds the current candidate's exact 26-file source inventory and distinct AP34/DS49/OpsTruth root-and-service checks. The original 90-day lost-acknowledgement fixture retains one signing call, one lookup and zero publication requests. The added typed-quota fixture made two signing RPC attempts but issued and persisted only one receipt, followed by one lookup; it made no publication request.
+
+[Fresh isolated root validation](evidence/ap-ds-fresh-offline-root-20261229.json) completed at `2026-12-29T04:04:24Z`: both AgentProof and DoneState passed a fresh offline `npm ci` and full `npm run check`. AgentProof ran 78 compiled and 22 script tests; DoneState ran 16 CI-policy and 107 root/script tests. The caches started empty and were seeded only with original npm tarballs verified against exact lockfile integrity. AP/DS native service runtime and dry-run checks remain pending normal A5 guard admission; these private root results do not replace protected CI. The source report preserves the earlier guard refusal and separate service evidence.
+
+The dated 03:25 live snapshot describes the **deployed predecessor**: `AUTHORISED`, `SCHEDULED`, stage `OBSERVE`, seven attempts, next wake `2026-12-29T04:18:15.353Z`, no signing intent, receipt or independent decision. The original deadline remains `2027-01-01T02:15:13.372Z`. The 03:30 provider readback is retained separately. This typed-refusal candidate is **not deployed**; its root validation passed, while native service validation and protected integration remain separate outstanding gates. Production acceptance remains pending with no settlement timestamp.
+
+AgentProof #23/#24 and DoneState #201 are already merged. Existing deterministic Cloudflare Durable Object recovery is active against the original effect. Preserve the original authority, fence, completion times and budget; do not issue another publication request. PiHarness remains deferred. The earlier unintegrated quota checkpoint and source report remain byte-identical historical candidate evidence; E-166/E-167 in unrelated PR211 are preserved for their existing owner. Older dated checkpoints below retain their original observations. Both `AGENTPROOF-001`'s blocked status and the completed `RELEASE-001` are preserved.
 
 [E-153](evidence/agentproof-90-days-20261226.json) tests a 90-day delay and a lost signer response. Original publication and fresh observation times have different roles. A fixture decision cannot settle the production run.
 

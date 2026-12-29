@@ -1,0 +1,101 @@
+{
+  "schema": "donestate.agentproof.release-recovery-source-checks.v1",
+  "engineeringOnly": true,
+  "observedAt": "2026-12-29T02:21:37.491253+00:00",
+  "sources": {
+    "agentproof": {
+      "commit": "4407d4f0114051651170eb180b8db63356d7ed6a"
+    },
+    "opstruth": {
+      "commit": "af40835336f55ac2d3fab45e3304a27c7a18f9ca"
+    },
+    "donestate": {
+      "commit": null,
+      "base": "cbbfee63341c37965ef8774fa6c7fc0b3a90e178",
+      "files": {
+        ".github/workflows/release-controller.yml": "20a5e3239e9901d1678cd08313ecf236d1a83b0a4167fe749a227bfb5ee09129",
+        "scripts/check-documentation-closure.mjs": "93c5196c9eff342938ad739592ad2b06f86e3136ea389eddea1639ba32645a92",
+        "scripts/check-governance-impact.mjs": "864bc5ba034bd3021d306dd4d9efd28bdb9c8725fdbdf1ee4839d9b2af0ecc57",
+        "scripts/check-governance-impact.test.mjs": "6944ec1a3f3d1331d546056ff131de94a9a8c0e1fddc96ad400fed08b0703013",
+        "scripts/check-release-recovery-evidence.mjs": "03a43f54f4c12cf9ab876235ee0202356a8bd59636280aa18deadde5b3f295ce",
+        "scripts/check-release-recovery-evidence.test.mjs": "9cd103f00e5e445e870955a3b21e11de56b1516ba7c9e0ae97d2f8931d3aa57a",
+        "scripts/check-release-recovery-interop.mjs": "f2bc76267a799f7d242d562b83f80c0b05869fbc552f4e2454ffefc9e84c9806",
+        "scripts/render-project-state.mjs": "0bc67b1ae6a0e6f754eb6662cd0b76c90a19828a6b5319a74a0d128d1bccf7e8",
+        "services/release-controller/package-lock.json": "866bd49edcf196db2f83d70289d91c36912bb6cbe6d30acf8b2dd17e0a880e5e",
+        "services/release-controller/package.json": "db562f54be94e6800158150f308da325d83863b9390d3689705708e96463214a",
+        "services/release-controller/src/controller.mjs": "9cea6e51b4976f516e46bf8f62a1be256b1d26a30363e652d0c2af7c41981f84",
+        "services/release-controller/src/entrypoints.mjs": "effdc536cccd9f3c52c80bca843cc72986c70c787b233662ebd3d8c0a997da0b",
+        "services/release-controller/src/identity.mjs": "0f304b7b0780861d81c04cf6e4cb7d437a4fb3be4f0fdf36d43794dc66e2ef8a",
+        "services/release-controller/src/readback-recovery.mjs": "8c6dd811fa91e185b8084ae33116bbe6e4c694faf219eb94f61be784593e12bb",
+        "services/release-controller/src/readback.mjs": "69923d18b8852632d1814ca60c43aa1e3f9dfd4ed0b8be4c786047fafbb0a37d",
+        "services/release-controller/src/reservation.mjs": "335f9d199b60d76626cf4ce9dddb60257e9dcaa4f2853ccaca144bfd00ac6329",
+        "services/release-controller/src/worker.mjs": "bd4440063c75035ba31407e0e3c5710593a097a719ace13969e6d4e0017d86b6",
+        "services/release-controller/test/controller.test.mjs": "da16faf23a3103940cc192b5694df7274cf548bf33a8f01ee000a8e5bae7e6c7",
+        "services/release-controller/test/fixtures.mjs": "51e8d9f37a8d42a0a1cd814cb50565879ba564ae8471c63fe132d3e9b5198aa6",
+        "services/release-controller/test/readback-fixtures.mjs": "e0e5a9468281401e0d9e4e9bed74db64652c0dbc6793bcf1a2702147aad92373",
+        "services/release-controller/test/readback-recovery.test.mjs": "4260ac48f8341df5524207f0c9ac897ea4345aab0a1faad0c579bfbd6e0693e8",
+        "services/release-controller/test/workerd-recovery.check.mjs": "a106bfeb66ab797e5caa23b33007e754a7c0140777f6a77f513dcd6aa7300a64",
+        "services/release-controller/wrangler.jsonc": "df7f73491da19ca6bff6a26ebd662a611b5ecb68b2a6bc5d5c2929aa6d527713",
+        "src/hash.ts": "96d4b63535983ca05561c2d94dcde3682355d8d92d32b74ff3582d22756f3510",
+        "src/release-v1-evidence.ts": "d4512455fe2bbad4ed1eadc13f88f7793526c3bfe9eb0871222c7813872a0d95",
+        "src/release-v1-handoff.ts": "f2d340b01e4daf3ef7057f50e1d057f4cb4ca1509f34c9e1f68f3370b6a97536"
+      }
+    }
+  },
+  "checks": [
+    {
+      "repository": "agentproof",
+      "result": "PASS",
+      "exitCode": 0,
+      "command": "node scripts/check-release-recovery-interop.mjs --agentproof-root $AP --opstruth-root $OT",
+      "stdout": "{\n  \"schema\": \"release-recovery-cross-service-fixture.v1\",\n  \"fixtureOnly\": true,\n  \"publicationAgeDays\": 90,\n  \"observedAt\": \"2026-12-29T02:21:37.420Z\",\n  \"fixtureClock\": \"2027-01-16T11:43:03.004Z\",\n  \"outcome\": \"VERIFIED\",\n  \"outageReason\": \"public_readback_unavailable\",\n  \"reconstructedBetweenStages\": true,\n  \"completionPreserved\": true,\n  \"additionalPublicationRequests\": 0,\n  \"providerGetCount\": 12,\n  \"alarmAttempts\": 5,\n  \"signingCalls\": 1,\n  \"reconciliationReads\": 1,\n  \"signerResponseLost\": true,\n  \"terminalDuplicateNoOp\": true,\n  \"sourceHashes\": {\n    \"agentproof\": \"36d8d38ebfb149ac5470dcfbc0aa3124ba0820b0fbcf6e763f2fde0a4c656319\",\n    \"opstruth\": \"d4df1b2485a38870cc745676faa8daf958d510560d92dbb36de2abf9ebbdef72\"\n  }\n}\n",
+      "stdoutSha256": "68480849040bd70a94441206171f1250ba83a4dd592a3d42614185b4b10960a2"
+    },
+    {
+      "repository": "opstruth",
+      "result": "PASS",
+      "exitCode": 0,
+      "command": "node scripts/check-release-recovery-interop.mjs --agentproof-root $AP --opstruth-root $OT",
+      "stdout": "{\n  \"schema\": \"release-recovery-cross-service-fixture.v1\",\n  \"fixtureOnly\": true,\n  \"publicationAgeDays\": 90,\n  \"observedAt\": \"2026-12-29T02:21:37.420Z\",\n  \"fixtureClock\": \"2027-01-16T11:43:03.004Z\",\n  \"outcome\": \"VERIFIED\",\n  \"outageReason\": \"public_readback_unavailable\",\n  \"reconstructedBetweenStages\": true,\n  \"completionPreserved\": true,\n  \"additionalPublicationRequests\": 0,\n  \"providerGetCount\": 12,\n  \"alarmAttempts\": 5,\n  \"signingCalls\": 1,\n  \"reconciliationReads\": 1,\n  \"signerResponseLost\": true,\n  \"terminalDuplicateNoOp\": true,\n  \"sourceHashes\": {\n    \"agentproof\": \"36d8d38ebfb149ac5470dcfbc0aa3124ba0820b0fbcf6e763f2fde0a4c656319\",\n    \"opstruth\": \"d4df1b2485a38870cc745676faa8daf958d510560d92dbb36de2abf9ebbdef72\"\n  }\n}\n",
+      "stdoutSha256": "68480849040bd70a94441206171f1250ba83a4dd592a3d42614185b4b10960a2"
+    },
+    {
+      "repository": "donestate",
+      "result": "PASS",
+      "exitCode": 0,
+      "command": "node scripts/check-release-recovery-interop.mjs --agentproof-root $AP --opstruth-root $OT",
+      "stdout": "{\n  \"schema\": \"release-recovery-cross-service-fixture.v1\",\n  \"fixtureOnly\": true,\n  \"publicationAgeDays\": 90,\n  \"observedAt\": \"2026-12-29T02:21:37.420Z\",\n  \"fixtureClock\": \"2027-01-16T11:43:03.004Z\",\n  \"outcome\": \"VERIFIED\",\n  \"outageReason\": \"public_readback_unavailable\",\n  \"reconstructedBetweenStages\": true,\n  \"completionPreserved\": true,\n  \"additionalPublicationRequests\": 0,\n  \"providerGetCount\": 12,\n  \"alarmAttempts\": 5,\n  \"signingCalls\": 1,\n  \"reconciliationReads\": 1,\n  \"signerResponseLost\": true,\n  \"terminalDuplicateNoOp\": true,\n  \"sourceHashes\": {\n    \"agentproof\": \"36d8d38ebfb149ac5470dcfbc0aa3124ba0820b0fbcf6e763f2fde0a4c656319\",\n    \"opstruth\": \"d4df1b2485a38870cc745676faa8daf958d510560d92dbb36de2abf9ebbdef72\"\n  }\n}\n",
+      "stdoutSha256": "68480849040bd70a94441206171f1250ba83a4dd592a3d42614185b4b10960a2"
+    },
+    {
+      "repository": "donestate",
+      "result": "PASS",
+      "exitCode": 0,
+      "command": "node --test services/release-controller/test/*.test.mjs",
+      "stdout": "✔ durable authorised run, handoff, independent terminal result and recovery are idempotent (22.752932ms)\n✔ foreign workflow, target drift, absent run and premature settlement cannot change state (3.96882ms)\n✔ tampered or foreign receipts and wrong run IDs are rejected before handoff (9.232158ms)\n✔ unsigned, stale, wrong signer, wrong target, expired handoff and changed terminal evidence fail closed (35.285863ms)\n✔ signer outage and colliding roles cannot reserve or advance a run (3.244886ms)\n✔ OIDC exact identity rejects foreign claims and admits authenticated recovery attempts (0.812832ms)\n✔ anonymous, publisher credential and unsupported route requests are rejected (7.663642ms)\n✔ every trust role is frozen before receipt and settlement (34.535833ms)\n✔ valid signed negative decisions are immutable terminal outcomes (13.912799ms)\n✔ same-run recovery can refresh an expired handoff without authorising a new release (13.064485ms)\n✔ handoff renewal cannot extend the receipt deadline for settlement (7.578924ms)\n✔ fresh signed fence reservation resumes exact unexecuted authority and preserves history (11.001736ms)\n✔ recovery rejects stale, tampered, foreign, attempted and changed authority proofs without writes (41.673383ms)\n✔ receipt or terminal evidence forbids recovery and execution before recovery is refused (13.975378ms)\n✔ recovery grant is signed only after durable commit and signer outage cannot admit a receipt (5.916957ms)\n✔ two-day-old signed execution recovers through fresh readback without renewed authority or publication (64.240661ms)\n✔ provider outage longer than two days resumes from durable backoff after object reconstruction (333.843677ms)\n✔ crash after durable lease and lost signer response preserve receipt identity and permanent execution evidence (28.491992ms)\n✔ persisted receipt survives observation expiry and lost verifier response without being reissued (34.727383ms)\n✔ duplicate concurrent alarm delivery performs one bounded RPC for the current lease (7.596093ms)\n✔ unsigned contradiction blocks recovery without fabricating a terminal DoneState verdict (19.159434ms)\n✔ separately signed negative decisions remain immutable terminal evidence (44.46429ms)\n✔ authority expiring during independent I/O returns to fresh observation while retaining the receipt (69.216965ms)\n✔ only bounded public transport diagnostics survive retry and audit persistence (8.98614ms)\n✔ retry and elapsed-time budgets stop visibly without clearing existing authority (15.387245ms)\n✔ fresh sidecar cannot substitute for stale, altered or untrusted predecessor evidence (15.002917ms)\n✔ trust or predecessor drift halts a scheduled run before outbound work (16.778096ms)\n✔ scheduled bootstrap only resumes an existing pinned record and private paths stay off public routing (9.068343ms)\n✔ bootstrap repairs an interruption between persisting a pending stage and scheduling its alarm (3.584332ms)\n✔ sign timeout reconciles the persisted receipt and never repeats signing (26.661208ms)\n✔ interrupted signing lease only reconciles, including when absence persists beyond observation expiry (35.828135ms)\n✔ legacy interrupted signing records cannot replay the mutating call (27.127113ms)\n✔ reconciliation rejects substituted receipt evidence without another signer call (15.372017ms)\n✔ quota reset delays durable retries without spending attempts or repeating publication (25.418596ms)\n✔ rate limit hints respect the backoff floor and bounded retry policy (26.473241ms)\nℹ tests 35\nℹ suites 0\nℹ pass 35\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 987.470669\n",
+      "stdoutSha256": "14493620f61b76bc0e65aa3041bab3593cdf9af8f6b39af723c247fd2f8b7e89"
+    }
+  ],
+  "crossServiceFixture": {
+    "schema": "release-recovery-cross-service-fixture.v1",
+    "fixtureOnly": true,
+    "publicationAgeDays": 90,
+    "observedAt": "2026-12-29T02:21:37.420Z",
+    "fixtureClock": "2027-01-16T11:43:03.004Z",
+    "outcome": "VERIFIED",
+    "outageReason": "public_readback_unavailable",
+    "reconstructedBetweenStages": true,
+    "completionPreserved": true,
+    "additionalPublicationRequests": 0,
+    "providerGetCount": 12,
+    "alarmAttempts": 5,
+    "signingCalls": 1,
+    "reconciliationReads": 1,
+    "signerResponseLost": true,
+    "terminalDuplicateNoOp": true,
+    "sourceHashes": {
+      "agentproof": "36d8d38ebfb149ac5470dcfbc0aa3124ba0820b0fbcf6e763f2fde0a4c656319",
+      "opstruth": "d4df1b2485a38870cc745676faa8daf958d510560d92dbb36de2abf9ebbdef72"
+    }
+  }
+}
