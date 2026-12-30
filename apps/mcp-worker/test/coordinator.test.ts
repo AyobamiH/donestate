@@ -416,7 +416,12 @@ for (const expired of [false, true]) {
       await expect(instance.handoff("operator")).rejects.toThrow();
       await instance.alarm();
       expect(await instance.get("operator")).toEqual(after);
+      expect(await state.storage.getAlarm()).not.toBeNull();
+      // This fixture deliberately leaves a retry pending. Retire its wakeup
+      // before another sandbox test takes ownership of the shared stop spy.
+      await state.storage.deleteAlarm();
     });
+    expect(await runDurableObjectAlarm(stub)).toBe(false);
   });
 }
 
