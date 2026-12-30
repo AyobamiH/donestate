@@ -1,0 +1,4325 @@
+{
+  "schema": "donestate.agentproof.fresh-offline-root-checks.v1",
+  "engineeringOnly": true,
+  "status": "PASS",
+  "startedAt": "2026-12-29T04:03:08.393134+00:00",
+  "completedAt": "2026-12-29T04:04:24.039409+00:00",
+  "runtime": {
+    "node": "v24.24.0",
+    "npm": "11.21.3",
+    "git": "git version 2.56.1",
+    "platform": "linux",
+    "architecture": "x64"
+  },
+  "sources": {
+    "agentproof": {
+      "commit": "9754ded2dc11453b2d3e94cbd8952e83f90571b3",
+      "mode": "exact git archive"
+    },
+    "donestate": {
+      "baseCommit": "b4bc6056f71e046b6fd7cca63eddae007bee7121",
+      "mode": "tracked source plus four explicit E-168 evidence files; working bytes, not a clean commit"
+    }
+  },
+  "archiveSha256": "16a7627426fb49cb27c76f62d362428567402491dcd2e351762af0b6c8bfe614",
+  "sourceSnapshotSha256": "07eb5ba995ec777071ee5dc0a814efdde6e5287738c3143aeb65fd1b8b861ad5",
+  "sourceFiles": [
+    {
+      "path": "source/agentproof/.circleci/config.yml",
+      "kind": "file",
+      "bytes": 2708,
+      "mode": "0o664",
+      "sha256": "eac0a9bca5d4ebae8e5d708da2084c5d70e09cfde98b9ad8133388937689b986"
+    },
+    {
+      "path": "source/agentproof/.github/CODEOWNERS",
+      "kind": "file",
+      "bytes": 12,
+      "mode": "0o664",
+      "sha256": "a9cb5e71093d2445c1ba3417013a148a3477ab4ffd995c262e0580ee3bd6f28e"
+    },
+    {
+      "path": "source/agentproof/.github/ISSUE_TEMPLATE/adoption.yml",
+      "kind": "file",
+      "bytes": 1353,
+      "mode": "0o664",
+      "sha256": "81ddd6edd6a7aa2ad1039eb35128f90c5db974656251fd464b4f42d4ef30ff13"
+    },
+    {
+      "path": "source/agentproof/.github/workflows/ci.yml",
+      "kind": "file",
+      "bytes": 1463,
+      "mode": "0o664",
+      "sha256": "5c92925726c0ad08bdb19efe863e422e8442080f29cc7175d7e52bb36de48c65"
+    },
+    {
+      "path": "source/agentproof/.github/workflows/production-provider-canary.yml",
+      "kind": "file",
+      "bytes": 1190,
+      "mode": "0o664",
+      "sha256": "c77557d2f9197a29a52afba5c5994fa6a64aadf5e62de129e4215311b8cd841b"
+    },
+    {
+      "path": "source/agentproof/.github/workflows/production-provider-check.yml",
+      "kind": "file",
+      "bytes": 649,
+      "mode": "0o664",
+      "sha256": "29eb31d4269fda6d1620b32268b24a750614efc15ce47a3d83a1ffa61222a9db"
+    },
+    {
+      "path": "source/agentproof/.github/workflows/release-github-prerelease.yml",
+      "kind": "file",
+      "bytes": 3519,
+      "mode": "0o664",
+      "sha256": "7dcd1fba33e75ed703941e223304bc558614e35dd209abfa694ec5bfb10af803"
+    },
+    {
+      "path": "source/agentproof/.github/workflows/release-prerelease.yml",
+      "kind": "file",
+      "bytes": 3800,
+      "mode": "0o664",
+      "sha256": "b569844706a66118ec25fc39451f9a8e19f2271dbd703a8f644073c6ae2ec1dd"
+    },
+    {
+      "path": "source/agentproof/.github/workflows/release-provider-check.yml",
+      "kind": "file",
+      "bytes": 959,
+      "mode": "0o664",
+      "sha256": "605bed4823d0f0a1da6e26e7b91d378877ea2e9fd765126202e9e407717d2b3a"
+    },
+    {
+      "path": "source/agentproof/.github/workflows/release-readiness.yml",
+      "kind": "file",
+      "bytes": 1378,
+      "mode": "0o664",
+      "sha256": "4ddd0a11696270f0022f5634f39e558c7b87182fc306119e2bb79da3194496b6"
+    },
+    {
+      "path": "source/agentproof/.gitignore",
+      "kind": "file",
+      "bytes": 104,
+      "mode": "0o664",
+      "sha256": "5f1259ce4421bf282777f4896925622a84ceee8d79da2a92cbc98a27148a87a6"
+    },
+    {
+      "path": "source/agentproof/AGENTS.md",
+      "kind": "file",
+      "bytes": 1112,
+      "mode": "0o664",
+      "sha256": "a3078206d907f56f5877977143ab49f8cc7b4688e8d9799c55a17fe0c8f2632a"
+    },
+    {
+      "path": "source/agentproof/CHANGELOG.md",
+      "kind": "file",
+      "bytes": 5118,
+      "mode": "0o664",
+      "sha256": "b02dcdf1f2fef40c2323751c595c6d5f35a1bdc3781967747bd6bf67212f0f3d"
+    },
+    {
+      "path": "source/agentproof/CONTRIBUTING.md",
+      "kind": "file",
+      "bytes": 748,
+      "mode": "0o664",
+      "sha256": "07d94c651cbb5177f3d6cea3454bbe9bbb512c30a0bdedd0d991565496255931"
+    },
+    {
+      "path": "source/agentproof/LICENSE",
+      "kind": "file",
+      "bytes": 11358,
+      "mode": "0o664",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "source/agentproof/README.md",
+      "kind": "file",
+      "bytes": 17053,
+      "mode": "0o664",
+      "sha256": "76ef9befd4b3065e3fd76ce5d7abd9337c81d4fdfedb31ecadbf84e0be5018ce"
+    },
+    {
+      "path": "source/agentproof/SECURITY.md",
+      "kind": "file",
+      "bytes": 3294,
+      "mode": "0o664",
+      "sha256": "4590627302a4c87bf8ca047b0c283fff33910a07375828511030f8aa079e4695"
+    },
+    {
+      "path": "source/agentproof/VISION.md",
+      "kind": "file",
+      "bytes": 3449,
+      "mode": "0o664",
+      "sha256": "ec3918a6669ca0d3f8f73890930d12ca9119b3d849f3220e554726d14921943c"
+    },
+    {
+      "path": "source/agentproof/ci/cloudflare/DECISION.md",
+      "kind": "file",
+      "bytes": 2101,
+      "mode": "0o664",
+      "sha256": "84756804fa9f696506d0e5682a55eb549af4058dc42ea2ce59d203119c9bedec"
+    },
+    {
+      "path": "source/agentproof/ci/cloudflare/README.md",
+      "kind": "file",
+      "bytes": 3719,
+      "mode": "0o664",
+      "sha256": "d74427b2ecf6118f4f0a915d91e2276c0d54c3d5963d7dcd717a1ab74d9984af"
+    },
+    {
+      "path": "source/agentproof/ci/cloudflare/manifest.json",
+      "kind": "file",
+      "bytes": 4034,
+      "mode": "0o664",
+      "sha256": "76e7a88b63da4dc14e0e53891f053cdce0a781411ea4dd53eaa6ab2f5494ba98"
+    },
+    {
+      "path": "source/agentproof/ci/cloudflare/run.mjs",
+      "kind": "file",
+      "bytes": 18038,
+      "mode": "0o664",
+      "sha256": "0d343d155136c4827d47bdd6d7c2b8499c31cb3e9cf60f46726fd4cdb79a9e54"
+    },
+    {
+      "path": "source/agentproof/ci/cloudflare/run.test.mjs",
+      "kind": "file",
+      "bytes": 4340,
+      "mode": "0o664",
+      "sha256": "59d3c1a71d4cca0419e86fafa93a59d803496ed7564d1f32d7c76fb761c1d073"
+    },
+    {
+      "path": "source/agentproof/docs/ADOPTION-VALIDATION.md",
+      "kind": "file",
+      "bytes": 1618,
+      "mode": "0o664",
+      "sha256": "73cb9754439500f13d3ec9623e86bfe7dad6142c508870c3902a4ff16d28e3fb"
+    },
+    {
+      "path": "source/agentproof/docs/ARCHITECTURE.md",
+      "kind": "file",
+      "bytes": 1525,
+      "mode": "0o664",
+      "sha256": "0d8a8b2075fabb5d945d6375511bef47ca2337a452be430910e2de7e3d83019d"
+    },
+    {
+      "path": "source/agentproof/docs/CURRENT-STATUS.md",
+      "kind": "file",
+      "bytes": 29182,
+      "mode": "0o664",
+      "sha256": "7d17027f08966d2b7e820aaa7903d5883f650077226e94f50c7467cc5be454bc"
+    },
+    {
+      "path": "source/agentproof/docs/DECISION-LOG.md",
+      "kind": "file",
+      "bytes": 18656,
+      "mode": "0o664",
+      "sha256": "78b2cd1371f1087e7c1d35889782247cdae352f51efb98dec1b749a972c0dba2"
+    },
+    {
+      "path": "source/agentproof/docs/NPM-RELEASE.md",
+      "kind": "file",
+      "bytes": 10774,
+      "mode": "0o664",
+      "sha256": "65e02f7c43d8632a53da02a15956077f64ab605caa121bab2541fde04359b6b9"
+    },
+    {
+      "path": "source/agentproof/docs/PRODUCT-NORTH-STAR.md",
+      "kind": "file",
+      "bytes": 1574,
+      "mode": "0o664",
+      "sha256": "21429192251793ab60bf5b366d6e754dfa7aa2877ec3599f4f558a3c2c372eb0"
+    },
+    {
+      "path": "source/agentproof/docs/PROJECT-DIRECTION.md",
+      "kind": "file",
+      "bytes": 5591,
+      "mode": "0o664",
+      "sha256": "3b4e4621840b98ae956e8f9bac064429cbf2a44992bfcf5860a7e678c770b54c"
+    },
+    {
+      "path": "source/agentproof/docs/ROADMAP.md",
+      "kind": "file",
+      "bytes": 3140,
+      "mode": "0o664",
+      "sha256": "ec8f4b787d647733d11c8959b5148acff4756b12c598464e5bd99a89d2f04489"
+    },
+    {
+      "path": "source/agentproof/docs/TRUST-MODEL.md",
+      "kind": "file",
+      "bytes": 1581,
+      "mode": "0o664",
+      "sha256": "8388a3f78c103cebf488831a2ae6fda15860174099ba402c639597471908b221"
+    },
+    {
+      "path": "source/agentproof/docs/actions/release-v1-candidate.md",
+      "kind": "file",
+      "bytes": 9248,
+      "mode": "0o664",
+      "sha256": "9a8e406e548b61bff10808b42dec9128a40a5c5ef467de61a444dd9fc62d5d1a"
+    },
+    {
+      "path": "source/agentproof/docs/actions/repository-patch-v1.md",
+      "kind": "file",
+      "bytes": 3649,
+      "mode": "0o664",
+      "sha256": "0f473157e9b61f27941e7d6cf1e5cc5e4fb9b7f1b25279fe40bfc56bc70a1f04"
+    },
+    {
+      "path": "source/agentproof/docs/adoption/NATIVE-WINDOWS.md",
+      "kind": "file",
+      "bytes": 6272,
+      "mode": "0o664",
+      "sha256": "dd2819dd574b41aa707e4c69448a763e231525f311bdb79f1c059ab6e0c891ed"
+    },
+    {
+      "path": "source/agentproof/docs/adoption/RC6-FIRST-USE.md",
+      "kind": "file",
+      "bytes": 22916,
+      "mode": "0o664",
+      "sha256": "8aef1f2b8dd620967170ee3a654674a64969b69fc367fe06e5d9e3e0fbd3d30d"
+    },
+    {
+      "path": "source/agentproof/docs/adoption/README.md",
+      "kind": "file",
+      "bytes": 8866,
+      "mode": "0o664",
+      "sha256": "340fc1415ee6ab31e9f8f88bc0db80d501842878bd85ce80e9e53c28c9c78b97"
+    },
+    {
+      "path": "source/agentproof/docs/adoption/install-record.schema.json",
+      "kind": "file",
+      "bytes": 6158,
+      "mode": "0o664",
+      "sha256": "6d9a3960194c0a6c3afc80ce4844d0aa20acbff6bf31cf6b5742dd20fd84eac8"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/engineering-closeout-20261229.md",
+      "kind": "file",
+      "bytes": 21972,
+      "mode": "0o664",
+      "sha256": "04c6de47e0175815aacc3756e860d5977179a082dfa3e5f76e66ccdb34e09d8f"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/engineering-rationalisation-20261229.md",
+      "kind": "file",
+      "bytes": 8352,
+      "mode": "0o664",
+      "sha256": "021f1e5212932ed979b4c45b96376a747fd55a1f2a08bfb13821db9a8bc476ea"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/historical-hosted-opstruth-reverification-20261229.json",
+      "kind": "file",
+      "bytes": 2953,
+      "mode": "0o664",
+      "sha256": "2ee162b811f96ec0c458f4afbb350dcb23ca6943056fee0143de32cc134dcdab"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/hosted-production-canary-acceptance-20261017.md",
+      "kind": "file",
+      "bytes": 3189,
+      "mode": "0o664",
+      "sha256": "232ac3a5c56f6db0013091bfd198a1ad661c5e1c7b643d8a3a2b9f4c35dfd7f5"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/hosted-production-oidc-refusals-20261017.md",
+      "kind": "file",
+      "bytes": 1948,
+      "mode": "0o664",
+      "sha256": "6af35d5aaeebdf6666d78136d664bc35850e0797a375fd0bc218f9d6652b7f4a"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/native-windows-public-consumer-20261229.json",
+      "kind": "file",
+      "bytes": 53331,
+      "mode": "0o664",
+      "sha256": "2795914c6e42187601f802bc3466ac6ecc5711d53fe5a2c32343e2d74ed28cc7"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/npm-rc5-registry-reconciliation.md",
+      "kind": "file",
+      "bytes": 2415,
+      "mode": "0o664",
+      "sha256": "b8578d661dda6e999d1864575b4751a11e9eef410d0e335b876a016959b88f58"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/npm-rc6-registry-reconciliation.md",
+      "kind": "file",
+      "bytes": 3530,
+      "mode": "0o664",
+      "sha256": "a3c8068d5593223f7b41d83d01691f2e0ad81d6af037e81f0e227c1ce8829378"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/operator-incubation-durable-boundary.md",
+      "kind": "file",
+      "bytes": 4356,
+      "mode": "0o664",
+      "sha256": "74a16cb96b9b2b463f027104fa6df92ea0df088e8699e66b67a804f1b146aa68"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/production-acceptance-20261229/compensation_successor-receipt-projection.json",
+      "kind": "file",
+      "bytes": 3064,
+      "mode": "0o664",
+      "sha256": "c5f37f4a984bbe4c53ae8d980ff2b60666da5b6b4cc13235b1cf9d48e78bdb96"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/production-acceptance-20261229/consumer-closeout-observation.json",
+      "kind": "file",
+      "bytes": 11177,
+      "mode": "0o664",
+      "sha256": "1c95847b39ac6dddef963690bb1e1e892aa2482ea6791d7758db72384d083461"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/production-acceptance-20261229/github-release-inventory.json",
+      "kind": "file",
+      "bytes": 795,
+      "mode": "0o664",
+      "sha256": "71ee809a4c08599961d968527818a8be7070e48f64b1ee658b17ce59201c5d50"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/production-acceptance-20261229/historical-hosted-reverification.json",
+      "kind": "file",
+      "bytes": 6549,
+      "mode": "0o664",
+      "sha256": "202c254a89c2b908be9709677aa6bf4157d7c377093e771528cc5b698411d39b"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/production-acceptance-20261229/historical-rc5-distribution-readback.json",
+      "kind": "file",
+      "bytes": 447,
+      "mode": "0o664",
+      "sha256": "21babca160150f57421bbd6c823770c33ec2848f63541ecc93a56bf4c0b4e168"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/production-acceptance-20261229/initial-receipt-projection.json",
+      "kind": "file",
+      "bytes": 2993,
+      "mode": "0o664",
+      "sha256": "f09dc6db8915011ebb4539bc5d6ee47ce701a16bf29fd3a0936b0ad88983c15f"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/production-acceptance-20261229/macos-main-0824836-readback-20261229.json",
+      "kind": "file",
+      "bytes": 3257,
+      "mode": "0o664",
+      "sha256": "f0a54c4c18f94724fe1543915f3d68bb97f21ccd9b32a6f8fb33d348fb51f702"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/production-acceptance-20261229/native-windows-partial-acceptance-20261229.json",
+      "kind": "file",
+      "bytes": 5997,
+      "mode": "0o664",
+      "sha256": "fb9ec543a3e787ad87a576421a5885798c9be733c50f9b607bb884463cbdd409"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/production-acceptance-20261229/public-rc6-acceptance.json",
+      "kind": "file",
+      "bytes": 3776,
+      "mode": "0o664",
+      "sha256": "f141dfe009abe7c71062ce5f2a5f88fe1f87e78189d6eb57d9a1665c0bf5d43e"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/production-acceptance-20261229/registry-version-inventory.json",
+      "kind": "file",
+      "bytes": 817,
+      "mode": "0o664",
+      "sha256": "8ca8ef8b94ebeac1af9fdc707bc2a296ebff5dd107fbeaad928da805fc876a2d"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/production-acceptance-update-20261229.md",
+      "kind": "file",
+      "bytes": 10926,
+      "mode": "0o664",
+      "sha256": "9859970a97dd4db438d4a0ac934305e27c93de9eb504b7d3b7e809ac2b058015"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/rc1-to-rc4-validation-summary.md",
+      "kind": "file",
+      "bytes": 1485,
+      "mode": "0o664",
+      "sha256": "8c3e84aee73d32d7ef5b68814fc7ffd976eb212a28c3446888901548b44404db"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/recovery-20261229/controller-live-0325.json",
+      "kind": "file",
+      "bytes": 16788,
+      "mode": "0o664",
+      "sha256": "b81aaa6b643c234f53f74d756dbc0c5b1861294810a2f4974dd4e7b1a3208339"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/recovery-20261229/recovery-deployment-0330.json",
+      "kind": "file",
+      "bytes": 3809,
+      "mode": "0o664",
+      "sha256": "a4e3819d83e052ef647dc0c1c094c23db1b4eb7855747fdfa035e49f867526b3"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/recovery-engineering-revalidation-20261229.json",
+      "kind": "file",
+      "bytes": 5143,
+      "mode": "0o664",
+      "sha256": "71bbca7eeafae37bd1f79c30406b02d44cacc9e33bc3c4ffaf9cddfeb8149b82"
+    },
+    {
+      "path": "source/agentproof/docs/evidence/release-workers-redirect-failure-20261018.json",
+      "kind": "file",
+      "bytes": 2578,
+      "mode": "0o664",
+      "sha256": "ac96fd43fc4c50b93ca4e05915377dec1a6075f5ac88ad51cf871a7b751cf61a"
+    },
+    {
+      "path": "source/agentproof/docs/protocols/donestate-lifecycle-adapter.md",
+      "kind": "file",
+      "bytes": 2246,
+      "mode": "0o664",
+      "sha256": "d87298afb0591808a2803842936c319ba7938df624f1ef83c17a6aaa2f1d34c1"
+    },
+    {
+      "path": "source/agentproof/docs/protocols/hosted-production-canary.md",
+      "kind": "file",
+      "bytes": 6274,
+      "mode": "0o664",
+      "sha256": "dc409f692964f7ea1d44f516636cae8c718c5109d54c41686c878e8d5fb74438"
+    },
+    {
+      "path": "source/agentproof/docs/protocols/identifier-semantics.md",
+      "kind": "file",
+      "bytes": 1067,
+      "mode": "0o664",
+      "sha256": "d7c07ebda55df4300c57d8436f0dd6ada12761f2327e744b1ca90f3edbe60579"
+    },
+    {
+      "path": "source/agentproof/docs/protocols/production-provider-adapters.md",
+      "kind": "file",
+      "bytes": 7876,
+      "mode": "0o664",
+      "sha256": "1b8e0d4e003d0edbc8d20c125687e0a435324f5fe43d915845eaf00936307a2c"
+    },
+    {
+      "path": "source/agentproof/docs/protocols/production-provider-readiness.md",
+      "kind": "file",
+      "bytes": 4064,
+      "mode": "0o664",
+      "sha256": "1e31bc9e864f3c2df55cdb273748d4549a6fb16442158d208e7927576f1a42be"
+    },
+    {
+      "path": "source/agentproof/docs/protocols/read-only-release-readiness.md",
+      "kind": "file",
+      "bytes": 5203,
+      "mode": "0o664",
+      "sha256": "4908335449c2067d0b3a0180e0e75e168099512c7b1d35cd2028a0953030abf7"
+    },
+    {
+      "path": "source/agentproof/docs/protocols/signed-receipt-v2.md",
+      "kind": "file",
+      "bytes": 1499,
+      "mode": "0o664",
+      "sha256": "a0f2208c63c3d75f101a060c780e140f18b574642703cc2d4e28e5ad4b6b3c9e"
+    },
+    {
+      "path": "source/agentproof/docs/releases/0.1.0-rc.4.md",
+      "kind": "file",
+      "bytes": 617,
+      "mode": "0o664",
+      "sha256": "10d4754ccdd963e02c1768ab4fce9e829034acb70fa90c243a57728c9b8c4408"
+    },
+    {
+      "path": "source/agentproof/docs/releases/0.1.0-rc.5.md",
+      "kind": "file",
+      "bytes": 745,
+      "mode": "0o664",
+      "sha256": "8c2dec7ea957dc98006b1aa40b1a3ad8ef96e02a3d32fc8e13512d1796d0538f"
+    },
+    {
+      "path": "source/agentproof/docs/releases/0.1.0-rc.6.md",
+      "kind": "file",
+      "bytes": 1281,
+      "mode": "0o664",
+      "sha256": "6f50efaac25e1430284d29b3afe574ec60ff43e5b016e8fc34979b22e5c48501"
+    },
+    {
+      "path": "source/agentproof/docs/research/ai-agent-market-research-2026.md",
+      "kind": "file",
+      "bytes": 24733,
+      "mode": "0o664",
+      "sha256": "14dca5f8651af08ebadf5462db3a30dcfde52b89382a8205a0c3431e84c5cedc"
+    },
+    {
+      "path": "source/agentproof/docs/research/repro-outcome-uncertainty/README.md",
+      "kind": "file",
+      "bytes": 9188,
+      "mode": "0o664",
+      "sha256": "6e388995e8ae37f5b40db1c163ecf87e3ceb5eaa8e8a0c8d7b24431c5663eac8"
+    },
+    {
+      "path": "source/agentproof/docs/research/repro-outcome-uncertainty/acceptance-and-open-questions.md",
+      "kind": "file",
+      "bytes": 9912,
+      "mode": "0o664",
+      "sha256": "f73c2468358d9d7f6119edef4527ee920d9cece82110e96ff869d8aecaa6ccef"
+    },
+    {
+      "path": "source/agentproof/docs/research/repro-outcome-uncertainty/negative-control-source-drift-2026-11-01.json",
+      "kind": "file",
+      "bytes": 774,
+      "mode": "0o664",
+      "sha256": "7a2c003e96ef50d3f2817d602cd73d1fb90517e2740e2580d7880a5175af6bf5"
+    },
+    {
+      "path": "source/agentproof/docs/research/repro-outcome-uncertainty/owner-fixture-result-2026-11-01.json",
+      "kind": "file",
+      "bytes": 3579,
+      "mode": "0o664",
+      "sha256": "eca321196adcf4ece46036894b6beca9168f5456c7c90da462ab700c4a0d1aed"
+    },
+    {
+      "path": "source/agentproof/docs/research/repro-outcome-uncertainty/owner-validation-receipt-2026-11-01.json",
+      "kind": "file",
+      "bytes": 1821,
+      "mode": "0o664",
+      "sha256": "a4cb180d654bee5e57f173ea796ea534bf1bc898a66805b23b72cc1e10f64424"
+    },
+    {
+      "path": "source/agentproof/docs/research/repro-outcome-uncertainty/standards-comparison.md",
+      "kind": "file",
+      "bytes": 11096,
+      "mode": "0o664",
+      "sha256": "894c11aeb93a6a3ab0c0381de0fafd2ecfe36dca3cbbc01cd81e14cc6a94d82e"
+    },
+    {
+      "path": "source/agentproof/examples/rc6-sdk-first-use.mjs",
+      "kind": "file",
+      "bytes": 11995,
+      "mode": "0o664",
+      "sha256": "68c2374b62d403b2e7db8d2b73f96202ffa7199f3aa547c9a40a4ff2b76e7daa"
+    },
+    {
+      "path": "source/agentproof/examples/rc6-verify-receipts.mjs",
+      "kind": "file",
+      "bytes": 1248,
+      "mode": "0o664",
+      "sha256": "618848c9d049b36cf41fe75d3eaae31108493ec67ade3e229ad6d3b931ff6978"
+    },
+    {
+      "path": "source/agentproof/fixtures/approval-approved.json",
+      "kind": "file",
+      "bytes": 2826,
+      "mode": "0o664",
+      "sha256": "3a1b60377f7b7b6b25fec6051f7540b8cfc3f618027171ab97e17b48ceff5336"
+    },
+    {
+      "path": "source/agentproof/fixtures/approval-denied.json",
+      "kind": "file",
+      "bytes": 2824,
+      "mode": "0o664",
+      "sha256": "0ff7b6d152e82dcab64b38082dbcd865954126cd2cfbeb70a7006f0f7ff27939"
+    },
+    {
+      "path": "source/agentproof/fixtures/approval-expired.json",
+      "kind": "file",
+      "bytes": 2817,
+      "mode": "0o664",
+      "sha256": "21d773da9809d011f54390cffa879eddf4414efdd49855d7430effcf90a1b497"
+    },
+    {
+      "path": "source/agentproof/fixtures/approval-request.json",
+      "kind": "file",
+      "bytes": 1712,
+      "mode": "0o664",
+      "sha256": "443974733dccaf338f2fb9d2325dd6abdde206c7a6626dff57e3c182ce4982f8"
+    },
+    {
+      "path": "source/agentproof/fixtures/prepared-success.json",
+      "kind": "file",
+      "bytes": 600,
+      "mode": "0o664",
+      "sha256": "d8909957122e2f915329a65a55d6129a83797a3364cb6ec42144ce33f6fc8367"
+    },
+    {
+      "path": "source/agentproof/fixtures/receipt-compensated-successor.json",
+      "kind": "file",
+      "bytes": 7396,
+      "mode": "0o664",
+      "sha256": "3d51c9535425638e1f41ad38b37a38fe49681a9570f9f58930e1f43f251d6eb7"
+    },
+    {
+      "path": "source/agentproof/fixtures/receipt-legacy-rc1.json",
+      "kind": "file",
+      "bytes": 2469,
+      "mode": "0o664",
+      "sha256": "bbf8f8220946e309399a6978534918857fd1af481a344852dae8fdcf07ac035f"
+    },
+    {
+      "path": "source/agentproof/fixtures/receipt-tampered.json",
+      "kind": "file",
+      "bytes": 7155,
+      "mode": "0o664",
+      "sha256": "4b2b2a0cf5618e0760a33a9e8550852b8ce5e063bd7cddacca9ce42e3b513ad4"
+    },
+    {
+      "path": "source/agentproof/fixtures/receipt-trusted.json",
+      "kind": "file",
+      "bytes": 7155,
+      "mode": "0o664",
+      "sha256": "68766b7632137b0d1ce21ef774cff3a6f3be5178521ab43d8af0bc0663b32e8a"
+    },
+    {
+      "path": "source/agentproof/fixtures/receipt-untrusted.json",
+      "kind": "file",
+      "bytes": 7140,
+      "mode": "0o664",
+      "sha256": "6fbd6267a21925052aa1c935e92087294e52e14c58e39d81dbe7153b06057cf1"
+    },
+    {
+      "path": "source/agentproof/fixtures/request.json",
+      "kind": "file",
+      "bytes": 940,
+      "mode": "0o664",
+      "sha256": "27ec019fd2185916e7585f13d34994e6d48f8be5d088a0c684222c77b13b48cf"
+    },
+    {
+      "path": "source/agentproof/fixtures/trust-policy.json",
+      "kind": "file",
+      "bytes": 279,
+      "mode": "0o664",
+      "sha256": "1bb11d1e16551882b2217a5ce73ff1f7c658b8dddf0bfd15729a0fe6598861f5"
+    },
+    {
+      "path": "source/agentproof/integration-harness/.keep",
+      "kind": "file",
+      "bytes": 0,
+      "mode": "0o664",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source/agentproof/integration-harness/demo.ts",
+      "kind": "file",
+      "bytes": 1877,
+      "mode": "0o664",
+      "sha256": "082a213519ed0e87845ef03c510f4d9d47d0ab778238540079a51f3f304088c7"
+    },
+    {
+      "path": "source/agentproof/integration-harness/harness.ts",
+      "kind": "file",
+      "bytes": 11065,
+      "mode": "0o664",
+      "sha256": "4defce340d3da43287581e103072af0dab439902e19b6e0fcdf761fda8ffbebc"
+    },
+    {
+      "path": "source/agentproof/integration-harness/repository-patch-demo.ts",
+      "kind": "file",
+      "bytes": 2768,
+      "mode": "0o664",
+      "sha256": "d248eb362042bda5c3a4f26aaead40570f3d6042f4ead91a25a101f44553c776"
+    },
+    {
+      "path": "source/agentproof/integration-harness/repository-patch-harness.ts",
+      "kind": "file",
+      "bytes": 5830,
+      "mode": "0o664",
+      "sha256": "c5c43889f026c5ba167fdb35146cc4d6135a9245ee0705290b08822608fee394"
+    },
+    {
+      "path": "source/agentproof/migrations/001_agentproof_transaction_state.sql",
+      "kind": "file",
+      "bytes": 1956,
+      "mode": "0o664",
+      "sha256": "105a08326d2b1b62d228e128206707806ee2a18d30594fd745fdbe6b0526ad4c"
+    },
+    {
+      "path": "source/agentproof/migrations/002_agentproof_repository_patch.sql",
+      "kind": "file",
+      "bytes": 1095,
+      "mode": "0o664",
+      "sha256": "acd4b2e8b9e1c0a2dc9f6e292d5a5bfbf1dd759a14c07d02f1f441302015d646"
+    },
+    {
+      "path": "source/agentproof/migrations/003_agentproof_signed_receipt_v2.sql",
+      "kind": "file",
+      "bytes": 756,
+      "mode": "0o664",
+      "sha256": "a65cd892860185586b6eb4a8eeedb14ff245857fe1cde6cef316636466941427"
+    },
+    {
+      "path": "source/agentproof/package-lock.json",
+      "kind": "file",
+      "bytes": 4472,
+      "mode": "0o664",
+      "sha256": "69e1649002a89d83471fa27560ff559be26b4f7b69efe7046eac0a98f7eae483"
+    },
+    {
+      "path": "source/agentproof/package.json",
+      "kind": "file",
+      "bytes": 3059,
+      "mode": "0o664",
+      "sha256": "e9d26d128f42a12398b1298525d45c3cfae6a6f4fafece6f1a0d36da33401ff9"
+    },
+    {
+      "path": "source/agentproof/schemas/agent-proof-error.schema.json",
+      "kind": "file",
+      "bytes": 885,
+      "mode": "0o664",
+      "sha256": "3fed70e91c336b17e04393274c1c2d16ae5450a15f1152ee9d6eccfc7fbb78fb"
+    },
+    {
+      "path": "source/agentproof/schemas/approval-decision.schema.json",
+      "kind": "file",
+      "bytes": 5893,
+      "mode": "0o664",
+      "sha256": "d2062e3d37904f433f5673b45af808bb92c10a67a9c072fefbb5aa0dd3a51001"
+    },
+    {
+      "path": "source/agentproof/schemas/approval-request.schema.json",
+      "kind": "file",
+      "bytes": 3462,
+      "mode": "0o664",
+      "sha256": "9ee65e5c369ce9b19ddc1d89946c32bbb95309e47661e5418a4719e1e6b6bdab"
+    },
+    {
+      "path": "source/agentproof/schemas/execution-request.schema.json",
+      "kind": "file",
+      "bytes": 8042,
+      "mode": "0o664",
+      "sha256": "5ebfa0cbc1285b8da0caa5a0a4e2c136743291a14e18f7e2913a39a93dcfb69e"
+    },
+    {
+      "path": "source/agentproof/schemas/prepared-repository-patch.schema.json",
+      "kind": "file",
+      "bytes": 1187,
+      "mode": "0o664",
+      "sha256": "f95dbd2dcd2a88180231d4c6ef4f639dc886027baa985c48043dff5d597e61ae"
+    },
+    {
+      "path": "source/agentproof/schemas/receipt-verification-result.schema.json",
+      "kind": "file",
+      "bytes": 1604,
+      "mode": "0o664",
+      "sha256": "6d207c7e52d798a63b53294f1fd0bc13c8306790b4c3306b2944ed24f876f671"
+    },
+    {
+      "path": "source/agentproof/schemas/release-v1-approval.schema.json",
+      "kind": "file",
+      "bytes": 1457,
+      "mode": "0o664",
+      "sha256": "f50cff9059ff9eeac78b06f897b64185ed106261d84da18b103707cf88cb7412"
+    },
+    {
+      "path": "source/agentproof/schemas/release-v1-subject.schema.json",
+      "kind": "file",
+      "bytes": 1796,
+      "mode": "0o664",
+      "sha256": "91a7f1e1803ada67a818e752ac6928ac9ddece2ead0d69604c7b674241d5a805"
+    },
+    {
+      "path": "source/agentproof/schemas/release-v2-receipt.schema.json",
+      "kind": "file",
+      "bytes": 9599,
+      "mode": "0o664",
+      "sha256": "5b4557ed1a1e8133fc93f90434040ebdcce77b880a6e3b699049c0c4b3996878"
+    },
+    {
+      "path": "source/agentproof/schemas/repository-patch-request.schema.json",
+      "kind": "file",
+      "bytes": 5780,
+      "mode": "0o664",
+      "sha256": "2043411a53389227ed1ca467e923de6fbac7193d4aee1d0159ac3f062c28ca07"
+    },
+    {
+      "path": "source/agentproof/schemas/signed-receipt.schema.json",
+      "kind": "file",
+      "bytes": 25388,
+      "mode": "0o664",
+      "sha256": "eb5aab16cfbd8f80358f67f922db84034f92c355f377899f9db29d6c7f9d3b60"
+    },
+    {
+      "path": "source/agentproof/schemas/transaction-status.schema.json",
+      "kind": "file",
+      "bytes": 1182,
+      "mode": "0o664",
+      "sha256": "731d359f34316f4cd2168acd0d6f29faa5dcb2c02dd974df1300697fe6264b65"
+    },
+    {
+      "path": "source/agentproof/scripts/acceptance.mjs",
+      "kind": "file",
+      "bytes": 14715,
+      "mode": "0o664",
+      "sha256": "105f0fd310245640c0acdb14ca4f3cbea5a67b432501f5a6d72ee142690f697f"
+    },
+    {
+      "path": "source/agentproof/scripts/adoption-report.mjs",
+      "kind": "file",
+      "bytes": 798,
+      "mode": "0o664",
+      "sha256": "24d8ff0c7f498a980ebf6ac2e243808e5821a3f3b16efdef252d02b2819bd0b4"
+    },
+    {
+      "path": "source/agentproof/scripts/check-documentation-closure.mjs",
+      "kind": "file",
+      "bytes": 2287,
+      "mode": "0o664",
+      "sha256": "c19da2de304c4545757befa38e61548f0c849e4316dabf9fa24f30d47ddf53d8"
+    },
+    {
+      "path": "source/agentproof/scripts/generate-rc3-fixtures.mjs",
+      "kind": "file",
+      "bytes": 5291,
+      "mode": "0o664",
+      "sha256": "54de59d74de9f8081e10166b65fd75aaeb57db5c551a596a48dbd6c3efe2c187"
+    },
+    {
+      "path": "source/agentproof/scripts/generate-release-v1-schemas.mjs",
+      "kind": "file",
+      "bytes": 4374,
+      "mode": "0o664",
+      "sha256": "334801caca580914011f40fb2890b2ce0951dc5bad4f11b1cec1ce8321f5b909"
+    },
+    {
+      "path": "source/agentproof/scripts/generate-schemas.mjs",
+      "kind": "file",
+      "bytes": 12681,
+      "mode": "0o664",
+      "sha256": "73ad8953b36d726e6b99930a5dc2e42a8000341c63c4995136404954641ca3e9"
+    },
+    {
+      "path": "source/agentproof/scripts/lib/acceptance.mjs",
+      "kind": "file",
+      "bytes": 3461,
+      "mode": "0o664",
+      "sha256": "13fe3a83baf6473ebf2820ed670a145aab3bb5a46d22a661f589c2f3da1f051a"
+    },
+    {
+      "path": "source/agentproof/scripts/lib/adoption.mjs",
+      "kind": "file",
+      "bytes": 3999,
+      "mode": "0o664",
+      "sha256": "8f688fe5740a66fcc1d862470aa417bab49366354da11924eb13c1c43d9e39b8"
+    },
+    {
+      "path": "source/agentproof/scripts/lib/production-provider-client.mjs",
+      "kind": "file",
+      "bytes": 2988,
+      "mode": "0o664",
+      "sha256": "15fbaf7f5a6b097bb1168ad066e1438009b6b00ea80ff562c5159ca0d20a2dda"
+    },
+    {
+      "path": "source/agentproof/scripts/lib/release-readiness.mjs",
+      "kind": "file",
+      "bytes": 10148,
+      "mode": "0o664",
+      "sha256": "80f19918aa9bab2986d6cc1ad16202287e7bdcbdb501476bb0c7f5d0b56907f2"
+    },
+    {
+      "path": "source/agentproof/scripts/production-provider-canary.mjs",
+      "kind": "file",
+      "bytes": 11347,
+      "mode": "0o664",
+      "sha256": "7a9863043c6709ccf0d29bb2f09d505c61d1d2a66ab9487713355cb7becba61e"
+    },
+    {
+      "path": "source/agentproof/scripts/release-readiness.mjs",
+      "kind": "file",
+      "bytes": 1319,
+      "mode": "0o664",
+      "sha256": "a9d3de0552a6b1db80c65cd59462362048a3fe35b218c5237a4eaf1d669684bf"
+    },
+    {
+      "path": "source/agentproof/scripts/reproduce-release-uncertainty.mjs",
+      "kind": "file",
+      "bytes": 6395,
+      "mode": "0o664",
+      "sha256": "e82adc223c3b62eadb06fc6893eea23abba9f097e9ad643c74a8521a57ae8b34"
+    },
+    {
+      "path": "source/agentproof/scripts/test/acceptance.test.mjs",
+      "kind": "file",
+      "bytes": 2141,
+      "mode": "0o664",
+      "sha256": "98766ef0a89189397867f069768985df19d563ce253d06a0b14cd07052059881"
+    },
+    {
+      "path": "source/agentproof/scripts/test/adoption.test.mjs",
+      "kind": "file",
+      "bytes": 3237,
+      "mode": "0o664",
+      "sha256": "63c5c17c12f086ec7f83c6171d3755fbe4a08d00f1c0f3a059e9de5a64cbe7ba"
+    },
+    {
+      "path": "source/agentproof/scripts/test/release-readiness.test.mjs",
+      "kind": "file",
+      "bytes": 8312,
+      "mode": "0o664",
+      "sha256": "1da9f2d8431c48974b65609e7b09f5cee80d4ca7f5b86315824677415ff03288"
+    },
+    {
+      "path": "source/agentproof/scripts/test/reproduce-release-uncertainty.test.mjs",
+      "kind": "file",
+      "bytes": 1327,
+      "mode": "0o664",
+      "sha256": "ac6461dc98a17c398f2009bb8b5609dd44c700e2166acf45e3ba765c4d335de8"
+    },
+    {
+      "path": "source/agentproof/services/production-provider/.gitignore",
+      "kind": "file",
+      "bytes": 25,
+      "mode": "0o664",
+      "sha256": "ca6ffd3e41501dc5af979b218f4b8f4d5bdec4ec69947b58c9f5cb95e402e065"
+    },
+    {
+      "path": "source/agentproof/services/production-provider/package-lock.json",
+      "kind": "file",
+      "bytes": 50479,
+      "mode": "0o664",
+      "sha256": "99aeb5a8b641b6c0caf20dcb3cd71a85ccc18da4356dda1ed731fa4e617546cb"
+    },
+    {
+      "path": "source/agentproof/services/production-provider/package.json",
+      "kind": "file",
+      "bytes": 423,
+      "mode": "0o664",
+      "sha256": "8b6adf4df13db93f159e76d82e1f879b973ea25f0ab27c85a07b9b653d822e19"
+    },
+    {
+      "path": "source/agentproof/services/production-provider/provision.mjs",
+      "kind": "file",
+      "bytes": 2904,
+      "mode": "0o664",
+      "sha256": "49eda9ceabece00e457c6c3669af6a3c7d5d105d0639341c096d70ec282df98b"
+    },
+    {
+      "path": "source/agentproof/services/production-provider/public-trust.json",
+      "kind": "file",
+      "bytes": 890,
+      "mode": "0o664",
+      "sha256": "671834174f705df4241852f6292e1ba86846896e329b2efcc3167b9a877f65a4"
+    },
+    {
+      "path": "source/agentproof/services/production-provider/src/identity.mjs",
+      "kind": "file",
+      "bytes": 1839,
+      "mode": "0o664",
+      "sha256": "7177a93c821b0c25bf2d1d582ac83cd9a7aa5e07bdb7e739f4da257f809dfca1"
+    },
+    {
+      "path": "source/agentproof/services/production-provider/src/policy.mjs",
+      "kind": "file",
+      "bytes": 12307,
+      "mode": "0o664",
+      "sha256": "b66338b34e41e7f625706a142a85941b4873bba30a97ffe86d0a0b0b0d3a8966"
+    },
+    {
+      "path": "source/agentproof/services/production-provider/src/worker.mjs",
+      "kind": "file",
+      "bytes": 3128,
+      "mode": "0o664",
+      "sha256": "6821f5d32fdb73915eb5b83b1b5ebedfffd6e885f7a094f7a7d6208079f71c05"
+    },
+    {
+      "path": "source/agentproof/services/production-provider/test/provider.test.mjs",
+      "kind": "file",
+      "bytes": 11191,
+      "mode": "0o664",
+      "sha256": "d74774d2f7faa664a525c318345c352969763a442e4b17dadcb30a8593a3d822"
+    },
+    {
+      "path": "source/agentproof/services/production-provider/wrangler.approval.jsonc",
+      "kind": "file",
+      "bytes": 1063,
+      "mode": "0o664",
+      "sha256": "7313148c10d8581cea2aab9f4f6cf8c2fc5fcf7d5d24047f0366d04a50ecfab8"
+    },
+    {
+      "path": "source/agentproof/services/production-provider/wrangler.receipt.jsonc",
+      "kind": "file",
+      "bytes": 1316,
+      "mode": "0o664",
+      "sha256": "a91a1785c4fa8ad951e8a0d08a066b110c43a48c1e3a0b3a14ce6ff5d36c2bdc"
+    },
+    {
+      "path": "source/agentproof/services/release-provider/README.md",
+      "kind": "file",
+      "bytes": 11226,
+      "mode": "0o664",
+      "sha256": "ccb7aaf14ec3ea44c438bc7a47fce77a9accbd1c14732e3978d974792186b992"
+    },
+    {
+      "path": "source/agentproof/services/release-provider/package-lock.json",
+      "kind": "file",
+      "bytes": 54389,
+      "mode": "0o664",
+      "sha256": "f118ca5b7121ea6537e09f8e9af8d051cfed57fab459f29ae2423e25707fd1c3"
+    },
+    {
+      "path": "source/agentproof/services/release-provider/package.json",
+      "kind": "file",
+      "bytes": 432,
+      "mode": "0o664",
+      "sha256": "cbc3abe95f54d83c86f42e6b61675a528fdcdf377a649f278172f31cd060e870"
+    },
+    {
+      "path": "source/agentproof/services/release-provider/public-trust.json",
+      "kind": "file",
+      "bytes": 304,
+      "mode": "0o664",
+      "sha256": "dd129a59610e2126e366a11cb64ba17aa84781ff8fd296d2e4a15fb1652bc2e1"
+    },
+    {
+      "path": "source/agentproof/services/release-provider/src/entrypoints.mjs",
+      "kind": "file",
+      "bytes": 578,
+      "mode": "0o664",
+      "sha256": "d6da544b99c4dd582dcb49ceb1c18aed5d15bb8c1a50507a5427054feca42996"
+    },
+    {
+      "path": "source/agentproof/services/release-provider/src/identity.mjs",
+      "kind": "file",
+      "bytes": 3373,
+      "mode": "0o664",
+      "sha256": "b0b461814525e2af71556438e7c57f384838c48eea2f3c12874afe3766d1dae2"
+    },
+    {
+      "path": "source/agentproof/services/release-provider/src/policy.mjs",
+      "kind": "file",
+      "bytes": 16301,
+      "mode": "0o664",
+      "sha256": "215eadce24047bb1db1a7153ee174243c3459818ccc39c68f64917f8b3faf730"
+    },
+    {
+      "path": "source/agentproof/services/release-provider/src/readback-recovery.mjs",
+      "kind": "file",
+      "bytes": 11943,
+      "mode": "0o664",
+      "sha256": "b4f9ab6c778c1bb94d3ce723f6d974660070fd9f515a752c2e7b6eafb4a8f9e8"
+    },
+    {
+      "path": "source/agentproof/services/release-provider/src/recovery.mjs",
+      "kind": "file",
+      "bytes": 4558,
+      "mode": "0o664",
+      "sha256": "888d6f3cc1268b9030106ad6399d229305403f8b5057139175a89a4976588daf"
+    },
+    {
+      "path": "source/agentproof/services/release-provider/src/worker.mjs",
+      "kind": "file",
+      "bytes": 14451,
+      "mode": "0o664",
+      "sha256": "cba36893af6accdb23dd260af0a3d4a943558a61bc03d86c8bbb8a0cd5fb69c9"
+    },
+    {
+      "path": "source/agentproof/services/release-provider/test/provider.test.mjs",
+      "kind": "file",
+      "bytes": 21596,
+      "mode": "0o664",
+      "sha256": "0b8290ceef64a5ea9fd6233b4238a25174cd1391e3466ca99825fa7a1f571adb"
+    },
+    {
+      "path": "source/agentproof/services/release-provider/test/readback-recovery.test.mjs",
+      "kind": "file",
+      "bytes": 31300,
+      "mode": "0o664",
+      "sha256": "884d807427355c961cf6c38e702196997da4c16064249d152f3a1bd503724b76"
+    },
+    {
+      "path": "source/agentproof/services/release-provider/wrangler.approval.jsonc",
+      "kind": "file",
+      "bytes": 1402,
+      "mode": "0o664",
+      "sha256": "0299c21d8090ca055566d142c175ccd93a0b9f6402b8ab0cda5c7333029f92b8"
+    },
+    {
+      "path": "source/agentproof/services/release-provider/wrangler.signing.jsonc",
+      "kind": "file",
+      "bytes": 1413,
+      "mode": "0o664",
+      "sha256": "cfd2af07141231096f433914b61de47b1f0663a3d48367ec52bc3490b0d2dc22"
+    },
+    {
+      "path": "source/agentproof/skills/agentproof/SKILL.md",
+      "kind": "file",
+      "bytes": 5130,
+      "mode": "0o664",
+      "sha256": "c8b3ffcdc48fd24d10232576b836d7530883f39f7c3be607e849affe107989c3"
+    },
+    {
+      "path": "source/agentproof/src/approval.ts",
+      "kind": "file",
+      "bytes": 4489,
+      "mode": "0o664",
+      "sha256": "05db8d144b2b0dd595c283b0fa376b95930e97b111be668386f6720197103893"
+    },
+    {
+      "path": "source/agentproof/src/cli.ts",
+      "kind": "file",
+      "bytes": 7501,
+      "mode": "0o775",
+      "sha256": "63f3f3aab2982a1d435de1e7ead054053b95a5c31500848bf889dde7448808ff"
+    },
+    {
+      "path": "source/agentproof/src/demo.ts",
+      "kind": "file",
+      "bytes": 3400,
+      "mode": "0o664",
+      "sha256": "e8372c1e82c6f0a94883979032ee7354b3401c4a861b8165bdc2c7ae728d8b41"
+    },
+    {
+      "path": "source/agentproof/src/dev-authority-cli.ts",
+      "kind": "file",
+      "bytes": 3951,
+      "mode": "0o775",
+      "sha256": "5c4f76e5aa974b9933b33d893a52e64d6475f105f645e1c98efe9e4023237796"
+    },
+    {
+      "path": "source/agentproof/src/evidence.ts",
+      "kind": "file",
+      "bytes": 975,
+      "mode": "0o664",
+      "sha256": "60aa7a741567f17e106039946686ec0a44808b0114be61fef1d92bf2a73289ef"
+    },
+    {
+      "path": "source/agentproof/src/executor-child.ts",
+      "kind": "file",
+      "bytes": 869,
+      "mode": "0o664",
+      "sha256": "8c92514e86a1103c4a39cb066127fd0e1c9b4d62116788f08b1622305bccbc76"
+    },
+    {
+      "path": "source/agentproof/src/executor.ts",
+      "kind": "file",
+      "bytes": 2792,
+      "mode": "0o664",
+      "sha256": "2df6b973bfcb0715012b53d1aab25661966a689b9b73baf1baaf602081439ba7"
+    },
+    {
+      "path": "source/agentproof/src/hash.ts",
+      "kind": "file",
+      "bytes": 1943,
+      "mode": "0o664",
+      "sha256": "5a5de71c5d1053cd5d478c3b519fd746c037a448bc8a81b298574a426e9d7ab3"
+    },
+    {
+      "path": "source/agentproof/src/index.ts",
+      "kind": "file",
+      "bytes": 880,
+      "mode": "0o664",
+      "sha256": "f1a647f690b328fa232a787d6126fadc7546786db61c15cd6e883fe113cbdc21"
+    },
+    {
+      "path": "source/agentproof/src/migrations.ts",
+      "kind": "file",
+      "bytes": 2242,
+      "mode": "0o664",
+      "sha256": "4b3759cafd9bca09fa09913bea7671c7e15ef93ae5f2e30ef3a6c8721e7ee97e"
+    },
+    {
+      "path": "source/agentproof/src/portable-development-authority.ts",
+      "kind": "file",
+      "bytes": 271,
+      "mode": "0o664",
+      "sha256": "0488b9f19e1636a63cea2b2b942a22b278d9739b9f8f20e9bcbf07ffb4da13a7"
+    },
+    {
+      "path": "source/agentproof/src/portable-production-providers.ts",
+      "kind": "file",
+      "bytes": 11021,
+      "mode": "0o664",
+      "sha256": "ac71b70f2e1b5daf8b65831fd80bcf53ae34317e6aa0097669d960f8a2fd1ea2"
+    },
+    {
+      "path": "source/agentproof/src/portable-protocol.ts",
+      "kind": "file",
+      "bytes": 3749,
+      "mode": "0o664",
+      "sha256": "d8f0e0316ad6445ef8cb6364cc92801a3eafa2073b766e60aee98cd0e35ecf25"
+    },
+    {
+      "path": "source/agentproof/src/portable-provider-http.ts",
+      "kind": "file",
+      "bytes": 5677,
+      "mode": "0o664",
+      "sha256": "f800a72b136724427b031d6a732c620cf7d6783410ad5484ac132b71006ad8ea"
+    },
+    {
+      "path": "source/agentproof/src/portable-sdk.ts",
+      "kind": "file",
+      "bytes": 21843,
+      "mode": "0o664",
+      "sha256": "8b953ba3758aa1b03fe72e4e62d222b605fbc14d08904e475308d05816168e63"
+    },
+    {
+      "path": "source/agentproof/src/portable.ts",
+      "kind": "file",
+      "bytes": 1236,
+      "mode": "0o664",
+      "sha256": "ce8943f283a3264bc1067860d6965d07ae56ba2c6fd85edef86998188bfc4be4"
+    },
+    {
+      "path": "source/agentproof/src/receipt-v2.ts",
+      "kind": "file",
+      "bytes": 24892,
+      "mode": "0o664",
+      "sha256": "8fd381d62222cb26f1ddd9821b31e57e4c0e9988b2ac9f77206cebf8da2dc0ff"
+    },
+    {
+      "path": "source/agentproof/src/release-v1-contract.ts",
+      "kind": "file",
+      "bytes": 8822,
+      "mode": "0o664",
+      "sha256": "cfb0d656e51ab87f62052382cf5cb6955b82c96f89e5c7afdcbcfc33eefa41ca"
+    },
+    {
+      "path": "source/agentproof/src/release-v1-controller.ts",
+      "kind": "file",
+      "bytes": 5232,
+      "mode": "0o664",
+      "sha256": "69d4f8446d0a0ec5ffb23ee10d51bfa5a6dadc9b91e76811318d71be391e5d37"
+    },
+    {
+      "path": "source/agentproof/src/release-v1-github.ts",
+      "kind": "file",
+      "bytes": 8437,
+      "mode": "0o664",
+      "sha256": "2cf5ec60fc552d81490a01c9fef3449b9b479ac4b1ad5e8224025c3be638ea64"
+    },
+    {
+      "path": "source/agentproof/src/release-v1-receipt.ts",
+      "kind": "file",
+      "bytes": 9417,
+      "mode": "0o664",
+      "sha256": "e86e813e91d5a448c8cfd717d62edafd05cc59400e3251923595cf694e36a1ec"
+    },
+    {
+      "path": "source/agentproof/src/release-v1-store.ts",
+      "kind": "file",
+      "bytes": 5228,
+      "mode": "0o664",
+      "sha256": "5e1a77f2b368e6715ef650029e0f873df0770785cffbbdda1584a1c13e5117ae"
+    },
+    {
+      "path": "source/agentproof/src/repository-git.ts",
+      "kind": "file",
+      "bytes": 5859,
+      "mode": "0o664",
+      "sha256": "581e26b99a860598a963c0dbefe6d02ff2d2d399feea9537caf4c315d33a1c9c"
+    },
+    {
+      "path": "source/agentproof/src/repository-patch-executor-child.ts",
+      "kind": "file",
+      "bytes": 3407,
+      "mode": "0o664",
+      "sha256": "cd77739f3ae0ff0ebeb05e874abf57d8b882de2bad7815ff0f96c15921060894"
+    },
+    {
+      "path": "source/agentproof/src/repository-patch-executor.ts",
+      "kind": "file",
+      "bytes": 2142,
+      "mode": "0o664",
+      "sha256": "9988f1c5891425263f8708c6b303fb049068b937918e18531e03ba9d671c2c6b"
+    },
+    {
+      "path": "source/agentproof/src/repository-patch-service.ts",
+      "kind": "file",
+      "bytes": 25854,
+      "mode": "0o664",
+      "sha256": "703f9a367beddca772585b00e073b90b08d8ac2a27ac707272467b0268f3160f"
+    },
+    {
+      "path": "source/agentproof/src/repository-patch-store.ts",
+      "kind": "file",
+      "bytes": 10624,
+      "mode": "0o664",
+      "sha256": "6fa2f3ab03c9a0689f63dd41f36893fe484b40cf8672f8cd197ce35c323d66ee"
+    },
+    {
+      "path": "source/agentproof/src/repository-patch-types.ts",
+      "kind": "file",
+      "bytes": 4606,
+      "mode": "0o664",
+      "sha256": "e02182aa21cda3974b335330537fedb262e03f6187c47d60e504fb99713a2b17"
+    },
+    {
+      "path": "source/agentproof/src/service.ts",
+      "kind": "file",
+      "bytes": 17989,
+      "mode": "0o664",
+      "sha256": "288b796fd88317f7671af2381270aea6c4615b663fd07ad328cba48b7b832292"
+    },
+    {
+      "path": "source/agentproof/src/signer.ts",
+      "kind": "file",
+      "bytes": 4718,
+      "mode": "0o664",
+      "sha256": "27847e2b05e205d0c0c62f13c45f0e2e8864e97ca983e3cd306a508918e22c3c"
+    },
+    {
+      "path": "source/agentproof/src/state-root.ts",
+      "kind": "file",
+      "bytes": 479,
+      "mode": "0o664",
+      "sha256": "ab37278457a11906128499ea17f27688d7e8da52be22dd4107ad75577d4e4148"
+    },
+    {
+      "path": "source/agentproof/src/store.ts",
+      "kind": "file",
+      "bytes": 10733,
+      "mode": "0o664",
+      "sha256": "3665408e82249bd4110c34c07b008654d69ab274271036bb4567c43c2d099ec2"
+    },
+    {
+      "path": "source/agentproof/src/strict-json.ts",
+      "kind": "file",
+      "bytes": 2649,
+      "mode": "0o664",
+      "sha256": "200d2e33d1b7a06f0cde1d1762f77007302299bef8275a3d04dbc025e6fbf9f3"
+    },
+    {
+      "path": "source/agentproof/src/test/agentproof.test.ts",
+      "kind": "file",
+      "bytes": 9150,
+      "mode": "0o664",
+      "sha256": "29fe781e43bbfd9aaec87287eed10c1e4c6256512bd80ec744ed690adf0857ae"
+    },
+    {
+      "path": "source/agentproof/src/test/durable-boundary.test.ts",
+      "kind": "file",
+      "bytes": 12982,
+      "mode": "0o664",
+      "sha256": "e06d7f911a58865cb02ef06aacd26fd9eff257d8378437ee4ad39940dd245013"
+    },
+    {
+      "path": "source/agentproof/src/test/portable-sdk.test.ts",
+      "kind": "file",
+      "bytes": 5816,
+      "mode": "0o664",
+      "sha256": "2c436092d21551c35fe5491a705c99d47b26babc5b2beb131f5b9d3e5aefa2cb"
+    },
+    {
+      "path": "source/agentproof/src/test/production-providers.test.ts",
+      "kind": "file",
+      "bytes": 14733,
+      "mode": "0o664",
+      "sha256": "ed4c2899da1eca61e13f44d285a7d9045b264b0feb2602eac929ccbef4a60b91"
+    },
+    {
+      "path": "source/agentproof/src/test/readme-quickstart.test.ts",
+      "kind": "file",
+      "bytes": 1027,
+      "mode": "0o664",
+      "sha256": "ab51964a59413133a42b67b2dbae030f2fbeee6dc21a72331da12685c5f285cc"
+    },
+    {
+      "path": "source/agentproof/src/test/receipt-v2.test.ts",
+      "kind": "file",
+      "bytes": 14781,
+      "mode": "0o664",
+      "sha256": "3f2592315cfac97818db4f0b43eb73322975e8e01f5e493ef2cedbe13980b6b6"
+    },
+    {
+      "path": "source/agentproof/src/test/release-v1-github-time.test.ts",
+      "kind": "file",
+      "bytes": 1070,
+      "mode": "0o664",
+      "sha256": "e07ccb4863a78d6a6b1cbb8414650c3c0ff409aa06a83144462123a87e1b4136"
+    },
+    {
+      "path": "source/agentproof/src/test/release-v1-schema.test.ts",
+      "kind": "file",
+      "bytes": 3696,
+      "mode": "0o664",
+      "sha256": "596cb4672d857e0d5b9ad7f30b2ce0b335bd1bbe113754ce7e6f165435ee8f9d"
+    },
+    {
+      "path": "source/agentproof/src/test/release-v1.test.ts",
+      "kind": "file",
+      "bytes": 15958,
+      "mode": "0o664",
+      "sha256": "3b4350c64b46767e9f390286b228b4e6c0048e7042e9a5ac83e986675c1dd819"
+    },
+    {
+      "path": "source/agentproof/src/test/repository-patch-concurrency.test.ts",
+      "kind": "file",
+      "bytes": 4477,
+      "mode": "0o664",
+      "sha256": "dbcdd9801d6e7b6e1e9193496d6e44d9fd5f17235f5a6510d680c73bc7aa9bd4"
+    },
+    {
+      "path": "source/agentproof/src/test/repository-patch.test.ts",
+      "kind": "file",
+      "bytes": 16464,
+      "mode": "0o664",
+      "sha256": "a4278e51aa73ece90fddc1ab1a9f14a32673c00b6207159dcc6f9bc3c1c385c9"
+    },
+    {
+      "path": "source/agentproof/src/test/schema-conformance.test.ts",
+      "kind": "file",
+      "bytes": 3732,
+      "mode": "0o664",
+      "sha256": "ea59e965f3010056af9a30a986df5ca1fc1496c6279f7b837bd42ec5f79b51b4"
+    },
+    {
+      "path": "source/agentproof/src/test/signing-provider-boundary.test.ts",
+      "kind": "file",
+      "bytes": 6978,
+      "mode": "0o664",
+      "sha256": "997da2496d75d47737bc9f00a4921d4c82e845ca7ba64271ae4d2adf1d2c23ce"
+    },
+    {
+      "path": "source/agentproof/src/types.ts",
+      "kind": "file",
+      "bytes": 4875,
+      "mode": "0o664",
+      "sha256": "2409e797b1824573a0361205efc6e2d7330a5eac203c7cfdb48a236dec5b5dc9"
+    },
+    {
+      "path": "source/agentproof/src/verifier.ts",
+      "kind": "file",
+      "bytes": 2052,
+      "mode": "0o664",
+      "sha256": "03fccf2335536a3c951b4ec6df8b546d023c240bf8f1be394fe769fb93a84431"
+    },
+    {
+      "path": "source/agentproof/src/verify-receipt.ts",
+      "kind": "file",
+      "bytes": 1412,
+      "mode": "0o664",
+      "sha256": "f81f484937ec98cbd826ef81309f91f548e2efd158019ea776011b917a03ea54"
+    },
+    {
+      "path": "source/agentproof/tsconfig.json",
+      "kind": "file",
+      "bytes": 290,
+      "mode": "0o664",
+      "sha256": "87103d100357a2b8c93359c2afd5ca6ced60fb83556126dd0fff0ee48d4808d3"
+    },
+    {
+      "path": "source/donestate/.github/CODEOWNERS",
+      "kind": "file",
+      "bytes": 161,
+      "mode": "0o644",
+      "sha256": "7679012b7f9c9f5b9ad4fdef3acfa718bd6c10b72e64be1a9ad0d4e34c6f1e78"
+    },
+    {
+      "path": "source/donestate/.github/pull_request_template.md",
+      "kind": "file",
+      "bytes": 620,
+      "mode": "0o644",
+      "sha256": "47ccfcce01aa59670d1d7fa151b48d6a2a31f7264a27c5fbbdb839ffc32b0ea1"
+    },
+    {
+      "path": "source/donestate/.github/workflows/ci.yml",
+      "kind": "file",
+      "bytes": 1246,
+      "mode": "0o644",
+      "sha256": "034c4611e315ff683830fe81f1c2fc9d58f28d7ccf5f81a7275ac97ed3769e41"
+    },
+    {
+      "path": "source/donestate/.github/workflows/cli-cloudflare-acceptance.yml",
+      "kind": "file",
+      "bytes": 13236,
+      "mode": "0o644",
+      "sha256": "8a0f9c6e9955e3e84b0529fe3a5cf69b0a87902874ec2002f2b99661c924c071"
+    },
+    {
+      "path": "source/donestate/.github/workflows/deletion-fence-acceptance.yml",
+      "kind": "file",
+      "bytes": 3774,
+      "mode": "0o644",
+      "sha256": "20ffa01afa3d364984f45b2b8ed1604ecb7ca8907fdfefecf16a25219c5f71cb"
+    },
+    {
+      "path": "source/donestate/.github/workflows/deploy-worker-development.yml",
+      "kind": "file",
+      "bytes": 5114,
+      "mode": "0o644",
+      "sha256": "aca50a8d6fd570521f224c4f59de5730858f45f52d119739028e589209114b51"
+    },
+    {
+      "path": "source/donestate/.github/workflows/deploy-worker.yml",
+      "kind": "file",
+      "bytes": 3124,
+      "mode": "0o644",
+      "sha256": "76503cfe52308a339321eb3a40680cf0767738d78f1f280e6dd1932550a395d7"
+    },
+    {
+      "path": "source/donestate/.github/workflows/ga-production-preflight.yml",
+      "kind": "file",
+      "bytes": 2447,
+      "mode": "0o644",
+      "sha256": "bc54b5b30b58879746b973452e31886517e493eedf5374e0aad349b76f2b1bfc"
+    },
+    {
+      "path": "source/donestate/.github/workflows/governance.yml",
+      "kind": "file",
+      "bytes": 373,
+      "mode": "0o644",
+      "sha256": "8c3a6ca8d174a89fcbc13490220e3e0d5089e3f1282eee08cb5da627c1e640c0"
+    },
+    {
+      "path": "source/donestate/.github/workflows/release-cli.yml",
+      "kind": "file",
+      "bytes": 2455,
+      "mode": "0o644",
+      "sha256": "46513daf041bdd1a95d21d220de5ad4bd74434dcb513a1f4b85668954b928a7c"
+    },
+    {
+      "path": "source/donestate/.github/workflows/release-controller.yml",
+      "kind": "file",
+      "bytes": 729,
+      "mode": "0o644",
+      "sha256": "20a5e3239e9901d1678cd08313ecf236d1a83b0a4167fe749a227bfb5ee09129"
+    },
+    {
+      "path": "source/donestate/.gitignore",
+      "kind": "file",
+      "bytes": 123,
+      "mode": "0o644",
+      "sha256": "ea3dc6e0174379b57267e55c58b876605d9a211defdd38326fe31d02bb6e697a"
+    },
+    {
+      "path": "source/donestate/AGENTS.md",
+      "kind": "file",
+      "bytes": 2641,
+      "mode": "0o644",
+      "sha256": "e558570a9f954c336a6e264686005ce27f74dd7573c78a40ffdbe1361dd40457"
+    },
+    {
+      "path": "source/donestate/CHANGELOG.md",
+      "kind": "file",
+      "bytes": 4624,
+      "mode": "0o644",
+      "sha256": "3af514737aa780544cc2b906c592b8ffa4428a4ea38237e999d031c01d58aca2"
+    },
+    {
+      "path": "source/donestate/CONTRIBUTING.md",
+      "kind": "file",
+      "bytes": 653,
+      "mode": "0o644",
+      "sha256": "0772ddbfa722cf42d93257b4b085c919ff17267ef7ce1854a1101c59db36aeba"
+    },
+    {
+      "path": "source/donestate/LICENSE",
+      "kind": "file",
+      "bytes": 11307,
+      "mode": "0o644",
+      "sha256": "f9d3ea8b70981495c01699866ff4b5767264437d5bbd3ca7608de3ef7bb52b65"
+    },
+    {
+      "path": "source/donestate/README.md",
+      "kind": "file",
+      "bytes": 14940,
+      "mode": "0o644",
+      "sha256": "5214ce09fa5ee7b4fd8b18d73eb9df194b9571f002f52f8ef7210013ebcf4ac5"
+    },
+    {
+      "path": "source/donestate/SECURITY.md",
+      "kind": "file",
+      "bytes": 1197,
+      "mode": "0o644",
+      "sha256": "cd3907b0e05946c7e10fc6fd282aa00e3295b26c1f1a5f3c048b1e54f7a2e20f"
+    },
+    {
+      "path": "source/donestate/VISION.md",
+      "kind": "file",
+      "bytes": 2353,
+      "mode": "0o644",
+      "sha256": "04a0d4ade8085bc2f889a719341b0f82182bb2fb9ebcc9d9f4cb5b304b9d7654"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/.gitignore",
+      "kind": "file",
+      "bytes": 67,
+      "mode": "0o644",
+      "sha256": "b4d969977976b3bac12a5966df81f3466a4f5ede82165c4438713786adb4bf69"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/Dockerfile",
+      "kind": "file",
+      "bytes": 457,
+      "mode": "0o644",
+      "sha256": "7ef81e513d010040aa4b39da3c13041d83833cbc4ce7fc124e937060e7b05f4d"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/package-lock.json",
+      "kind": "file",
+      "bytes": 177324,
+      "mode": "0o644",
+      "sha256": "a4a6c4659fe7ae2e1905eb272d8ccb9944a300c43b724680a422737c41c4a052"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/package.json",
+      "kind": "file",
+      "bytes": 1476,
+      "mode": "0o644",
+      "sha256": "758c0b4f455293a37ab0ed863318f300ad18cb69dc12192540c5ef41c205fb07"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/scripts/check-sandbox-version-sync.mjs",
+      "kind": "file",
+      "bytes": 2158,
+      "mode": "0o644",
+      "sha256": "8b48bfe6dbbedc2f64964dfb558a187773eab9c8e7ca980789ec4e4f1507f7ec"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/scripts/sandbox-resource-policy.mjs",
+      "kind": "file",
+      "bytes": 1275,
+      "mode": "0o644",
+      "sha256": "7cf4e0a2e916846a758bdbb8445eb70e37acd704a9629911031d100cadeb7571"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/account-authorization.ts",
+      "kind": "file",
+      "bytes": 1882,
+      "mode": "0o644",
+      "sha256": "729e7a64ba39fbc3b3166f49d0a987667a9b220037d963659d459d888dd06942"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/account-controls.ts",
+      "kind": "file",
+      "bytes": 5141,
+      "mode": "0o644",
+      "sha256": "7828f3f4c39ee9293e69c417e69567ecc082c7b27a967541ee6ed88da8b4f358"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/account-data.ts",
+      "kind": "file",
+      "bytes": 4488,
+      "mode": "0o644",
+      "sha256": "45d409bc38293c9ae66cd0bc7c3c9ba7469c33c94fe0b1f9d04fc870f32dca7c"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/account-layout.ts",
+      "kind": "file",
+      "bytes": 1426,
+      "mode": "0o644",
+      "sha256": "03aff8e1cf63c987aedda9c338aa1d781b9b80eb68bf77d8e869c3427745e118"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/account-presentation.ts",
+      "kind": "file",
+      "bytes": 2544,
+      "mode": "0o644",
+      "sha256": "b918bf372fb341816cf2a0e9c096e4d0017df7dd57dcd43acf913bceca0f51ad"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/auth.ts",
+      "kind": "file",
+      "bytes": 28654,
+      "mode": "0o644",
+      "sha256": "1e33fea464583e6d06da59203a89041c50e0c4faaa7b668e98886234e32656f3"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/canonical.ts",
+      "kind": "file",
+      "bytes": 1605,
+      "mode": "0o644",
+      "sha256": "142312346e92544e9ce0024a000dad056d3db8cff339b59bbaa8859eb13100be"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/cli-acceptance-worker.ts",
+      "kind": "file",
+      "bytes": 14611,
+      "mode": "0o644",
+      "sha256": "f80411c9798b8f80a529b4a3657e204f408ffd0f20a54e861e8429deb5e9f17d"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/coordinator.ts",
+      "kind": "file",
+      "bytes": 41703,
+      "mode": "0o644",
+      "sha256": "aec433389d6688d4621414770cb94407cac6096d06a9cb5a5c5158b91a42f6f0"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/credential-settings.ts",
+      "kind": "file",
+      "bytes": 18639,
+      "mode": "0o644",
+      "sha256": "58e51d977f263574efeaa9c3fefa09d38490e8c7bd8ce8bc7786ee88211fd2da"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/credential-vault.ts",
+      "kind": "file",
+      "bytes": 16264,
+      "mode": "0o644",
+      "sha256": "614f9439384ce8759dc1e15cc5ca1e19257ebb25de278827510b3adc7e866cb5"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/crypto.ts",
+      "kind": "file",
+      "bytes": 5751,
+      "mode": "0o644",
+      "sha256": "b2ac56f80a4ae0de22b020ef869b7fa1b697fc93bc6925efa480bcb37312353d"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/deletion-acceptance-worker.ts",
+      "kind": "file",
+      "bytes": 5080,
+      "mode": "0o644",
+      "sha256": "bd49419d021ab1b3e032da2e2dea4f71f94a03dab2ccaced0ab9d7f028033f4f"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/environment.ts",
+      "kind": "file",
+      "bytes": 822,
+      "mode": "0o644",
+      "sha256": "89d3519ea54be3c9f27b37c11fa942be21f414c33da4f4ec51666722212ed32f"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/executor.ts",
+      "kind": "file",
+      "bytes": 38975,
+      "mode": "0o644",
+      "sha256": "7b289fccfd5d1d82a9436305f3f780f3f5eb8800c3fc45b20c83415ac6ddb8c3"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/first-pr.ts",
+      "kind": "file",
+      "bytes": 6792,
+      "mode": "0o644",
+      "sha256": "cb5cdfb4d77ce78a76cf8c94d7bd691bf3e300ae6dbe9ac690c18b5f88a0e4b0"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/ga-oauth-assets.ts",
+      "kind": "file",
+      "bytes": 17772,
+      "mode": "0o644",
+      "sha256": "b93ef2b53f21efd9c669acc3c13f9d0b0b3459a09cbb036e3645ed91bd7adafc"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/ga-oauth-page.ts",
+      "kind": "file",
+      "bytes": 980,
+      "mode": "0o644",
+      "sha256": "2470d446f38b3cacfb8d475fe83ab3cd799e9b937a430ca5f505b3f97cee635c"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/github-app-settings.ts",
+      "kind": "file",
+      "bytes": 8766,
+      "mode": "0o644",
+      "sha256": "239d616d2d3c366e31ef167b245a2fce234911dbf96ae6fa8c28a8b104847a5d"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/github-app.ts",
+      "kind": "file",
+      "bytes": 8729,
+      "mode": "0o644",
+      "sha256": "a67378c55bfbec521a866cd5dc5588e284ef7c8322c68983d213b1fe30f16a56"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/github-marketplace.ts",
+      "kind": "file",
+      "bytes": 12974,
+      "mode": "0o644",
+      "sha256": "17da53075e767acb00caa4baab90c6407354c09e5bddf60b4e36485876f6214e"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/github.ts",
+      "kind": "file",
+      "bytes": 8232,
+      "mode": "0o644",
+      "sha256": "88070a8be3194c8a0061be161f7b751b0de1dc7b041b59e5e71a5d529912d238"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/implementation-receipt.ts",
+      "kind": "file",
+      "bytes": 10340,
+      "mode": "0o644",
+      "sha256": "9085607dc5da5dd7236b1cff0962dd2b1903eddca331e61466c3579de2b7857a"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/maintenance-records.ts",
+      "kind": "file",
+      "bytes": 7788,
+      "mode": "0o644",
+      "sha256": "c1ab2c436cda159c358985359633cba2a2755e84baf06df88547e0aa7a9462ad"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/maintenance-registry.ts",
+      "kind": "file",
+      "bytes": 48167,
+      "mode": "0o644",
+      "sha256": "81faef136f82ba25b4df73f152fba711f702fe101898dcdf92c9f3ec02ebd5aa"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/maintenance-schema.ts",
+      "kind": "file",
+      "bytes": 3845,
+      "mode": "0o644",
+      "sha256": "74d5bedf0ec13f85478f6a729ccdc971083798b4b6675d16ccb9b0f867c35cdd"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/marketplace-development.ts",
+      "kind": "file",
+      "bytes": 635,
+      "mode": "0o644",
+      "sha256": "b6d65f4c03442c207f416849390664264eda7325cab9f08109f3fccab17babf2"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/mcp-auth.ts",
+      "kind": "file",
+      "bytes": 1380,
+      "mode": "0o644",
+      "sha256": "b4f8f8ab5a3b1dd8171b29b459b2e1d96d51503c1180baa7d7eeaaa0c856e89d"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/mcp-limits.ts",
+      "kind": "file",
+      "bytes": 1795,
+      "mode": "0o644",
+      "sha256": "104b34a8638392996f088a3c3ef8d847770e7d2c0dfb00c6fd1a3fca779de918"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/mcp-origin.ts",
+      "kind": "file",
+      "bytes": 261,
+      "mode": "0o644",
+      "sha256": "60296d2ebcb0e1a337c25c3a67db934c107a1a4d2fedf987b18c821a97b10ebf"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/no-key.ts",
+      "kind": "file",
+      "bytes": 5726,
+      "mode": "0o644",
+      "sha256": "4a091173910f8ea9f68f34f526d436152511467da59e3e4b24bc81c341e031be"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/oauth-state.ts",
+      "kind": "file",
+      "bytes": 2578,
+      "mode": "0o644",
+      "sha256": "1c157df451b95003c7ac3ce1ef76f6ab8249bbbc52c0fe745bc8739fb2ceaa9a"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/openai.ts",
+      "kind": "file",
+      "bytes": 3449,
+      "mode": "0o644",
+      "sha256": "63f7e99771923ef7cba18efa954f7db06c48e0d62fd9eb748495d635533966e4"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/opstruth.ts",
+      "kind": "file",
+      "bytes": 6084,
+      "mode": "0o644",
+      "sha256": "9e36c5b3fe0ec74c27ab64f79a2adafbf8495e672f06d7eafa038e87460274e0"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/private-verification.ts",
+      "kind": "file",
+      "bytes": 2416,
+      "mode": "0o644",
+      "sha256": "226618ed02b901fe2065bb6c394424795753be3c8ac63864a382c7aa58c30e97"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/repository-clone-access.ts",
+      "kind": "file",
+      "bytes": 2387,
+      "mode": "0o644",
+      "sha256": "60d74da32f57b887e31bb9611363320a9bfe428fd48ec2384133ecf55e9b796d"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/repository-publication.ts",
+      "kind": "file",
+      "bytes": 3764,
+      "mode": "0o644",
+      "sha256": "70216a9058870b919d10cb7d26ea0cdd96ec4abe5f556c73377d41654914ed20"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/review-access.ts",
+      "kind": "file",
+      "bytes": 4663,
+      "mode": "0o644",
+      "sha256": "91d5f8366590bf10e1c78f2fd957a816d8e42c9dc0972806e332c3e2f7f81e4f"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/selected-access.ts",
+      "kind": "file",
+      "bytes": 4153,
+      "mode": "0o644",
+      "sha256": "50d63bad8c8be1bfec44e0940964ea8f7dbdb52ec1012731b137430f745c1593"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/server.ts",
+      "kind": "file",
+      "bytes": 37754,
+      "mode": "0o644",
+      "sha256": "a00f37325e2aad716a15ee96134c0b442a06ebd5fd8c2d1cce30bc1a0d6e4133"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/types.ts",
+      "kind": "file",
+      "bytes": 8193,
+      "mode": "0o644",
+      "sha256": "ecb2a10ae3ecbe3f1e63d33edc11acb9d7d50510074297299ac4eba747d7bc88"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/ui.ts",
+      "kind": "file",
+      "bytes": 11818,
+      "mode": "0o644",
+      "sha256": "14cdf19fbed45fa8cf461073239d63f839d79bfade3f46b7827ec3475d0a2da1"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/validation.ts",
+      "kind": "file",
+      "bytes": 7337,
+      "mode": "0o644",
+      "sha256": "343924a5bcb90a1e0042eb43c319382034c2ed38103ec56a2226ff0796558540"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/src/verification-contract.ts",
+      "kind": "file",
+      "bytes": 10982,
+      "mode": "0o644",
+      "sha256": "988e2b6d1c8df60d22a4033104ab758186d63239b3585e9d3bab7457d639c038"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/account-controls.test.ts",
+      "kind": "file",
+      "bytes": 11884,
+      "mode": "0o644",
+      "sha256": "24fedec76b38f672d7415e178f55f6c97c5f38b84a2561703f91ada66c6b7735"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/account-deletion.test.ts",
+      "kind": "file",
+      "bytes": 5557,
+      "mode": "0o644",
+      "sha256": "034c58c514d4d51d55da95b7e56b28b1f598d5a62a8afd69b85a54a12a2ca31e"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/account-oauth.test.ts",
+      "kind": "file",
+      "bytes": 6071,
+      "mode": "0o644",
+      "sha256": "1ab311f8a87b26f371c5ef3a623dba7730808bb97400be02e50cf091b16f35a9"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/account-presentation.test.ts",
+      "kind": "file",
+      "bytes": 1057,
+      "mode": "0o644",
+      "sha256": "60a2563f4f3c623e1ff219b10d8ee1661f98e0cc0054d0f6c7e3988bdb218f47"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/auth.test.ts",
+      "kind": "file",
+      "bytes": 23700,
+      "mode": "0o644",
+      "sha256": "96c23f13e0b536615333103e6c8a627fcc0628e066a8babac2ddbb4750ab05cc"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/coordinator.test.ts",
+      "kind": "file",
+      "bytes": 16487,
+      "mode": "0o644",
+      "sha256": "4a3aab5379eee7def27c156147037e64e09ffa438ca7e246f297b2ba22c8b1db"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/credential-settings.test.ts",
+      "kind": "file",
+      "bytes": 10580,
+      "mode": "0o644",
+      "sha256": "a6871e106f4d6e86fd4762e24a09b22d8e303fd9ebc4e19703845289e3b6cfb5"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/credential-vault.test.ts",
+      "kind": "file",
+      "bytes": 7151,
+      "mode": "0o644",
+      "sha256": "e6a56703a2df30b7943b2d5ba199a326cfe90f4b62ccbdd1a11ce0fc8d038412"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/crypto.test.ts",
+      "kind": "file",
+      "bytes": 4704,
+      "mode": "0o644",
+      "sha256": "231e5c0b43ac911a61492a4d6f7ea94f3d64a91edec65b26ab5043b4a2f1c226"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/deletion-acceptance.test.ts",
+      "kind": "file",
+      "bytes": 2929,
+      "mode": "0o644",
+      "sha256": "7e2094e9ed5b75274150636607c970265eb29d8ef3211c66c866319f2cdd543e"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/env.d.ts",
+      "kind": "file",
+      "bytes": 264,
+      "mode": "0o644",
+      "sha256": "e34a4b8d4ca5c98a3a6b5c8fa83f86437cb7667416fd66131859adc83796efc6"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/executor.test.ts",
+      "kind": "file",
+      "bytes": 10187,
+      "mode": "0o644",
+      "sha256": "410ba326a8c7fc1bd880209102c56597fe84308dcee83d6384e6632aa7051e79"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/ga-oauth-page.test.ts",
+      "kind": "file",
+      "bytes": 1516,
+      "mode": "0o644",
+      "sha256": "9b37a8f6fc10943e7c9a5714f4e4f8ea55805ef145d4323b220c6836a729abf6"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/github-app-settings.test.ts",
+      "kind": "file",
+      "bytes": 3516,
+      "mode": "0o644",
+      "sha256": "5100847ad71cf78f6687463918db7e04ef026eb58c1b14ebd8e87d786577f701"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/github-app.test.ts",
+      "kind": "file",
+      "bytes": 6097,
+      "mode": "0o644",
+      "sha256": "5909e0eaea2e9182c25f0678d26b791394687bcfe4001dc5ec2dd76a669317bb"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/github-marketplace.test.ts",
+      "kind": "file",
+      "bytes": 19657,
+      "mode": "0o644",
+      "sha256": "78f0256bc82fa00550d44aa467bdb2809bdcd91e22f0372bc4ed7300e5f230fe"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/github.test.ts",
+      "kind": "file",
+      "bytes": 5000,
+      "mode": "0o644",
+      "sha256": "c68b34a05829eadb53d07a5c14307339b76779cc254c2caee10d705318d550e4"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/implementation-failure.test.ts",
+      "kind": "file",
+      "bytes": 10018,
+      "mode": "0o644",
+      "sha256": "e251f0de6a0dbd274c6deff03ebba4b15d351ad219425452e372503f7c9b2e1f"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/installation-url.test.ts",
+      "kind": "file",
+      "bytes": 1184,
+      "mode": "0o644",
+      "sha256": "6072c38931c43de8f94fb87c81f59ebaa87d2296c6a4867f11441b42fa28b3c4"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/maintenance-registry.test.ts",
+      "kind": "file",
+      "bytes": 18430,
+      "mode": "0o644",
+      "sha256": "3e7a8a1629583af4bb30508868d4c07ede0f12f8120c436796812552cbcfd89b"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/marketplace-development.test.ts",
+      "kind": "file",
+      "bytes": 1780,
+      "mode": "0o644",
+      "sha256": "aa8f496e73f3678dd8b49e6c563b2a1ed2d978c0063ee472f425d381f4ecb91b"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/mcp-auth.test.ts",
+      "kind": "file",
+      "bytes": 2586,
+      "mode": "0o644",
+      "sha256": "b1065c1c70d8c040bc5efd0d22984fcab7caddfbc301a4d4bf598b86a0550ef3"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/mcp-limits.test.ts",
+      "kind": "file",
+      "bytes": 4716,
+      "mode": "0o644",
+      "sha256": "88b1a26d18611dd3359ca16ed116389617a975b1c3ad27c3b246907a6e4e6415"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/mcp-origin.test.ts",
+      "kind": "file",
+      "bytes": 2557,
+      "mode": "0o644",
+      "sha256": "e1c7cacade57fa5840e072fd55c4a3840c7e0caf2d26b16fde3ebd8b10a7ee1d"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/no-key.test.ts",
+      "kind": "file",
+      "bytes": 12157,
+      "mode": "0o644",
+      "sha256": "61ad9f2e076bb82fa6cf2fe000c917b032b87ceff9e268271171b0afe4802078"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/oauth-state.test.ts",
+      "kind": "file",
+      "bytes": 2825,
+      "mode": "0o644",
+      "sha256": "a4091b9ce47b87b7f5d1a5088c8aabce52d261b1ae435818b78527c09de4b046"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/openai.test.ts",
+      "kind": "file",
+      "bytes": 4410,
+      "mode": "0o644",
+      "sha256": "fdba1cbd9bb7f2253afd0c0045ae2e3bf8ce6374a836d73a569dc89429a742c1"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/opstruth.test.ts",
+      "kind": "file",
+      "bytes": 10581,
+      "mode": "0o644",
+      "sha256": "cfe721bc695e453d27b09e1a22b1102710d2cf80736c70b8d5a7b689cfb1ac03"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/private-clone.test.ts",
+      "kind": "file",
+      "bytes": 7530,
+      "mode": "0o644",
+      "sha256": "b0f44fd983d645fd2cce968f73f9ed178d07cfcb639fd6ccb0b8bfb062270341"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/publication.test.ts",
+      "kind": "file",
+      "bytes": 5405,
+      "mode": "0o644",
+      "sha256": "eec1d8fd9b448e914588a02a2313e1f42943ec3fff39bdab0b6f465367f2cd6f"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/review-access.test.ts",
+      "kind": "file",
+      "bytes": 6895,
+      "mode": "0o644",
+      "sha256": "81deb30f041cbbb9384a8d11130e82a1bb5ec989f3514fb7b241b154e37fe9ef"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/review-mcp.test.ts",
+      "kind": "file",
+      "bytes": 5447,
+      "mode": "0o644",
+      "sha256": "0373fea543f85a8d686f069f5e1e402f4258da61b406c6f5d006e3fec9524143"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/reviewer-oauth.test.ts",
+      "kind": "file",
+      "bytes": 5657,
+      "mode": "0o644",
+      "sha256": "626b775b5f87d88221ddf4af366bc43be3dbdcabeddc1bafcbde939c9e48a0ee"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/validation.test.ts",
+      "kind": "file",
+      "bytes": 3971,
+      "mode": "0o644",
+      "sha256": "e0e739d9e5bf114d9d7527de4c85dade641da2c852898487953be915b3c82401"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/verification-contract.test.ts",
+      "kind": "file",
+      "bytes": 4287,
+      "mode": "0o644",
+      "sha256": "8e9e1e2ab253f1058e929e97737d606870ced1db28883d2458f4f6559b132759"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/test/verification-fixtures.ts",
+      "kind": "file",
+      "bytes": 4698,
+      "mode": "0o644",
+      "sha256": "bed0e71a224819f6831081c7995c68b4283b60d5cd009cbada31b84c9257592e"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/tsconfig.json",
+      "kind": "file",
+      "bytes": 565,
+      "mode": "0o644",
+      "sha256": "5b13c34cce4d534a79c0b88913d56caed4cdee3ff56b43f4e83de4c6519ff10d"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/vitest.config.ts",
+      "kind": "file",
+      "bytes": 724,
+      "mode": "0o644",
+      "sha256": "03b539705b1fb7dc5a50d72ec7bfff78b618813219d90ac382ef3c2ab752e378"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/wrangler.cli-acceptance.jsonc",
+      "kind": "file",
+      "bytes": 730,
+      "mode": "0o644",
+      "sha256": "9feff779697da4bf6766d6a98a1e1c612d43f3f3827d673f10b01b3cb2a779e7"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/wrangler.deletion-acceptance.jsonc",
+      "kind": "file",
+      "bytes": 503,
+      "mode": "0o644",
+      "sha256": "817765341688bb28327d0e43985b3acc67b7cefb20cb210e316334e0163b976e"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/wrangler.development.jsonc",
+      "kind": "file",
+      "bytes": 980,
+      "mode": "0o644",
+      "sha256": "04c5bf2e12609409e95fea0b201f1d7ef544a4689a6b2586e17fd9dfa4fa2e70"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/wrangler.jsonc",
+      "kind": "file",
+      "bytes": 2294,
+      "mode": "0o644",
+      "sha256": "dcbbe4e6371a67f6595055f35683d0844d5adc816ace91690fc6df463d709852"
+    },
+    {
+      "path": "source/donestate/apps/mcp-worker/wrangler.test.jsonc",
+      "kind": "file",
+      "bytes": 1299,
+      "mode": "0o644",
+      "sha256": "442bb7fcaa91559bce3bab00edd019c7a8353a02ca3be883edd33f3a89ad9573"
+    },
+    {
+      "path": "source/donestate/assets/donestate-demo.ass",
+      "kind": "file",
+      "bytes": 4452,
+      "mode": "0o644",
+      "sha256": "b0def25926076edfdf912a26da631aeeff1169cc2d2281c07f0757a31d30d743"
+    },
+    {
+      "path": "source/donestate/assets/donestate-icon.png",
+      "kind": "file",
+      "bytes": 32479,
+      "mode": "0o644",
+      "sha256": "8ffef1651f6a1ff7d99149299bac05f044903662415edfaac4856d96dd752e26"
+    },
+    {
+      "path": "source/donestate/assets/donestate-plugin-demo.mp4",
+      "kind": "file",
+      "bytes": 345018,
+      "mode": "0o644",
+      "sha256": "8032b82911a13c6eb9fb31d6e70336d84164e4cbc351e2618589d4518346b3a7"
+    },
+    {
+      "path": "source/donestate/assets/donestate-reviewer-evidence-20261020.mp4",
+      "kind": "file",
+      "bytes": 398919,
+      "mode": "0o644",
+      "sha256": "0252e1a81aabc26c9748d1a6c65d4c81fb6cd927140cea1ad70198dffe801a9e"
+    },
+    {
+      "path": "source/donestate/assets/github-marketplace/feature-card.png",
+      "kind": "file",
+      "bytes": 133421,
+      "mode": "0o644",
+      "sha256": "2618f821a8868a76bb8e1c35fc90abd5e0ff149578f98206b56234c8ed44637c"
+    },
+    {
+      "path": "source/donestate/assets/github-marketplace/feature-card.svg",
+      "kind": "file",
+      "bytes": 3715,
+      "mode": "0o644",
+      "sha256": "15f2ffe1cf4d284a95d6b93b9fa210f293e01cd78675fd9eea1b134e1cbfe4ea"
+    },
+    {
+      "path": "source/donestate/assets/github-marketplace/screenshot-01-authority.png",
+      "kind": "file",
+      "bytes": 144883,
+      "mode": "0o644",
+      "sha256": "c5884b0f357b266251cbef0905361ff605626fc2ccd9b5a694e46947c06c57e5"
+    },
+    {
+      "path": "source/donestate/assets/github-marketplace/screenshot-02-pr-only.png",
+      "kind": "file",
+      "bytes": 118291,
+      "mode": "0o644",
+      "sha256": "7de3bc3d456fe0cb7078d9398adf2f4e3f9ed9e78c6bdc18002c762c411521e1"
+    },
+    {
+      "path": "source/donestate/assets/github-marketplace/screenshot-03-verification.png",
+      "kind": "file",
+      "bytes": 141724,
+      "mode": "0o644",
+      "sha256": "98c78a03e7642e4f7f62cbe3f9897eff511e0c5c34135c86073466a752be86c7"
+    },
+    {
+      "path": "source/donestate/ci/cloudflare-admin/contracts.mjs",
+      "kind": "file",
+      "bytes": 16961,
+      "mode": "0o644",
+      "sha256": "6d57ada5bf7c9272737478d34e413c6120b86f631f82e08f173575687a2d9294"
+    },
+    {
+      "path": "source/donestate/ci/cloudflare-admin/io.mjs",
+      "kind": "file",
+      "bytes": 6112,
+      "mode": "0o644",
+      "sha256": "df7f5422bff6cdba2709aa905e5e2e1c2bb694f2127aa5ef194e4f65fb9f37d4"
+    },
+    {
+      "path": "source/donestate/ci/cloudflare-admin/pages.mjs",
+      "kind": "file",
+      "bytes": 18429,
+      "mode": "0o644",
+      "sha256": "f916a67ce95fa0fad5ac780a3a2babc9828eb94404c74652eea0219911679671"
+    },
+    {
+      "path": "source/donestate/ci/cloudflare-admin/pages.test.mjs",
+      "kind": "file",
+      "bytes": 13537,
+      "mode": "0o644",
+      "sha256": "ed5ce0849498c0b60ec933f5debf0ca8dfd188a8219eee9380db01e977af2fa1"
+    },
+    {
+      "path": "source/donestate/ci/cloudflare/DECISION.md",
+      "kind": "file",
+      "bytes": 2101,
+      "mode": "0o644",
+      "sha256": "84756804fa9f696506d0e5682a55eb549af4058dc42ea2ce59d203119c9bedec"
+    },
+    {
+      "path": "source/donestate/ci/cloudflare/README.md",
+      "kind": "file",
+      "bytes": 5398,
+      "mode": "0o644",
+      "sha256": "d46bd9003cbf06fb751ba9fb0797b844e45f623b672d1a760a021ba4531d1278"
+    },
+    {
+      "path": "source/donestate/ci/cloudflare/manifest.json",
+      "kind": "file",
+      "bytes": 2906,
+      "mode": "0o644",
+      "sha256": "b5594d6f08c07d055034ee42da0eaf4d4cfa1348b395f581b2500aeea191e168"
+    },
+    {
+      "path": "source/donestate/ci/cloudflare/policy.mjs",
+      "kind": "file",
+      "bytes": 5090,
+      "mode": "0o644",
+      "sha256": "9d7f4c48879e4dcbf8ea3d13bf944dc365896e60a97b85cd9701c897a3ed177b"
+    },
+    {
+      "path": "source/donestate/ci/cloudflare/policy.test.mjs",
+      "kind": "file",
+      "bytes": 2219,
+      "mode": "0o644",
+      "sha256": "65930f860404bbbe38aba743f9765fdda3714c98d03b396fb03462aa307fb0a6"
+    },
+    {
+      "path": "source/donestate/ci/cloudflare/run.mjs",
+      "kind": "file",
+      "bytes": 18038,
+      "mode": "0o644",
+      "sha256": "0d343d155136c4827d47bdd6d7c2b8499c31cb3e9cf60f46726fd4cdb79a9e54"
+    },
+    {
+      "path": "source/donestate/ci/cloudflare/run.test.mjs",
+      "kind": "file",
+      "bytes": 4340,
+      "mode": "0o644",
+      "sha256": "59d3c1a71d4cca0419e86fafa93a59d803496ed7564d1f32d7c76fb761c1d073"
+    },
+    {
+      "path": "source/donestate/contracts/donestate-opstruth-verification.v2.json",
+      "kind": "file",
+      "bytes": 2233,
+      "mode": "0o644",
+      "sha256": "efae7c1baeb198263d8d314c219f0f0d16d7b0d4b85b96f83f104216e11674e9"
+    },
+    {
+      "path": "source/donestate/distribution/current-release-candidate.json",
+      "kind": "file",
+      "bytes": 7159,
+      "mode": "0o644",
+      "sha256": "0018a14bb86843eda386fa5a09afae169af4555c1ecfeace9737ebbdc8fa5769"
+    },
+    {
+      "path": "source/donestate/distribution/openai-0.3.0-release-notes.md",
+      "kind": "file",
+      "bytes": 1288,
+      "mode": "0o644",
+      "sha256": "758c1ad66a6d64d2fd453d2cb51ce99d4ccbb1ca9ee3bf0a04643724aa18ed8a"
+    },
+    {
+      "path": "source/donestate/docs/ACCOUNT-CONTROLS-API.md",
+      "kind": "file",
+      "bytes": 7811,
+      "mode": "0o644",
+      "sha256": "e58b0dd65f68381ca8d0bb38588bf17f5bde2db8590f31f20bbb523667197d3f"
+    },
+    {
+      "path": "source/donestate/docs/ACCOUNT-DELETION-ACCEPTANCE.md",
+      "kind": "file",
+      "bytes": 2836,
+      "mode": "0o644",
+      "sha256": "9327724d1aa5cd09bd78c0768a6701a8d3721761cc9873487b8ac6065c4f12a7"
+    },
+    {
+      "path": "source/donestate/docs/ARCHITECTURE.md",
+      "kind": "file",
+      "bytes": 4370,
+      "mode": "0o644",
+      "sha256": "5a7c8aa96dff0b89b9897abbb69f3ae86b1cab1b6220b9c6f8c5ec353280fee2"
+    },
+    {
+      "path": "source/donestate/docs/CLI-PARITY.md",
+      "kind": "file",
+      "bytes": 4602,
+      "mode": "0o644",
+      "sha256": "7196078b70db98984ee46d76f7f7c636b14cf513d538b3a01a7a881c960ebfb4"
+    },
+    {
+      "path": "source/donestate/docs/CLI-REFERENCE.md",
+      "kind": "file",
+      "bytes": 7491,
+      "mode": "0o644",
+      "sha256": "e496f1e81efe777a588668da6bb2a5d6ced90a532941cdefc7d3739a4e701b7f"
+    },
+    {
+      "path": "source/donestate/docs/CLI-RELEASE.md",
+      "kind": "file",
+      "bytes": 2885,
+      "mode": "0o644",
+      "sha256": "ef69f215c0cef57b7e858576de5883b2f63c506002cb4a1b0e1de74461104615"
+    },
+    {
+      "path": "source/donestate/docs/CURRENT-STATUS.md",
+      "kind": "file",
+      "bytes": 28228,
+      "mode": "0o644",
+      "sha256": "bf546bf9f8fccebbadb3b579ef5d15ab7491818edee171e2f42233a9575d52b7"
+    },
+    {
+      "path": "source/donestate/docs/DESIGN.md",
+      "kind": "file",
+      "bytes": 6958,
+      "mode": "0o644",
+      "sha256": "2ec07a89cc221230c43651144921eeb0ebe09009018755238182978d2b879742"
+    },
+    {
+      "path": "source/donestate/docs/DIRECTORY-SUBMISSION.md",
+      "kind": "file",
+      "bytes": 14532,
+      "mode": "0o644",
+      "sha256": "bebdc4c1d9893de61256e463364aa130ce48f4bb1f1f62da888fe383d40505b2"
+    },
+    {
+      "path": "source/donestate/docs/GA-LAUNCH.md",
+      "kind": "file",
+      "bytes": 8661,
+      "mode": "0o644",
+      "sha256": "73bb4f56fdf8fee0f88583280fc4e9861e8f82c8e8c6384fbbaaa42182f7ed08"
+    },
+    {
+      "path": "source/donestate/docs/GITHUB-MARKETPLACE-DEVELOPMENT.md",
+      "kind": "file",
+      "bytes": 11283,
+      "mode": "0o644",
+      "sha256": "5602721154faf1bffb6b419752b5afb22876a187e415fd05c8e13f8dae38578b"
+    },
+    {
+      "path": "source/donestate/docs/GITHUB-MARKETPLACE-PREFLIGHT.md",
+      "kind": "file",
+      "bytes": 6385,
+      "mode": "0o644",
+      "sha256": "49b378ed76cc4712698f299df1e0e084c36af93fc73151f141734499859bee89"
+    },
+    {
+      "path": "source/donestate/docs/GITHUB-MARKETPLACE.md",
+      "kind": "file",
+      "bytes": 10863,
+      "mode": "0o644",
+      "sha256": "45387981dce1497660af07482eeb2929cc97d8e6fd98861ab6379de9386697d2"
+    },
+    {
+      "path": "source/donestate/docs/HOSTED-PLUGIN.md",
+      "kind": "file",
+      "bytes": 13604,
+      "mode": "0o644",
+      "sha256": "2ed308ece2109eb1d57cdc0a15dd4269a1e6ac8135c03d468791441a51de49ce"
+    },
+    {
+      "path": "source/donestate/docs/INCIDENT-RESPONSE.md",
+      "kind": "file",
+      "bytes": 6132,
+      "mode": "0o644",
+      "sha256": "954e663215c63407bcc8fcd3415bbc6c462bbbd5ac28e04c72708ef295178758"
+    },
+    {
+      "path": "source/donestate/docs/KNOWLEDGE-BASE.md",
+      "kind": "file",
+      "bytes": 4536,
+      "mode": "0o644",
+      "sha256": "b3be6d9559bb55e06ec2d3971995ef5b2cf08c6362140e781f29e46eeeb8d61d"
+    },
+    {
+      "path": "source/donestate/docs/MAIN-GOVERNANCE.md",
+      "kind": "file",
+      "bytes": 3508,
+      "mode": "0o644",
+      "sha256": "ed9705cb840862e57e0638ca2d5572224ff43c0da6d476053eaa129a6e6b62d5"
+    },
+    {
+      "path": "source/donestate/docs/MAINTENANCE-CANARY.md",
+      "kind": "file",
+      "bytes": 1867,
+      "mode": "0o644",
+      "sha256": "b37ca015c6a09faeba5673f61bd62c7a883eab81915f2f7967d958801882e8ec"
+    },
+    {
+      "path": "source/donestate/docs/MARKET-FIT.md",
+      "kind": "file",
+      "bytes": 8909,
+      "mode": "0o644",
+      "sha256": "32e65c9e6dd64d6781e3a5b40fbeaa0cfbaacf142f8ece5570ca1f433d1ec97c"
+    },
+    {
+      "path": "source/donestate/docs/MEASUREMENT.md",
+      "kind": "file",
+      "bytes": 2266,
+      "mode": "0o644",
+      "sha256": "a39a240c8e3712062bcecebce97dae909d02d20de06150df2ccb583d24dd71f2"
+    },
+    {
+      "path": "source/donestate/docs/NATIVE-CI-PROVIDER.md",
+      "kind": "file",
+      "bytes": 6048,
+      "mode": "0o644",
+      "sha256": "6da9f4d03f793bfe9fb1ee087dc8c519fdf6ac7e420afc9d29522d5a10fd5c24"
+    },
+    {
+      "path": "source/donestate/docs/OPENAI-REVIEW-ACCESS.md",
+      "kind": "file",
+      "bytes": 4170,
+      "mode": "0o644",
+      "sha256": "c34640d17edc2069ef90a52fd31924c5df8e73af0b173acdb721d957773ba9e6"
+    },
+    {
+      "path": "source/donestate/docs/OPENAI-REVIEW.md",
+      "kind": "file",
+      "bytes": 3733,
+      "mode": "0o644",
+      "sha256": "52e4867ef33173c253c9514ec8f3db586519bc8031513c56725e808bedb0fad8"
+    },
+    {
+      "path": "source/donestate/docs/OPENAI-REVIEWER-ACCESS.md",
+      "kind": "file",
+      "bytes": 11206,
+      "mode": "0o644",
+      "sha256": "0280915976e6cab478a8647da0f8b27892b32f2ebece44de54316a35ee94c1e9"
+    },
+    {
+      "path": "source/donestate/docs/OWNED-DOMAIN-CUTOVER.md",
+      "kind": "file",
+      "bytes": 3302,
+      "mode": "0o644",
+      "sha256": "dd42aceb61cada60ffdd8a0a688dda44a99218d0aa7216ec7316b7ead10c2efb"
+    },
+    {
+      "path": "source/donestate/docs/PRIVACY.md",
+      "kind": "file",
+      "bytes": 11635,
+      "mode": "0o644",
+      "sha256": "9b7dbbc7c090c0f3de2a7425f0382bdbaf4522210ba7cf663c934b56ceca6c5c"
+    },
+    {
+      "path": "source/donestate/docs/PRIVATE-VERIFICATION-PILOT.md",
+      "kind": "file",
+      "bytes": 2901,
+      "mode": "0o644",
+      "sha256": "5f30b80e3a21866f2bcae8dba164143b8eaabe9582ac26917b2ad6a63446b9fa"
+    },
+    {
+      "path": "source/donestate/docs/PROJECT-STATE.md",
+      "kind": "file",
+      "bytes": 384023,
+      "mode": "0o644",
+      "sha256": "4ed9412bcbff4259c06e4d09bc2e85ac91e88c29ec22f075b21379962a3810a9"
+    },
+    {
+      "path": "source/donestate/docs/RELEASE-V1-CANDIDATE-GATE.md",
+      "kind": "file",
+      "bytes": 18378,
+      "mode": "0o644",
+      "sha256": "baada2dcad02592b1e6ee57146bde135f3160e727c680fdb228d4f17bbf85ed4"
+    },
+    {
+      "path": "source/donestate/docs/ROADMAP.md",
+      "kind": "file",
+      "bytes": 4845,
+      "mode": "0o644",
+      "sha256": "4d6d1ed1275de8e201c246bc0eb10b1f4718cd8657f78d3c2c68e2172476cead"
+    },
+    {
+      "path": "source/donestate/docs/STANDALONE-MCP.md",
+      "kind": "file",
+      "bytes": 11756,
+      "mode": "0o644",
+      "sha256": "14c65106646f0697c2ebfc7e58b53f05328783a6726327111592676b946dc4e1"
+    },
+    {
+      "path": "source/donestate/docs/TERMS.md",
+      "kind": "file",
+      "bytes": 10768,
+      "mode": "0o644",
+      "sha256": "fa1f9d58725acb1e3aba97c8815d00a11ca0d320b5da0797fc08425514fd4cd1"
+    },
+    {
+      "path": "source/donestate/docs/THREAT-MODEL.md",
+      "kind": "file",
+      "bytes": 4071,
+      "mode": "0o644",
+      "sha256": "e6f0917c643b8369f1b8e5dfc9f4d444079e6092d6b7e00d92b3c269b9c45669"
+    },
+    {
+      "path": "source/donestate/docs/TROUBLESHOOTING.md",
+      "kind": "file",
+      "bytes": 3490,
+      "mode": "0o644",
+      "sha256": "2b202ee5aceb0a5c1f934292d686fc6ffa555d9522f7eae8303642089273e24f"
+    },
+    {
+      "path": "source/donestate/docs/TRUST-MODEL.md",
+      "kind": "file",
+      "bytes": 2527,
+      "mode": "0o644",
+      "sha256": "216f49301faf3300eda7db0ab30dfff28b9068ff9451e617489ff6676ac616d0"
+    },
+    {
+      "path": "source/donestate/docs/USER-WORKFLOW.md",
+      "kind": "file",
+      "bytes": 2835,
+      "mode": "0o644",
+      "sha256": "0700d99041c0f2dbbc6a31be5f89f316cc65ca8d690908c627e8f1489f87f688"
+    },
+    {
+      "path": "source/donestate/docs/VERIFICATION-CONTRACT.md",
+      "kind": "file",
+      "bytes": 5878,
+      "mode": "0o644",
+      "sha256": "e29c021b2517bf9782ad6d6ef5caf2a8f8cc5c95eca88a555ea5dd3ac0126810"
+    },
+    {
+      "path": "source/donestate/docs/adr/001-product-boundary.md",
+      "kind": "file",
+      "bytes": 1455,
+      "mode": "0o644",
+      "sha256": "5cd9e911965e36b7feb25d8a2ad3a41118469262e40c49cd6cad37f14fba1dcb"
+    },
+    {
+      "path": "source/donestate/docs/adr/002-deterministic-release-recovery.md",
+      "kind": "file",
+      "bytes": 5116,
+      "mode": "0o644",
+      "sha256": "f2da7e04fe43c7cc46b9d2cec30f33d269be47ed5e8992d3bdbd8426884c8819"
+    },
+    {
+      "path": "source/donestate/docs/cli-command-manifest.json",
+      "kind": "file",
+      "bytes": 6100,
+      "mode": "0o644",
+      "sha256": "bb70ce1f227191355f102e1a5c8bb02a9c125958473e0319b5d496d0118c16f5"
+    },
+    {
+      "path": "source/donestate/docs/evidence/agentproof-90-days-20261226.json",
+      "kind": "file",
+      "bytes": 4252,
+      "mode": "0o644",
+      "sha256": "4468d35f8e3cae893d706f671d1379d88ce015c69cc0b5d4aaf8bbccece9394f"
+    },
+    {
+      "path": "source/donestate/docs/evidence/agentproof-ci-delivery-checkpoint-20261021.json",
+      "kind": "file",
+      "bytes": 12079,
+      "mode": "0o644",
+      "sha256": "9bef2294cdce77d6fa5c704874cf35ec5e2574ba90007bf30cc9a07ef0024b99"
+    },
+    {
+      "path": "source/donestate/docs/evidence/agentproof-ci-reconciliation-checkpoint-20261021.json",
+      "kind": "file",
+      "bytes": 12327,
+      "mode": "0o644",
+      "sha256": "284842846721ec4ea19cdd4dfc1eaddbab79f145d6b69afa7e0f28623e7f5759"
+    },
+    {
+      "path": "source/donestate/docs/evidence/agentproof-native-ci-partial-checkpoint-20261021.json",
+      "kind": "file",
+      "bytes": 13003,
+      "mode": "0o644",
+      "sha256": "795ff042ad9ee15640b5458a3c3cf61250b8472c4c4e0b8b6a8531a430ce5472"
+    },
+    {
+      "path": "source/donestate/docs/evidence/agentproof-quota-20261229.json",
+      "kind": "file",
+      "bytes": 3734,
+      "mode": "0o644",
+      "sha256": "88b0961cff328a28a3ae8b913c5a2824f2587d32be1ddfb0aae0f28f14e2d755"
+    },
+    {
+      "path": "source/donestate/docs/evidence/agentproof-reconciliation-20261226.json",
+      "kind": "file",
+      "bytes": 4240,
+      "mode": "0o644",
+      "sha256": "eb03b5c52df871254a507d78417521a4d6a1e00fe3d8ef488162b4fb2539ca8f"
+    },
+    {
+      "path": "source/donestate/docs/evidence/agentproof-release-publication-checkpoint-20261018.json",
+      "kind": "file",
+      "bytes": 21529,
+      "mode": "0o644",
+      "sha256": "a47132f46afdac54a3053b03a2956c97845cd1d4380be092d08a5f81084bc1a5"
+    },
+    {
+      "path": "source/donestate/docs/evidence/agentproof-release-recovery-checkpoint-20261020.json",
+      "kind": "file",
+      "bytes": 3272,
+      "mode": "0o644",
+      "sha256": "e2020396edf2797ce8406521b5685e1007ebae9b1861728dd60bbf100d99187c"
+    },
+    {
+      "path": "source/donestate/docs/evidence/agentproof-release-recovery-ci-routing-20261020.json",
+      "kind": "file",
+      "bytes": 11187,
+      "mode": "0o644",
+      "sha256": "b2cdfbfc3f73a61b9c2965fb031d5196ea04a1cec460e4922e4d6f9ec93068e0"
+    },
+    {
+      "path": "source/donestate/docs/evidence/agentproof-release-recovery-source-checkpoint-20261020.json",
+      "kind": "file",
+      "bytes": 5096,
+      "mode": "0o644",
+      "sha256": "c2326beb7717c1da101000e583ce9cf854e5046aaa08dc15b3ab539f2c5e1856"
+    },
+    {
+      "path": "source/donestate/docs/evidence/agentproof-typed-quota-checkpoint-20261229.json",
+      "kind": "file",
+      "bytes": 5983,
+      "mode": "0o644",
+      "sha256": "9efe59dec8259c7fedf37b47a72cf1b22b04d0989794834a5e51652fe7899817"
+    },
+    {
+      "path": "source/donestate/docs/evidence/agentproof-typed-quota-source-20261229.json",
+      "kind": "file",
+      "bytes": 57865,
+      "mode": "0o644",
+      "sha256": "c81c60c83f8ccc47efe2d1175f10656ea932da06362718f7f4bcaec110607bef"
+    },
+    {
+      "path": "source/donestate/docs/evidence/engine-deferral-review-20261021.json",
+      "kind": "file",
+      "bytes": 374,
+      "mode": "0o644",
+      "sha256": "e9820d5f6447f57996424676704120cdc55f6c5d7e0dd78d1cb0db6f7f87c138"
+    },
+    {
+      "path": "source/donestate/docs/evidence/governance-bounded-review-20261020.json",
+      "kind": "file",
+      "bytes": 4415,
+      "mode": "0o644",
+      "sha256": "77a32d50b447bd1e884358135b98cc12a1be5b65bb91a074b4847b3049fc1310"
+    },
+    {
+      "path": "source/donestate/docs/evidence/native-ci-audit-repair-20261021.json",
+      "kind": "file",
+      "bytes": 1468,
+      "mode": "0o644",
+      "sha256": "a8d4ca96ace073449b1f69201e284571c0f79dcd3cf10f916fa67361efeba0ad"
+    },
+    {
+      "path": "source/donestate/docs/evidence/native-ci-hosted-dependency-readback-20261021.json",
+      "kind": "file",
+      "bytes": 141109,
+      "mode": "0o644",
+      "sha256": "5504648dac4542beb993a254afd39a9194621d678be14089f3af6699299da3a0"
+    },
+    {
+      "path": "source/donestate/docs/evidence/native-ci-provider-progress-20261021.json",
+      "kind": "file",
+      "bytes": 7631,
+      "mode": "0o644",
+      "sha256": "50d622c4507933bdff1ecd5ad885b8dccc743684b0f198e5046168c8f1c3f863"
+    },
+    {
+      "path": "source/donestate/docs/evidence/native-ci-skipped-readback-20261021.json",
+      "kind": "file",
+      "bytes": 50477,
+      "mode": "0o644",
+      "sha256": "3228871eed8127cb1ba4c54c2405fc969874be6aa8dd3f9ba1ee9531d991e2ce"
+    },
+    {
+      "path": "source/donestate/docs/evidence/native-cloudflare-ci-delivery-20261021.json",
+      "kind": "file",
+      "bytes": 13639,
+      "mode": "0o644",
+      "sha256": "bc7ab23b8eada71a14fd0f6fdb061fc7bd7b88cf0734499af4c9b74ec7c029e1"
+    },
+    {
+      "path": "source/donestate/docs/evidence/native-cloudflare-ci-source-20261021.json",
+      "kind": "file",
+      "bytes": 11699,
+      "mode": "0o644",
+      "sha256": "c6a60975b0f6555bdd418c359e052257eacd061e8606ee36d3e3602e20939c14"
+    },
+    {
+      "path": "source/donestate/docs/evidence/native-cloudflare-ci-source-manifest-20261021.json",
+      "kind": "file",
+      "bytes": 1704,
+      "mode": "0o644",
+      "sha256": "4b7988d74f8ce26a246c0d20cd11989eeed2fbca2317e8cf64a40b8f257b5c85"
+    },
+    {
+      "path": "source/donestate/docs/evidence/openai-reviewer-acceptance-20261020.json",
+      "kind": "file",
+      "bytes": 10589,
+      "mode": "0o644",
+      "sha256": "0e07311257cb59146498d07dd2bf6c85a098c02e8f23ccf602aef41d82288448"
+    },
+    {
+      "path": "source/donestate/docs/evidence/openai-reviewer-walkthrough-20261020.md",
+      "kind": "file",
+      "bytes": 3978,
+      "mode": "0o644",
+      "sha256": "4d6bc59fa4b8381c8744096d32d18afd5886b8bd057fc56701eec59c47b6d848"
+    },
+    {
+      "path": "source/donestate/docs/evidence/quota-source-20261229.json",
+      "kind": "file",
+      "bytes": 11829,
+      "mode": "0o644",
+      "sha256": "7a9d0c74c1a8b2d231db6a20b304193c8e147d8e4f765e6e36d9a9e842b10c5e"
+    },
+    {
+      "path": "source/donestate/docs/evidence/recovery-20261020/source-checks.json",
+      "kind": "file",
+      "bytes": 90689,
+      "mode": "0o644",
+      "sha256": "a59d253134066a8d893f0d0eebb2827d5c5f5ce85bcd354769c2323d830a3181"
+    },
+    {
+      "path": "source/donestate/docs/evidence/recovery-20261229/controller-live-0325.json",
+      "kind": "file",
+      "bytes": 16788,
+      "mode": "0o644",
+      "sha256": "b81aaa6b643c234f53f74d756dbc0c5b1861294810a2f4974dd4e7b1a3208339"
+    },
+    {
+      "path": "source/donestate/docs/evidence/recovery-20261229/recovery-deployment-0330.json",
+      "kind": "file",
+      "bytes": 3809,
+      "mode": "0o644",
+      "sha256": "a4e3819d83e052ef647dc0c1c094c23db1b4eb7855747fdfa035e49f867526b3"
+    },
+    {
+      "path": "source/donestate/docs/evidence/recovery-90-days-source-20261226.json",
+      "kind": "file",
+      "bytes": 12713,
+      "mode": "0o644",
+      "sha256": "9daa82e0d924d0c9c1eeb5c0e3f92a1bd2fa1aef2e10a158bcc3306281d44f0c"
+    },
+    {
+      "path": "source/donestate/docs/evidence/recovery-source-checks-20261226.json",
+      "kind": "file",
+      "bytes": 12605,
+      "mode": "0o644",
+      "sha256": "16f6ea57595a2a711e481f087d8b5e571049bd19238e5460e8ebfabb7952c3b2"
+    },
+    {
+      "path": "source/donestate/docs/evidence/release-20261018/authorised.json",
+      "kind": "file",
+      "bytes": 7322,
+      "mode": "0o644",
+      "sha256": "eae7ffc2b19822b891826e0cb98a1fc57e319b4b2c429adcc3572273bd71d093"
+    },
+    {
+      "path": "source/donestate/docs/evidence/release-20261018/completion.json",
+      "kind": "file",
+      "bytes": 2020,
+      "mode": "0o644",
+      "sha256": "1004d55715a3bec00ff57485c6c647217e3dcb2eedf613ccfbc779523f796839"
+    },
+    {
+      "path": "source/donestate/docs/evidence/release-20261018/prepared.json",
+      "kind": "file",
+      "bytes": 2829,
+      "mode": "0o644",
+      "sha256": "37dedc9dee09849d161ac89a028eb587d13f1770d2d1cb646e81f684e33eeac7"
+    },
+    {
+      "path": "source/donestate/evidence/account-api-20261008/candidate.json",
+      "kind": "file",
+      "bytes": 3817,
+      "mode": "0o644",
+      "sha256": "1bd9b1963f97e7cb3eb5dac4ef63c6cc458baa888b4b0f00b775ea454ae29c11"
+    },
+    {
+      "path": "source/donestate/evidence/account-api-20261008/customer-account-closure.json",
+      "kind": "file",
+      "bytes": 3803,
+      "mode": "0o644",
+      "sha256": "36006454b2227ac262374043575e5d6ed2a7ca7b23c74b6e3e0f16f4242c1802"
+    },
+    {
+      "path": "source/donestate/evidence/account-api-20261008/implementation-ci.json",
+      "kind": "file",
+      "bytes": 1595,
+      "mode": "0o644",
+      "sha256": "43b40ad0e0b360ad3ff9766948b4fba78b58fabf60dc95c68e6672ca23e45076"
+    },
+    {
+      "path": "source/donestate/evidence/account-api-20261008/merge-and-deployment.json",
+      "kind": "file",
+      "bytes": 4576,
+      "mode": "0o644",
+      "sha256": "2941c09c3dd404aa4bdb5d54a000827431720db61cd6dd22fdd48fa3ad7cf115"
+    },
+    {
+      "path": "source/donestate/evidence/account-api-20261008/public-location-decision.json",
+      "kind": "file",
+      "bytes": 1597,
+      "mode": "0o644",
+      "sha256": "35ce1abd294b01b0e8db8f6f47e6f7d7628c6c0db690849dee0f19091cb2a0bf"
+    },
+    {
+      "path": "source/donestate/evidence/account-deletion-20261003/acceptance.json",
+      "kind": "file",
+      "bytes": 1595,
+      "mode": "0o644",
+      "sha256": "4baaaecfb295436f0196cc4ad62fca360eb9861c5b82ab11c8334988eefc0ac9"
+    },
+    {
+      "path": "source/donestate/evidence/account-deletion-20261003/production-fence.json",
+      "kind": "file",
+      "bytes": 852,
+      "mode": "0o644",
+      "sha256": "927555e60c99e99eff2a14a34ad17233f72636cf36b720c7aef94fe01559f2f8"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261003/acceptance.json",
+      "kind": "file",
+      "bytes": 3529,
+      "mode": "0o644",
+      "sha256": "2f8479b74a91194a683ba27e56d85ad510d5c0681c18603f70a576456a7edee9"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261007/acceptance.json",
+      "kind": "file",
+      "bytes": 4543,
+      "mode": "0o644",
+      "sha256": "2810c6a36aedc3053d8ec48ec24612890d8c240c85e628159bfac0b89160686f"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261007/attempt-03.json",
+      "kind": "file",
+      "bytes": 12008,
+      "mode": "0o644",
+      "sha256": "b8b30204efc6b6c99272fdd173e44efba1a977d747ab347c4f2054f3a5fffab3"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261007/capacity-repair-deployment.json",
+      "kind": "file",
+      "bytes": 3347,
+      "mode": "0o644",
+      "sha256": "228f883ba15454fce5fe22247cb1fa2c97743d46076ca62adbedb031f09eb39c"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261007/continuation-02.json",
+      "kind": "file",
+      "bytes": 4655,
+      "mode": "0o644",
+      "sha256": "460a534f4e6de4ce65555ba15c03d65815502266ffca7c71863da60d359c6bec"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261007/customer-access-cleanup-08.jpg",
+      "kind": "file",
+      "bytes": 77869,
+      "mode": "0o644",
+      "sha256": "edb5464e05fa5a7b35b84fb1c859dc9316be5ca59a08c5d4bae5edede8db4d1a"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261007/customer-account-block-08.json",
+      "kind": "file",
+      "bytes": 1009,
+      "mode": "0o644",
+      "sha256": "825207a45913e1884ab177633b7e46503c8f0971927373cf4e63bbef573560ae"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261007/customer-invitation-pending-08.json",
+      "kind": "file",
+      "bytes": 2415,
+      "mode": "0o644",
+      "sha256": "2532ba09ffcce2f80293a71e22a9a30da125c1e3474e55e5e3aa813175d55f83"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261007/customer-prerequisites-08.json",
+      "kind": "file",
+      "bytes": 1271,
+      "mode": "0o644",
+      "sha256": "c288f289c76284fca2de1c2012c7a614aa01df939226bec151e8e5337986acdd"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261007/customer-run-08-cleanup.json",
+      "kind": "file",
+      "bytes": 3801,
+      "mode": "0o644",
+      "sha256": "09eac216843972c9e0eab1615313d2104957e167f1f246d06f56522836763a15"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261007/customer-run-08-integrity.json",
+      "kind": "file",
+      "bytes": 691,
+      "mode": "0o644",
+      "sha256": "57c3b097df9b820979988ae83866eb200ecfaf1e27439d7a16b3b1495f9909d9"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261007/customer-run-08-received.json",
+      "kind": "file",
+      "bytes": 7892,
+      "mode": "0o644",
+      "sha256": "ed53dc7bdd04c15fa1a954aecd6a219a77ff1911eb14396542607a2088fb9c20"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261007/customer-run-08-verified.json",
+      "kind": "file",
+      "bytes": 37327,
+      "mode": "0o644",
+      "sha256": "946e0f6d84d6a63966bfc3dc52a3dca553e8f32d883ad165769d44787b525084"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261007/customer-write-accepted-08.jpg",
+      "kind": "file",
+      "bytes": 135837,
+      "mode": "0o644",
+      "sha256": "2617f248ae16a74bc211688288885a54ad7e66b9d5dd08d02f28c8edff60e9c3"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261007/customer-write-ready-08.jpg",
+      "kind": "file",
+      "bytes": 69604,
+      "mode": "0o644",
+      "sha256": "52d61723b6a7c24f52d249ae26d7aa444f0c275dbb93aacedd7c32891787102c"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261007/original-oauth-story.json",
+      "kind": "file",
+      "bytes": 4836,
+      "mode": "0o644",
+      "sha256": "665c1747dbc52b789ec7918614a0d8761a38d7ba5f7ca32b027fad6f0a0aeb44"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261007/prepared-compact-objective-08.json",
+      "kind": "file",
+      "bytes": 10363,
+      "mode": "0o644",
+      "sha256": "f928887c8e8f1d5ddb100d3b58e2668aa8520a4767c14bf6b097f6e934a456da"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261007/validation-resource-repair.json",
+      "kind": "file",
+      "bytes": 4884,
+      "mode": "0o644",
+      "sha256": "c17d16928db05e167694b0eeb747919924a78e85684b58008c30b49c67f542ed"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261009/acceptance.json",
+      "kind": "file",
+      "bytes": 79701,
+      "mode": "0o644",
+      "sha256": "78f9adb7b188d8817cb5b1f74c226ed8e7f305fdb55d41f56272ad7edad214f8"
+    },
+    {
+      "path": "source/donestate/evidence/clean-customer-20261009/prepared-selected-app-objective.json",
+      "kind": "file",
+      "bytes": 8881,
+      "mode": "0o644",
+      "sha256": "77fe85dc9fc058c457c7db14e1b1ade722b9076928426dc499182c53cae2d9e4"
+    },
+    {
+      "path": "source/donestate/evidence/customer-ui-20261003/README.md",
+      "kind": "file",
+      "bytes": 643,
+      "mode": "0o644",
+      "sha256": "b969a969bd1e106df688de6039461f4060a7241d1a7da2a2adfc79b64ef08254"
+    },
+    {
+      "path": "source/donestate/evidence/customer-ui-20261003/acceptance.json",
+      "kind": "file",
+      "bytes": 1424,
+      "mode": "0o644",
+      "sha256": "a57cae2bd4411c52f903696ae726af03ce9ea1105a4443d18e4e95b31a5591d8"
+    },
+    {
+      "path": "source/donestate/evidence/customer-ui-20261003/public-390.png",
+      "kind": "file",
+      "bytes": 163590,
+      "mode": "0o644",
+      "sha256": "cc36dcd998f5f337273cb3e1e3240c17281ed3ffe1521c5a5fda7f1059f08690"
+    },
+    {
+      "path": "source/donestate/evidence/customer-ui-20261003/public-mobile.webm",
+      "kind": "file",
+      "bytes": 198596,
+      "mode": "0o644",
+      "sha256": "b93a5c5cb87ad2c69b3c5c9ac6df9577c1c9b8e3b32b849a26f65223cc1e32cb"
+    },
+    {
+      "path": "source/donestate/evidence/dependency-audit-20261007.json",
+      "kind": "file",
+      "bytes": 1736,
+      "mode": "0o644",
+      "sha256": "f91beee7f920e60eb7a02b175c8cc19f28b39ae85aa93853c678930505a3344d"
+    },
+    {
+      "path": "source/donestate/evidence/first-use-20261010/unobserved-review.json",
+      "kind": "file",
+      "bytes": 553,
+      "mode": "0o644",
+      "sha256": "4d44219bccc264de07ec9d33bc561c5df79973fb02f977d21e2b1e8f89ec8260"
+    },
+    {
+      "path": "source/donestate/evidence/first-use-20261010/website-release.json",
+      "kind": "file",
+      "bytes": 3777,
+      "mode": "0o644",
+      "sha256": "901cd0ed4d8cdb2dcf580787eb3f496b987fae73c63625aba4d6c46324cf216f"
+    },
+    {
+      "path": "source/donestate/evidence/ga-20261009/canonical-browser-repair-deployment.json",
+      "kind": "file",
+      "bytes": 1546,
+      "mode": "0o644",
+      "sha256": "336c7bfbed58f44ac428bd84e83b6b3b874756f91853a4cdd33751b0b23d64ec"
+    },
+    {
+      "path": "source/donestate/evidence/ga-20261009/current-production-health.json",
+      "kind": "file",
+      "bytes": 4390,
+      "mode": "0o644",
+      "sha256": "4b143a21ea7e6920151bf580ba0edde505edce3a5388305fe00bda0555329de4"
+    },
+    {
+      "path": "source/donestate/evidence/ga-20261009/https-browser-deployment.json",
+      "kind": "file",
+      "bytes": 790,
+      "mode": "0o644",
+      "sha256": "9f241521e00b6ffca986b0cafb6a91d39c8cc97f0e11c7e24144a05df645cba9"
+    },
+    {
+      "path": "source/donestate/evidence/ga-20261009/https-oauth-failure.json",
+      "kind": "file",
+      "bytes": 1151,
+      "mode": "0o644",
+      "sha256": "9b8d314349fcfdd07deaa4a2b86490a4b860acc9a82c3762a0064afee01eff7b"
+    },
+    {
+      "path": "source/donestate/evidence/ga-20261009/https-oauth-interrupted.json",
+      "kind": "file",
+      "bytes": 1279,
+      "mode": "0o644",
+      "sha256": "1fdce064975e4f24d359cdc795b463bed8177ff320ac16524739dc5827df2866"
+    },
+    {
+      "path": "source/donestate/evidence/ga-20261009/https-oauth-passed.json",
+      "kind": "file",
+      "bytes": 1244,
+      "mode": "0o644",
+      "sha256": "cf71b064ee3919bdae77794a9024f16bb53e2f407437f5f1cb39aa1b48348a66"
+    },
+    {
+      "path": "source/donestate/evidence/ga-20261009/https-observer-failure.json",
+      "kind": "file",
+      "bytes": 3746,
+      "mode": "0o644",
+      "sha256": "333c141e91aad8434cb2665f2f1578a2ccd48a2bfd61e0d1d198f73d194d9caf"
+    },
+    {
+      "path": "source/donestate/evidence/ga-20261009/natural-production-health.json",
+      "kind": "file",
+      "bytes": 4064,
+      "mode": "0o644",
+      "sha256": "98d8d6c8aad2481c46b25e48e77e66f1114b2fa410c9ed7d6a21f6fd6380adb0"
+    },
+    {
+      "path": "source/donestate/evidence/ga-20261009/public-preflight.json",
+      "kind": "file",
+      "bytes": 2404,
+      "mode": "0o644",
+      "sha256": "fd0e79afed1e3e1da11100c76b26bdeebd1314e98e216ce69210e1989a464269"
+    },
+    {
+      "path": "source/donestate/evidence/ga-20261009/source-runtime-readback.json",
+      "kind": "file",
+      "bytes": 5934,
+      "mode": "0o644",
+      "sha256": "5b339fecb8b49827631a5875186f7c1d990412aa4dfd687fe793a55b98de32b5"
+    },
+    {
+      "path": "source/donestate/evidence/ga-20261009/support-drill.json",
+      "kind": "file",
+      "bytes": 2835,
+      "mode": "0o644",
+      "sha256": "24675fa2d089dffb9a49c96bba8a27195882015b290e4bb4e891bf9f1900daab"
+    },
+    {
+      "path": "source/donestate/evidence/launch-continuation-20261009/live-policy-readback.json",
+      "kind": "file",
+      "bytes": 3752,
+      "mode": "0o644",
+      "sha256": "048b308b12a729ac31cdb247b676e6e262b0ebcc0e00fea4618e1a34d05dfb19"
+    },
+    {
+      "path": "source/donestate/evidence/launch-continuation-20261009/publisher-address-acceptance.json",
+      "kind": "file",
+      "bytes": 1003,
+      "mode": "0o644",
+      "sha256": "11f0b71416e67dc2c0cb3875dcb6a76522d31abeadd443d1bfee4f914f4296ed"
+    },
+    {
+      "path": "source/donestate/evidence/launch-continuation-20261009/selected-app-admission-deployment.json",
+      "kind": "file",
+      "bytes": 4879,
+      "mode": "0o644",
+      "sha256": "ce4938df7b85f5bcf9db3747b37d58ece3f2848ff6d1dfa3a9ea6a885807b679"
+    },
+    {
+      "path": "source/donestate/evidence/launch-continuation-20261009/selected-app-objective-admission.json",
+      "kind": "file",
+      "bytes": 2377,
+      "mode": "0o644",
+      "sha256": "33a558511616fb4a50f8f561f6f1744b7333eb3df0ebfbe4b63f9e2a98d18d8f"
+    },
+    {
+      "path": "source/donestate/evidence/launch-continuation-20261009/selected-app-readiness.json",
+      "kind": "file",
+      "bytes": 7551,
+      "mode": "0o644",
+      "sha256": "b86c45e1610028925f3b8d9e09d0ae6979bec70af166e30f1b4398ae90bfb8ce"
+    },
+    {
+      "path": "source/donestate/evidence/market-fit-20261009/unobserved-review.json",
+      "kind": "file",
+      "bytes": 512,
+      "mode": "0o644",
+      "sha256": "cf6e0166c5de613b6e629fccc91229b5a1a82c95d2e73851b8f2d2b45dbc8b84"
+    },
+    {
+      "path": "source/donestate/evidence/openai-review-20261020/public-auth-probe.json",
+      "kind": "file",
+      "bytes": 1266,
+      "mode": "0o644",
+      "sha256": "d08c0c6bd1f1c953a097556d279792952d8c374fdc071204aa346bd6edb80ece"
+    },
+    {
+      "path": "source/donestate/evidence/private-pilot-20261010/clone-fix.json",
+      "kind": "file",
+      "bytes": 1160,
+      "mode": "0o644",
+      "sha256": "41872b95b12123342340fc420e6299a6d7b65afc64e223849fcdb0bddada2213"
+    },
+    {
+      "path": "source/donestate/evidence/private-pilot-20261010/publication-fix.json",
+      "kind": "file",
+      "bytes": 787,
+      "mode": "0o644",
+      "sha256": "cd3b707ed99f8825cebe3adc111cdfacac8e41216e8cf5439f347424cc62bad6"
+    },
+    {
+      "path": "source/donestate/evidence/private-pilot-20261010/release.json",
+      "kind": "file",
+      "bytes": 2570,
+      "mode": "0o644",
+      "sha256": "636982a66ec8ae4a856dd1f7c48abb11b5a51faea4fe429592ac30c181a7ed66"
+    },
+    {
+      "path": "source/donestate/examples/account-controls.mcp.json",
+      "kind": "file",
+      "bytes": 156,
+      "mode": "0o644",
+      "sha256": "7a5c0bb5acc9b28bd333658b9cd78e60209e6c586c6edfbb9b9875e630bcbc39"
+    },
+    {
+      "path": "source/donestate/examples/local-objective.json",
+      "kind": "file",
+      "bytes": 1263,
+      "mode": "0o644",
+      "sha256": "5b516e828c880ef14b04db068898929bb5c5e3a9ee153b332a660d9b79afcf90"
+    },
+    {
+      "path": "source/donestate/examples/local-policy.json",
+      "kind": "file",
+      "bytes": 1154,
+      "mode": "0o644",
+      "sha256": "1b2222d0e0c55fa03326dad6ede98e8e6d80e6054b0ea8faccca5fedf689415b"
+    },
+    {
+      "path": "source/donestate/examples/market-fit-cohorts.json",
+      "kind": "file",
+      "bytes": 67,
+      "mode": "0o644",
+      "sha256": "b6730f854075efbd5bae28cde0c3c4fded326c26c0dd486962926586ffbe7403"
+    },
+    {
+      "path": "source/donestate/governance/main-ruleset.proposed.json",
+      "kind": "file",
+      "bytes": 5675,
+      "mode": "0o644",
+      "sha256": "47fc8d434ad7d790509e5f30bfb0960a47ff03c74c35d58605fbae2939d6d362"
+    },
+    {
+      "path": "source/donestate/governance/native-ci-before-20261021.json",
+      "kind": "file",
+      "bytes": 1484,
+      "mode": "0o644",
+      "sha256": "cddeeaaf9d15929137d0e7b0111d621c28c9580184f65a4096d7af0cfc23b84c"
+    },
+    {
+      "path": "source/donestate/governance/native-ci-provider-policy.json",
+      "kind": "file",
+      "bytes": 3446,
+      "mode": "0o644",
+      "sha256": "11363dbac21863ca800a61e31d7e74736c84eca488d478603216c9349b6c7a33"
+    },
+    {
+      "path": "source/donestate/governance/project-ledger.json",
+      "kind": "file",
+      "bytes": 423199,
+      "mode": "0o644",
+      "sha256": "290bfd873160d81ba478700774f4a7f172ca4c59b23004e429cd761e98bab46b"
+    },
+    {
+      "path": "source/donestate/governance/provider-enforcement-readback-2026-09-04.json",
+      "kind": "file",
+      "bytes": 1519,
+      "mode": "0o644",
+      "sha256": "245375ea0c5b9e4441db12c8643c1aadb20cf45ed6979c5f5e544dbd5d303048"
+    },
+    {
+      "path": "source/donestate/governance/provider-enforcement-readback.json",
+      "kind": "file",
+      "bytes": 1176,
+      "mode": "0o644",
+      "sha256": "b8500662e42d6e54e9755eeae31f2cec7a74d9b8e4e213d042f51e019d60aa58"
+    },
+    {
+      "path": "source/donestate/governance/verification-contract-lock.json",
+      "kind": "file",
+      "bytes": 1125,
+      "mode": "0o644",
+      "sha256": "1c90502ee98503597119b90e33624fc7f97e0e0bed7018642834b211779c88cc"
+    },
+    {
+      "path": "source/donestate/package-lock.json",
+      "kind": "file",
+      "bytes": 4348,
+      "mode": "0o644",
+      "sha256": "f6ba706e56e9ab7f4cda498296e7c0884d8c49d6fe7219c2a1b220878b2b80b8"
+    },
+    {
+      "path": "source/donestate/package.json",
+      "kind": "file",
+      "bytes": 2529,
+      "mode": "0o644",
+      "sha256": "a5a63e5f89c9b350540d4f4139aaea9b6992e4093fb77a5e71ca8ce8449dff53"
+    },
+    {
+      "path": "source/donestate/plugins/donestate/.app.json",
+      "kind": "file",
+      "bytes": 135,
+      "mode": "0o644",
+      "sha256": "b1ea00895e9625a840b44163e1079e800106194be5014dbdc060fcbaa60edd51"
+    },
+    {
+      "path": "source/donestate/plugins/donestate/.codex-plugin/plugin.json",
+      "kind": "file",
+      "bytes": 1684,
+      "mode": "0o644",
+      "sha256": "76c43c272429022997cd1364de92c91637b62873caa6bbfb6e3b0c05689419a0"
+    },
+    {
+      "path": "source/donestate/plugins/donestate/.mcp.json",
+      "kind": "file",
+      "bytes": 128,
+      "mode": "0o644",
+      "sha256": "020ebd664510942253a3c7d532b01ca733b04d1f38543c0736e1848a734822b6"
+    },
+    {
+      "path": "source/donestate/plugins/donestate/skills/maintain-repository/SKILL.md",
+      "kind": "file",
+      "bytes": 2009,
+      "mode": "0o644",
+      "sha256": "374c93f7714415b32cb391f462d7c03b00c30714dfaef922639c2e911d861af0"
+    },
+    {
+      "path": "source/donestate/plugins/donestate/skills/monitor-objective/SKILL.md",
+      "kind": "file",
+      "bytes": 1517,
+      "mode": "0o644",
+      "sha256": "32e3124d3de7f769cb70fbf16eac18bbd34249f2e25d70ced0c7c5d086b6fff4"
+    },
+    {
+      "path": "source/donestate/plugins/donestate/skills/run-objective/SKILL.md",
+      "kind": "file",
+      "bytes": 7480,
+      "mode": "0o644",
+      "sha256": "9de72db915126fcdc4325d3a5b3fa9becb691fbdb87916cbe252cf32e214dd56"
+    },
+    {
+      "path": "source/donestate/plugins/donestate/skills/verify-objective/SKILL.md",
+      "kind": "file",
+      "bytes": 2209,
+      "mode": "0o644",
+      "sha256": "92e2211365d1a8c47f4c1273aeae8da2b135db49e981dc390a75fc676c248d09"
+    },
+    {
+      "path": "source/donestate/schemas/objective.schema.json",
+      "kind": "file",
+      "bytes": 8205,
+      "mode": "0o644",
+      "sha256": "bf91fda0811d96b73f1fb55beff680fd523be73ce1c6481c3d5d349a66a5a295"
+    },
+    {
+      "path": "source/donestate/schemas/policy.schema.json",
+      "kind": "file",
+      "bytes": 2685,
+      "mode": "0o644",
+      "sha256": "9120582fd9422e45f18bdf47ae5b083d8d309ec9879241e9664bf6ff0354f265"
+    },
+    {
+      "path": "source/donestate/schemas/vectors/donestate-v2.json",
+      "kind": "file",
+      "bytes": 3423,
+      "mode": "0o644",
+      "sha256": "3efbacde5bdae7dfbd9b3e7132d4e14ccf09761b20281daf2b7fb1aedc3d543d"
+    },
+    {
+      "path": "source/donestate/schemas/vectors/verification-contract-v2-failed.json",
+      "kind": "file",
+      "bytes": 4663,
+      "mode": "0o644",
+      "sha256": "92f5c05f7afab6289eb2c3631b58ad024f89c189ee52cc2fcc34f44ac89405e2"
+    },
+    {
+      "path": "source/donestate/schemas/vectors/verification-contract-v2-negative.json",
+      "kind": "file",
+      "bytes": 2509,
+      "mode": "0o644",
+      "sha256": "cacc51a47d482f952e8991f34f700d5c6a07d13295af32c94b51f2b2aa86b4f5"
+    },
+    {
+      "path": "source/donestate/schemas/vectors/verification-contract-v2-uncertain.json",
+      "kind": "file",
+      "bytes": 4658,
+      "mode": "0o644",
+      "sha256": "ecc2a336ec924cb3b852367967f0d0d5200745025da9eaaf1c2188fc75acf371"
+    },
+    {
+      "path": "source/donestate/schemas/vectors/verification-contract-v2-verified.json",
+      "kind": "file",
+      "bytes": 4654,
+      "mode": "0o644",
+      "sha256": "d81d6c2cf15337080b39288d870d0d8393515799e0938666442f28a5544d2de0"
+    },
+    {
+      "path": "source/donestate/schemas/verification-attestation-v2.schema.json",
+      "kind": "file",
+      "bytes": 1726,
+      "mode": "0o644",
+      "sha256": "18fb2aa7f959fb826f1a68573da4b7d5571fff653e34f3fa4789d131e2350920"
+    },
+    {
+      "path": "source/donestate/schemas/verification-attestation.schema.json",
+      "kind": "file",
+      "bytes": 1435,
+      "mode": "0o644",
+      "sha256": "0a4e31ac9fa73d0daf988b84fe52efea733bb4c8f559430f5146d5fca38d15aa"
+    },
+    {
+      "path": "source/donestate/schemas/verification-handoff-v2.schema.json",
+      "kind": "file",
+      "bytes": 6251,
+      "mode": "0o644",
+      "sha256": "a17a92e3965b36ce17fd156eb7bb85850fe4c0f009ae0f0f750167eb7b43d91b"
+    },
+    {
+      "path": "source/donestate/schemas/verification-handoff.schema.json",
+      "kind": "file",
+      "bytes": 1537,
+      "mode": "0o644",
+      "sha256": "f8879d391664a54af82acfde2a56f8324c8753ae80eb6286cdafcc9c68cb1020"
+    },
+    {
+      "path": "source/donestate/schemas/verification-report-v1.schema.json",
+      "kind": "file",
+      "bytes": 3497,
+      "mode": "0o644",
+      "sha256": "c15295d0d87f66e0ca07d455e98c94a2a77a17b6dced7a1f56a8e90a557e4999"
+    },
+    {
+      "path": "source/donestate/schemas/verification-response-v2.schema.json",
+      "kind": "file",
+      "bytes": 668,
+      "mode": "0o644",
+      "sha256": "de4c3b21cb015647f5a1cbd89ba208997498da3955b53fdb2c6fc446ebf6ad0d"
+    },
+    {
+      "path": "source/donestate/scripts/build-ga-oauth-page.mjs",
+      "kind": "file",
+      "bytes": 3300,
+      "mode": "0o644",
+      "sha256": "5abe5eaadc42c4b71203d3e2009255d21e9dadf5ff686c95517575c7e52d1e17"
+    },
+    {
+      "path": "source/donestate/scripts/check-documentation-closure.mjs",
+      "kind": "file",
+      "bytes": 10561,
+      "mode": "0o644",
+      "sha256": "93c5196c9eff342938ad739592ad2b06f86e3136ea389eddea1639ba32645a92"
+    },
+    {
+      "path": "source/donestate/scripts/check-governance-impact.mjs",
+      "kind": "file",
+      "bytes": 1796,
+      "mode": "0o644",
+      "sha256": "864bc5ba034bd3021d306dd4d9efd28bdb9c8725fdbdf1ee4839d9b2af0ecc57"
+    },
+    {
+      "path": "source/donestate/scripts/check-governance-impact.test.mjs",
+      "kind": "file",
+      "bytes": 1902,
+      "mode": "0o644",
+      "sha256": "6944ec1a3f3d1331d546056ff131de94a9a8c0e1fddc96ad400fed08b0703013"
+    },
+    {
+      "path": "source/donestate/scripts/check-knowledge-base.mjs",
+      "kind": "file",
+      "bytes": 1435,
+      "mode": "0o644",
+      "sha256": "4ae602d4f26d8146ce4033332841a81e235bf2ef9e5552e1c636950e0a3efb6c"
+    },
+    {
+      "path": "source/donestate/scripts/check-main-governance.mjs",
+      "kind": "file",
+      "bytes": 9227,
+      "mode": "0o644",
+      "sha256": "ebe29becf371dcd459690050bd029246d39736baeacca62a64e94b1629b164ff"
+    },
+    {
+      "path": "source/donestate/scripts/check-main-governance.test.mjs",
+      "kind": "file",
+      "bytes": 2791,
+      "mode": "0o644",
+      "sha256": "660a3ceca19f2fee6f7fdabb922f49a20458d4e7db96eaa179670696c1922b94"
+    },
+    {
+      "path": "source/donestate/scripts/check-release-recovery-evidence.mjs",
+      "kind": "file",
+      "bytes": 23419,
+      "mode": "0o644",
+      "sha256": "03a43f54f4c12cf9ab876235ee0202356a8bd59636280aa18deadde5b3f295ce"
+    },
+    {
+      "path": "source/donestate/scripts/check-release-recovery-evidence.test.mjs",
+      "kind": "file",
+      "bytes": 9062,
+      "mode": "0o644",
+      "sha256": "9cd103f00e5e445e870955a3b21e11de56b1516ba7c9e0ae97d2f8931d3aa57a"
+    },
+    {
+      "path": "source/donestate/scripts/check-release-recovery-interop.mjs",
+      "kind": "file",
+      "bytes": 9369,
+      "mode": "0o644",
+      "sha256": "f2bc76267a799f7d242d562b83f80c0b05869fbc552f4e2454ffefc9e84c9806"
+    },
+    {
+      "path": "source/donestate/scripts/check-verification-contract-lock.mjs",
+      "kind": "file",
+      "bytes": 2045,
+      "mode": "0o644",
+      "sha256": "62aed9ec118e2d25bfefc8bc9d9ffc811e3eeac6b956f616fabcb3ff069e3e6a"
+    },
+    {
+      "path": "source/donestate/scripts/check-worker-key.mjs",
+      "kind": "file",
+      "bytes": 691,
+      "mode": "0o644",
+      "sha256": "7984d9ecc26727c31dcefbb3a6dbc692b3bf319174736e7d9f59ece763ec2086"
+    },
+    {
+      "path": "source/donestate/scripts/check-worker-key.test.mjs",
+      "kind": "file",
+      "bytes": 1432,
+      "mode": "0o644",
+      "sha256": "70dfa9e281551e459c69f9f0f5c41f6d60ed8fd517169c109bf0c2f414b87c67"
+    },
+    {
+      "path": "source/donestate/scripts/clean.mjs",
+      "kind": "file",
+      "bytes": 288,
+      "mode": "0o644",
+      "sha256": "0696bfb16c82543c235467e368aaf8247da89a7249aaa024986d728df1abc942"
+    },
+    {
+      "path": "source/donestate/scripts/ga-acceptance.test.mjs",
+      "kind": "file",
+      "bytes": 16039,
+      "mode": "0o644",
+      "sha256": "27783d017729b7877e02c495562c2a8f4f14b48fb04ff84afaf5949d0f85e416"
+    },
+    {
+      "path": "source/donestate/scripts/ga-oauth-browser.mjs",
+      "kind": "file",
+      "bytes": 6520,
+      "mode": "0o644",
+      "sha256": "5c9266030ba9bbe4db23009f212e04419f5696628a9e833ed8f1640a95425d87"
+    },
+    {
+      "path": "source/donestate/scripts/ga-oauth-browser.test.mjs",
+      "kind": "file",
+      "bytes": 3716,
+      "mode": "0o644",
+      "sha256": "8d4964849fb5e1bfc570618a098853e922a847a868fe388f6b780a04ae587600"
+    },
+    {
+      "path": "source/donestate/scripts/ga-oauth.mjs",
+      "kind": "file",
+      "bytes": 15539,
+      "mode": "0o644",
+      "sha256": "41c9099a34c3148be31b52e2b5471cb35df09364f31e9df93ff2a9a61af9b609"
+    },
+    {
+      "path": "source/donestate/scripts/ga-production.mjs",
+      "kind": "file",
+      "bytes": 17108,
+      "mode": "0o644",
+      "sha256": "7d10f54f42bebf1d8b3d22d18179858eb3abf6dd260d8ad3cadf9dfecfb3006e"
+    },
+    {
+      "path": "source/donestate/scripts/package-plugin.py",
+      "kind": "file",
+      "bytes": 2410,
+      "mode": "0o644",
+      "sha256": "5186a26d91e2e96e5adc985be6da238712c9c8bf4d81ff7027b8adabc58f316f"
+    },
+    {
+      "path": "source/donestate/scripts/render-project-state.mjs",
+      "kind": "file",
+      "bytes": 8352,
+      "mode": "0o644",
+      "sha256": "0bc67b1ae6a0e6f754eb6662cd0b76c90a19828a6b5319a74a0d128d1bccf7e8"
+    },
+    {
+      "path": "source/donestate/scripts/review-market-fit.mjs",
+      "kind": "file",
+      "bytes": 8172,
+      "mode": "0o644",
+      "sha256": "f153b91f07cf86be1e0ceb640dd6a674cc64e406291553cf39ceba7bfd239e80"
+    },
+    {
+      "path": "source/donestate/scripts/review-market-fit.test.mjs",
+      "kind": "file",
+      "bytes": 3998,
+      "mode": "0o644",
+      "sha256": "47567948c4969cace9158a931470c161ea5f675b32fa10a1abadaa73305be760"
+    },
+    {
+      "path": "source/donestate/scripts/sandbox-deployment-resources.test.mjs",
+      "kind": "file",
+      "bytes": 1996,
+      "mode": "0o644",
+      "sha256": "63f182234c4b6fa7425e5a9f9b19609397cbfb31b78398df9d40b779c4acd4a6"
+    },
+    {
+      "path": "source/donestate/scripts/validate-plugin.mjs",
+      "kind": "file",
+      "bytes": 2423,
+      "mode": "0o644",
+      "sha256": "0ed1ccf76fbfe909de90ec3ad28609f410f701f7e1a4aad7187e50329d9a9b7c"
+    },
+    {
+      "path": "source/donestate/services/release-controller/README.md",
+      "kind": "file",
+      "bytes": 8595,
+      "mode": "0o644",
+      "sha256": "6b73594155c6864cc172b0b0b8381d70ac3236bd9700f65078a792f26384ab47"
+    },
+    {
+      "path": "source/donestate/services/release-controller/package-lock.json",
+      "kind": "file",
+      "bytes": 54441,
+      "mode": "0o644",
+      "sha256": "866bd49edcf196db2f83d70289d91c36912bb6cbe6d30acf8b2dd17e0a880e5e"
+    },
+    {
+      "path": "source/donestate/services/release-controller/package.json",
+      "kind": "file",
+      "bytes": 473,
+      "mode": "0o644",
+      "sha256": "db562f54be94e6800158150f308da325d83863b9390d3689705708e96463214a"
+    },
+    {
+      "path": "source/donestate/services/release-controller/src/controller.mjs",
+      "kind": "file",
+      "bytes": 15385,
+      "mode": "0o644",
+      "sha256": "9cea6e51b4976f516e46bf8f62a1be256b1d26a30363e652d0c2af7c41981f84"
+    },
+    {
+      "path": "source/donestate/services/release-controller/src/entrypoints.mjs",
+      "kind": "file",
+      "bytes": 387,
+      "mode": "0o644",
+      "sha256": "effdc536cccd9f3c52c80bca843cc72986c70c787b233662ebd3d8c0a997da0b"
+    },
+    {
+      "path": "source/donestate/services/release-controller/src/identity.mjs",
+      "kind": "file",
+      "bytes": 2131,
+      "mode": "0o644",
+      "sha256": "0f304b7b0780861d81c04cf6e4cb7d437a4fb3be4f0fdf36d43794dc66e2ef8a"
+    },
+    {
+      "path": "source/donestate/services/release-controller/src/readback-recovery.mjs",
+      "kind": "file",
+      "bytes": 21970,
+      "mode": "0o644",
+      "sha256": "d36d28c26fafbe7ba3e20a511e7ef8497ef137589043fb866edcd13136c66ac6"
+    },
+    {
+      "path": "source/donestate/services/release-controller/src/readback.mjs",
+      "kind": "file",
+      "bytes": 13289,
+      "mode": "0o644",
+      "sha256": "69923d18b8852632d1814ca60c43aa1e3f9dfd4ed0b8be4c786047fafbb0a37d"
+    },
+    {
+      "path": "source/donestate/services/release-controller/src/reservation.mjs",
+      "kind": "file",
+      "bytes": 3295,
+      "mode": "0o644",
+      "sha256": "335f9d199b60d76626cf4ce9dddb60257e9dcaa4f2853ccaca144bfd00ac6329"
+    },
+    {
+      "path": "source/donestate/services/release-controller/src/worker.mjs",
+      "kind": "file",
+      "bytes": 4949,
+      "mode": "0o644",
+      "sha256": "bd4440063c75035ba31407e0e3c5710593a097a719ace13969e6d4e0017d86b6"
+    },
+    {
+      "path": "source/donestate/services/release-controller/test/controller.test.mjs",
+      "kind": "file",
+      "bytes": 19327,
+      "mode": "0o644",
+      "sha256": "da16faf23a3103940cc192b5694df7274cf548bf33a8f01ee000a8e5bae7e6c7"
+    },
+    {
+      "path": "source/donestate/services/release-controller/test/fixtures.mjs",
+      "kind": "file",
+      "bytes": 7160,
+      "mode": "0o644",
+      "sha256": "51e8d9f37a8d42a0a1cd814cb50565879ba564ae8471c63fe132d3e9b5198aa6"
+    },
+    {
+      "path": "source/donestate/services/release-controller/test/readback-fixtures.mjs",
+      "kind": "file",
+      "bytes": 7704,
+      "mode": "0o644",
+      "sha256": "e0e5a9468281401e0d9e4e9bed74db64652c0dbc6793bcf1a2702147aad92373"
+    },
+    {
+      "path": "source/donestate/services/release-controller/test/readback-recovery.test.mjs",
+      "kind": "file",
+      "bytes": 41687,
+      "mode": "0o644",
+      "sha256": "56bde52e7760dcfff974834c5d891c1082914253e714a2e7d116bd4995cc3f46"
+    },
+    {
+      "path": "source/donestate/services/release-controller/test/workerd-recovery.check.mjs",
+      "kind": "file",
+      "bytes": 8320,
+      "mode": "0o644",
+      "sha256": "a106bfeb66ab797e5caa23b33007e754a7c0140777f6a77f513dcd6aa7300a64"
+    },
+    {
+      "path": "source/donestate/services/release-controller/wrangler.jsonc",
+      "kind": "file",
+      "bytes": 1577,
+      "mode": "0o644",
+      "sha256": "df7f73491da19ca6bff6a26ebd662a611b5ecb68b2a6bc5d5c2929aa6d527713"
+    },
+    {
+      "path": "source/donestate/src/adapters/process-runner.ts",
+      "kind": "file",
+      "bytes": 5358,
+      "mode": "0o644",
+      "sha256": "47ffd677f202da9eb6a65a7ec200e63e75a759939757b4df0b08f624bbf4c437"
+    },
+    {
+      "path": "source/donestate/src/attestation.ts",
+      "kind": "file",
+      "bytes": 2959,
+      "mode": "0o644",
+      "sha256": "38991da7fda0d2e21bfc7f6d67ff9d0c12f6baa1d277d6075d436f8127b5c54e"
+    },
+    {
+      "path": "source/donestate/src/cli.ts",
+      "kind": "file",
+      "bytes": 36922,
+      "mode": "0o644",
+      "sha256": "13aa4928a766e9eda15a9d60be8e6d234ad93e03a1283aeedbd341f8022816c5"
+    },
+    {
+      "path": "source/donestate/src/controller.ts",
+      "kind": "file",
+      "bytes": 10697,
+      "mode": "0o644",
+      "sha256": "7cb1358d4919a491853b9878b1f7636af1ae2a766fc2644f974f5a56d79b0444"
+    },
+    {
+      "path": "source/donestate/src/errors.ts",
+      "kind": "file",
+      "bytes": 490,
+      "mode": "0o644",
+      "sha256": "3d9bc6306a88332009109862a04e1e828e871adebcb96021de9f919b7b0ce124"
+    },
+    {
+      "path": "source/donestate/src/handoff.ts",
+      "kind": "file",
+      "bytes": 2289,
+      "mode": "0o644",
+      "sha256": "fbb7db7b7b40f7db629a60a25f1f557a3372e2cdf5715aad5099286437faea06"
+    },
+    {
+      "path": "source/donestate/src/hash.ts",
+      "kind": "file",
+      "bytes": 936,
+      "mode": "0o644",
+      "sha256": "96d4b63535983ca05561c2d94dcde3682355d8d92d32b74ff3582d22756f3510"
+    },
+    {
+      "path": "source/donestate/src/index.ts",
+      "kind": "file",
+      "bytes": 873,
+      "mode": "0o644",
+      "sha256": "a25f7134609bc99243410a9a82ecf17c9cd182979492facd127d624bfa327f75"
+    },
+    {
+      "path": "source/donestate/src/policy.ts",
+      "kind": "file",
+      "bytes": 16779,
+      "mode": "0o644",
+      "sha256": "e8f9cd2741fff3e08ccc7d5f85932964c9546d3277d49199d9f8906e5c762026"
+    },
+    {
+      "path": "source/donestate/src/redaction.ts",
+      "kind": "file",
+      "bytes": 1024,
+      "mode": "0o644",
+      "sha256": "23a8260a4c39c6dfef1802cf8990f2d69ed26bc665720426264bc6a668a8e47d"
+    },
+    {
+      "path": "source/donestate/src/release-v1-evidence.ts",
+      "kind": "file",
+      "bytes": 13619,
+      "mode": "0o644",
+      "sha256": "d4512455fe2bbad4ed1eadc13f88f7793526c3bfe9eb0871222c7813872a0d95"
+    },
+    {
+      "path": "source/donestate/src/release-v1-handoff.ts",
+      "kind": "file",
+      "bytes": 6191,
+      "mode": "0o644",
+      "sha256": "f2d340b01e4daf3ef7057f50e1d057f4cb4ca1509f34c9e1f68f3370b6a97536"
+    },
+    {
+      "path": "source/donestate/src/store.ts",
+      "kind": "file",
+      "bytes": 34000,
+      "mode": "0o644",
+      "sha256": "cc6d9ef0ecdafc50a370223a48c87b84e14b3433298890acf50d4c8c4f522247"
+    },
+    {
+      "path": "source/donestate/src/test/attestation.test.ts",
+      "kind": "file",
+      "bytes": 2662,
+      "mode": "0o644",
+      "sha256": "f0c9a5a3a28e1587f41326fec2774ce108885a66fed44cf388b3747100e4ac4d"
+    },
+    {
+      "path": "source/donestate/src/test/cli.test.ts",
+      "kind": "file",
+      "bytes": 4332,
+      "mode": "0o644",
+      "sha256": "a00f81af5cf454b512cd43fd300869e88f7aefcc69172c1af4be99e385390314"
+    },
+    {
+      "path": "source/donestate/src/test/controller.test.ts",
+      "kind": "file",
+      "bytes": 11145,
+      "mode": "0o644",
+      "sha256": "ec260d77924731101f843366f218eccba54ed1ad0eb67ec7e25214b13ec075bd"
+    },
+    {
+      "path": "source/donestate/src/test/helpers.ts",
+      "kind": "file",
+      "bytes": 1859,
+      "mode": "0o644",
+      "sha256": "a23743b97fb8ca1cc9f36b6f24f155f3c09fc274eac82ada852521d598518713"
+    },
+    {
+      "path": "source/donestate/src/test/policy.test.ts",
+      "kind": "file",
+      "bytes": 3492,
+      "mode": "0o644",
+      "sha256": "fcff8b465f00a8575de5b5ac8141b9da39f7c043de8e19ecbdb689bf60c75cdb"
+    },
+    {
+      "path": "source/donestate/src/test/redaction.test.ts",
+      "kind": "file",
+      "bytes": 635,
+      "mode": "0o644",
+      "sha256": "d109f573a3c8a3a2becfb304d34ba65c78683c44fca645102e32acf49505911b"
+    },
+    {
+      "path": "source/donestate/src/test/release-v1-evidence.test.ts",
+      "kind": "file",
+      "bytes": 10610,
+      "mode": "0o644",
+      "sha256": "46953b688e03b81e159569beb2f19ed165a5721edbdb6ebdc75b1eabb622c37a"
+    },
+    {
+      "path": "source/donestate/src/test/release-v1-handoff.test.ts",
+      "kind": "file",
+      "bytes": 5331,
+      "mode": "0o644",
+      "sha256": "6843d5360199d8f3bb5be7c2d9afe222867ed6deac80da49975a2990b212d020"
+    },
+    {
+      "path": "source/donestate/src/test/schema.test.ts",
+      "kind": "file",
+      "bytes": 6702,
+      "mode": "0o644",
+      "sha256": "589bbad3d3059fcb56b4852e7e56e8653f5b7d34ebf1284c303165ca76d47c8f"
+    },
+    {
+      "path": "source/donestate/src/test/store.test.ts",
+      "kind": "file",
+      "bytes": 3139,
+      "mode": "0o644",
+      "sha256": "ff551aca01173e8cd13d276ba08354e94d76f05bdba01ca147336dba7c1c1d8b"
+    },
+    {
+      "path": "source/donestate/src/test/verification-v2.test.ts",
+      "kind": "file",
+      "bytes": 4701,
+      "mode": "0o644",
+      "sha256": "4f42cb52a03e03a77d728c2474b4c8f46b9e64f5e6fa49ab5677196223c5a404"
+    },
+    {
+      "path": "source/donestate/src/test/verification-vector-fingerprint.test.ts",
+      "kind": "file",
+      "bytes": 923,
+      "mode": "0o644",
+      "sha256": "7469b7181da35cd29ec8ffd81999da06c66c71a0def1787cd8d77d28880c14d8"
+    },
+    {
+      "path": "source/donestate/src/test/version.test.ts",
+      "kind": "file",
+      "bytes": 816,
+      "mode": "0o644",
+      "sha256": "2e63afab4d4b7d96666e1e8abc2dfe0e17f61c521103e4374f0b31398673a1ec"
+    },
+    {
+      "path": "source/donestate/src/test/workspace.test.ts",
+      "kind": "file",
+      "bytes": 881,
+      "mode": "0o644",
+      "sha256": "0297cd24623c86663f04c45511fe7c2d90262fe33ed4d054331cb20ae983b7a6"
+    },
+    {
+      "path": "source/donestate/src/types.ts",
+      "kind": "file",
+      "bytes": 7784,
+      "mode": "0o644",
+      "sha256": "4e6ad5f7d6e7774266c64adfcdd9de7c2b43fd9709cfff3ebff1a64c6c8d052c"
+    },
+    {
+      "path": "source/donestate/src/verification-v2.ts",
+      "kind": "file",
+      "bytes": 15306,
+      "mode": "0o644",
+      "sha256": "ddb0289d68b1acf2b25682ffcb623f8cec84ecf725cdb9b1c802f661dafdf254"
+    },
+    {
+      "path": "source/donestate/src/verification.ts",
+      "kind": "file",
+      "bytes": 850,
+      "mode": "0o644",
+      "sha256": "ed020b9d71d3690f206321bfd019e35f83a868954bf3c099db095a1c74720a9d"
+    },
+    {
+      "path": "source/donestate/src/version.ts",
+      "kind": "file",
+      "bytes": 523,
+      "mode": "0o644",
+      "sha256": "ec79ad45a4b198082d0ed4d81c82c13ee71acd560ae4f105faf662f4284af1f0"
+    },
+    {
+      "path": "source/donestate/src/workspace.ts",
+      "kind": "file",
+      "bytes": 2029,
+      "mode": "0o644",
+      "sha256": "40206db39bea60da4d2cc26a73ec1f842f2cdc68aa04163e379e3046365f3f2d"
+    },
+    {
+      "path": "source/donestate/tsconfig.json",
+      "kind": "file",
+      "bytes": 363,
+      "mode": "0o644",
+      "sha256": "ecb7ce2887a050f5410b9de946be39a66ddc05fd1a92dc16326b0c0696e76fb8"
+    },
+    {
+      "path": "source/donestate/tsconfig.test.json",
+      "kind": "file",
+      "bytes": 162,
+      "mode": "0o644",
+      "sha256": "2d9bc6de88af5be74f5e7c48d584398a2a8d3fa44b579731607234c8fca05ff0"
+    }
+  ],
+  "originalTarballs": [
+    {
+      "path": "tarballs/sha512-19932d6544cd4693952040a85f02cd652e7150613e99535b4c1f21ffb4708764c559c05088fcd3832662d39045f543192a42c9bfc5c14494e553bce0f3e65f32.tgz",
+      "name": "fast-uri",
+      "version": "3.1.8",
+      "integrity": "sha512-GZMtZUTNRpOVIECoXwLNZS5xUGE+mVNbTB8h/7Rwh2TFWcBQiPzTgyZi05BF9UMZKkLJv8XBRJTlU7zg8+ZfMg==",
+      "resolved": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.8.tgz",
+      "bytes": 44269,
+      "sha256": "86be033b406a7737c0521edc8fe3e15c7ac0cb6b5e509478cc9539a2efaa086c",
+      "originalCacheBlob": "<A5_PRIVATE_EVIDENCE>/npm-cache/_cacache/content-v2/sha512/19/93/2d6544cd4693952040a85f02cd652e7150613e99535b4c1f21ffb4708764c559c05088fcd3832662d39045f543192a42c9bfc5c14494e553bce0f3e65f32",
+      "profiles": [
+        "agentproof-root"
+      ],
+      "provenance": "Original npm content-addressed cached tarball, verified against exact package-lock SRI; no installed-package reconstruction."
+    },
+    {
+      "path": "tarballs/sha512-34cf3f3fd9f75e35e12199f594b86415a0024ce5114178d6855e0103f4673aff31be0aadaa9017f483b89914314b1d51968e2dab37aa6f4b0e96bb9a3b2dddba.tgz",
+      "name": "json-schema-traverse",
+      "version": "1.0.0",
+      "integrity": "sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==",
+      "resolved": "https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-1.0.0.tgz",
+      "bytes": 6074,
+      "sha256": "023222622df29fc274bde5d3590e47aa1d4a8e3c1d6e2aba029948ed79799b21",
+      "originalCacheBlob": "<A5_PRIVATE_EVIDENCE>/interop/npm-cache/_cacache/content-v2/sha512/34/cf/3f3fd9f75e35e12199f594b86415a0024ce5114178d6855e0103f4673aff31be0aadaa9017f483b89914314b1d51968e2dab37aa6f4b0e96bb9a3b2dddba",
+      "profiles": [
+        "agentproof-root",
+        "donestate-root"
+      ],
+      "provenance": "Original npm content-addressed cached tarball, verified against exact package-lock SRI; no installed-package reconstruction."
+    },
+    {
+      "path": "tarballs/sha512-392703721af67f0b9499675fe2467d87b3dc2626035489e1262cc6fdb880ab7700beac1892dbb2fd360619d64d32d3531543fbae76f4354e1351d9bcda4b7846.tgz",
+      "name": "@types/node",
+      "version": "25.9.5",
+      "integrity": "sha512-OScDchr2fwuUmWdf4kZ9h7PcJiYDVInhJizG/biAq3cAvqwYktuy/TYGGdZNMtNTFUP7rnb0NU4TUdm82kt4Rg==",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-25.9.5.tgz",
+      "bytes": 437830,
+      "sha256": "693a7edcf80d08cb5346113d3c4ef78fbc588b4b03f3ad98896b6dfdb680befa",
+      "originalCacheBlob": "<A5_PRIVATE_EVIDENCE>/interop/npm-cache/_cacache/content-v2/sha512/39/27/03721af67f0b9499675fe2467d87b3dc2626035489e1262cc6fdb880ab7700beac1892dbb2fd360619d64d32d3531543fbae76f4354e1351d9bcda4b7846",
+      "profiles": [
+        "agentproof-root",
+        "donestate-root"
+      ],
+      "provenance": "Original npm content-addressed cached tarball, verified against exact package-lock SRI; no installed-package reconstruction."
+    },
+    {
+      "path": "tarballs/sha512-4e16e58be3a53a3fa230f60505505f2773a60809da4b2367e0cd6fcfd4fa1a46b926df5b6bf1c8479ea3a32eb9b58ea4c7f142179557341f35f58eff194ac118.tgz",
+      "name": "ajv",
+      "version": "8.20.0",
+      "integrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+      "resolved": "https://registry.npmjs.org/ajv/-/ajv-8.20.0.tgz",
+      "bytes": 217611,
+      "sha256": "b2f0b3a893bbb8cc5efb6814f08b1499e19e31d5dd73683f5893382f48f6e7b3",
+      "originalCacheBlob": "<A5_PRIVATE_EVIDENCE>/interop/npm-cache/_cacache/content-v2/sha512/4e/16/e58be3a53a3fa230f60505505f2773a60809da4b2367e0cd6fcfd4fa1a46b926df5b6bf1c8479ea3a32eb9b58ea4c7f142179557341f35f58eff194ac118",
+      "profiles": [
+        "agentproof-root",
+        "donestate-root"
+      ],
+      "provenance": "Original npm content-addressed cached tarball, verified against exact package-lock SRI; no installed-package reconstruction."
+    },
+    {
+      "path": "tarballs/sha512-591356fac2608f9381378ff42691c5aadab38696e75741ae07e3a8cc0f6008bedaf7ddd2994fb5241642ccb37162c6cc7c87832fe953b29843e6337937e9f4ce.tgz",
+      "name": "undici-types",
+      "version": "7.24.6",
+      "integrity": "sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg==",
+      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-7.24.6.tgz",
+      "bytes": 28510,
+      "sha256": "2abf595a86b87dd22951218848ec4ad89c018db0e656716dc04b8b2f9290a0f4",
+      "originalCacheBlob": "<A5_PRIVATE_EVIDENCE>/interop/npm-cache/_cacache/content-v2/sha512/59/13/56fac2608f9381378ff42691c5aadab38696e75741ae07e3a8cc0f6008bedaf7ddd2994fb5241642ccb37162c6cc7c87832fe953b29843e6337937e9f4ce",
+      "profiles": [
+        "agentproof-root",
+        "donestate-root"
+      ],
+      "provenance": "Original npm content-addressed cached tarball, verified against exact package-lock SRI; no installed-package reconstruction."
+    },
+    {
+      "path": "tarballs/sha512-5dfd2759ee91b1ece214cbbe029f5b8a251b9a996ae92f7fa7eef0ed85cffc904786b5030d48706bebc0372b9bbaa7d9593bde53ffc36151ac0c6ed128bfef13.tgz",
+      "name": "require-from-string",
+      "version": "2.0.2",
+      "integrity": "sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==",
+      "resolved": "https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz",
+      "bytes": 1816,
+      "sha256": "cb694a4965908f7775a0c757f00cf4e624d193cd71d77988fbcca0f597b88d82",
+      "originalCacheBlob": "<A5_PRIVATE_EVIDENCE>/interop/npm-cache/_cacache/content-v2/sha512/5d/fd/2759ee91b1ece214cbbe029f5b8a251b9a996ae92f7fa7eef0ed85cffc904786b5030d48706bebc0372b9bbaa7d9593bde53ffc36151ac0c6ed128bfef13",
+      "profiles": [
+        "agentproof-root",
+        "donestate-root"
+      ],
+      "provenance": "Original npm content-addressed cached tarball, verified against exact package-lock SRI; no installed-package reconstruction."
+    },
+    {
+      "path": "tarballs/sha512-7f7a90f68432f63d808417bf1fd542f75c0b98a042094fe00ce9ca340606e61b303bb04b2a3d3d1dce4760dcfd70623efb19690c22200da8ad56cd3701347ce1.tgz",
+      "name": "fast-deep-equal",
+      "version": "3.1.3",
+      "integrity": "sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==",
+      "resolved": "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz",
+      "bytes": 3656,
+      "sha256": "b019a0980f27638dc3f85836b0e478f188e00d7a6e5852c0819fa86f56e47b8f",
+      "originalCacheBlob": "<A5_PRIVATE_EVIDENCE>/interop/npm-cache/_cacache/content-v2/sha512/7f/7a/90f68432f63d808417bf1fd542f75c0b98a042094fe00ce9ca340606e61b303bb04b2a3d3d1dce4760dcfd70623efb19690c22200da8ad56cd3701347ce1",
+      "profiles": [
+        "agentproof-root",
+        "donestate-root"
+      ],
+      "provenance": "Original npm content-addressed cached tarball, verified against exact package-lock SRI; no installed-package reconstruction."
+    },
+    {
+      "path": "tarballs/sha512-852ff45addd86b4e37a0a5ecd2c231acca4a4084d784c2c8ad500a2978b8828cc60bdbfb6115959d7219ce334f4ced3633d05dc4b096a8ad7245780dce257225.tgz",
+      "name": "fast-uri",
+      "version": "3.1.9",
+      "integrity": "sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==",
+      "resolved": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.9.tgz",
+      "bytes": 50086,
+      "sha256": "4f5a67f7b61110aae7b3ad38e806627f5712f4c150bd38eb804a562e69a9ee5e",
+      "originalCacheBlob": "<A5_PRIVATE_EVIDENCE>/interop/npm-cache/_cacache/content-v2/sha512/85/2f/f45addd86b4e37a0a5ecd2c231acca4a4084d784c2c8ad500a2978b8828cc60bdbfb6115959d7219ce334f4ced3633d05dc4b096a8ad7245780dce257225",
+      "profiles": [
+        "donestate-root"
+      ],
+      "provenance": "Original npm content-addressed cached tarball, verified against exact package-lock SRI; no installed-package reconstruction."
+    },
+    {
+      "path": "tarballs/sha512-8e5d6f6733c38a72ebf5e52ddc9feded5e8580d130f508ef04f772b33f4a7d00c3e357d0ac2d98e2f290762694a454f86d795bd511e12e9a7cc2d9ba3394e04b.tgz",
+      "name": "typescript",
+      "version": "5.9.3",
+      "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==",
+      "resolved": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
+      "bytes": 4377468,
+      "sha256": "10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3",
+      "originalCacheBlob": "<A5_PRIVATE_EVIDENCE>/interop/npm-cache/_cacache/content-v2/sha512/8e/5d/6f6733c38a72ebf5e52ddc9feded5e8580d130f508ef04f772b33f4a7d00c3e357d0ac2d98e2f290762694a454f86d795bd511e12e9a7cc2d9ba3394e04b",
+      "profiles": [
+        "agentproof-root",
+        "donestate-root"
+      ],
+      "provenance": "Original npm content-addressed cached tarball, verified against exact package-lock SRI; no installed-package reconstruction."
+    },
+    {
+      "path": "tarballs/sha512-f2252a979d04511fae51c7514371c3a9ae84572a3776870bf20e5627714d7169aeeb621b90652e7bfa44c8b056f1518a2ae7133e0a9e92ce1f214d43038ca8c1.tgz",
+      "name": "ajv-formats",
+      "version": "3.0.1",
+      "integrity": "sha512-8iUql50EUR+uUcdRQ3HDqa6EVyo3docL8g5WJ3FNcWmu62IbkGUue/pEyLBW8VGKKucTPgqeks4fIU1DA4yowQ==",
+      "resolved": "https://registry.npmjs.org/ajv-formats/-/ajv-formats-3.0.1.tgz",
+      "bytes": 15999,
+      "sha256": "f4d6980fd367381fd29199066911e863db8d97496613b6c2c5b91563a150acc5",
+      "originalCacheBlob": "<A5_PRIVATE_EVIDENCE>/interop/npm-cache/_cacache/content-v2/sha512/f2/25/2a979d04511fae51c7514371c3a9ae84572a3776870bf20e5627714d7169aeeb621b90652e7bfa44c8b056f1518a2ae7133e0a9e92ce1f214d43038ca8c1",
+      "profiles": [
+        "agentproof-root",
+        "donestate-root"
+      ],
+      "provenance": "Original npm content-addressed cached tarball, verified against exact package-lock SRI; no installed-package reconstruction."
+    }
+  ],
+  "dependencyMode": "Fresh npm ci --offline from original npm cache tarballs whose bytes match exact lockfile SRI. No package was reconstructed from installed files.",
+  "profiles": {
+    "agentproof": {
+      "cacheStartedEmpty": true,
+      "nodeModulesStartedAbsent": true,
+      "packageLockSha256": "69e1649002a89d83471fa27560ff559be26b4f7b69efe7046eac0a98f7eae483",
+      "freshOfflineNpmCi": true,
+      "rootCheck": "PASS",
+      "serviceCheck": "NOT_RUN",
+      "installedLockedIdentitiesVerified": true,
+      "reportedTestTotals": [
+        78,
+        22
+      ]
+    },
+    "donestate": {
+      "cacheStartedEmpty": true,
+      "nodeModulesStartedAbsent": true,
+      "packageLockSha256": "f6ba706e56e9ab7f4cda498296e7c0884d8c49d6fe7219c2a1b220878b2b80b8",
+      "freshOfflineNpmCi": true,
+      "rootCheck": "PASS",
+      "serviceCheck": "NOT_RUN",
+      "installedLockedIdentitiesVerified": true,
+      "reportedTestTotals": [
+        16,
+        107
+      ]
+    }
+  },
+  "checks": [
+    {
+      "repository": "agentproof",
+      "label": "agentproof-fresh-offline-npm-ci",
+      "command": "npm ci --offline --no-audit --no-fund",
+      "result": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-29T04:03:16.350664+00:00",
+      "completedAt": "2026-12-29T04:03:24.797805+00:00",
+      "stdout": "\n> @oneclicksystems/agentproof@0.1.0-rc.6 prepare\n> npm run build\n\n\n> @oneclicksystems/agentproof@0.1.0-rc.6 build\n> tsc\n\n\n> @oneclicksystems/agentproof@0.1.0-rc.6 postbuild\n> chmod 755 dist/cli.js dist/dev-authority-cli.js\n\n\nadded 9 packages in 8s\n",
+      "stdoutSha256": "18cd5a55c2c43280d4432c609787720936da26beaed2ea55dbc34d7ef6ce8d77",
+      "originalCapturedOutputSha256": "18cd5a55c2c43280d4432c609787720936da26beaed2ea55dbc34d7ef6ce8d77",
+      "capturedStreams": "stdout_and_stderr_combined",
+      "redaction": "Only the isolated private workspace prefix was normalised; original output hash is retained."
+    },
+    {
+      "repository": "agentproof",
+      "label": "agentproof-root-check",
+      "command": "npm run check",
+      "result": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-29T04:03:24.799321+00:00",
+      "completedAt": "2026-12-29T04:03:50.690169+00:00",
+      "stdout": "\n> @oneclicksystems/agentproof@0.1.0-rc.6 check\n> npm run typecheck && npm test && npm run docs:check && npm run pack:audit\n\n\n> @oneclicksystems/agentproof@0.1.0-rc.6 typecheck\n> tsc --noEmit\n\n\n> @oneclicksystems/agentproof@0.1.0-rc.6 test\n> npm run build && node --test dist/test/*.test.js && node --test scripts/test/*.test.mjs\n\n\n> @oneclicksystems/agentproof@0.1.0-rc.6 build\n> tsc\n\n\n> @oneclicksystems/agentproof@0.1.0-rc.6 postbuild\n> chmod 755 dist/cli.js dist/dev-authority-cli.js\n\n\u2714 runs the consequential file action through verification and compensation (789.749242ms)\n\u2714 blocks a wrong target before preparation or execution (350.443953ms)\n\u2714 records failed execution without claiming success (483.220944ms)\n\u2714 independent verification catches an executor false-success (407.830338ms)\n\u2714 returns the original transaction for a duplicate retry (759.78241ms)\n\u2714 honestly classifies an approved oversized before-state as non-compensable (387.23721ms)\n\u2714 atomically admits one of two concurrent duplicate executions (463.032073ms)\n\u2714 survives process restart after preparation (649.891699ms)\n\u2714 reconciles crash after mutation before verification (803.487227ms)\n\u2714 reconciles crash after verification before receipt persistence (837.225739ms)\n\u2714 rejects altered and expired Operator approvals (300.106721ms)\n\u2714 prevents approval replay and second execution (554.113616ms)\n\u2714 blocks before-state drift without consuming authority (211.186565ms)\n\u2714 independent verifier catches false-success and postcondition mismatch (199.862761ms)\n\u2714 signed receipt verifies offline and tampering fails (287.856149ms)\n\u2714 keeps verified state recoverable while signer is unavailable (926.7786ms)\n\u2714 classifies failed compensation as escalation required (339.94726ms)\n\u2714 reconciles an interrupted execution with no mutation as failed (340.823439ms)\n\u2714 default mutation runs in a separate process without authority or signing output (299.82767ms)\n\u2714 rejects invalid schema, version, and action before mutation (132.008204ms)\n\u2714 development approval cannot satisfy production policy and altered preparation fails (326.383394ms)\n\u2714 denied and expired development approvals have stable exit mappings (960.961215ms)\n\u2714 Vault provider is inert until signing and sends exact un-prehashed bytes with pinned version (178.483294ms)\n\u2714 Vault rejects unsafe configuration before credentials or networking (36.396405ms)\n\u2714 Vault refuses rotated, forged, noncanonical and malformed signatures (8.250996ms)\n\u2714 HTTP errors are bounded, duplicate-safe and redact service details (14.593836ms)\n\u2714 deadline includes credential retrieval and prevents a late request (16.955888ms)\n\u2714 deadline bounds stalled response bodies and credentials never leak (19.454795ms)\n\u2714 approval client binds exact request, verifies production signature and preserves signed denials (7.268603ms)\n\u2714 approval client rejects development, wrong trust, altered bindings, expiry and invalid signatures (24.002185ms)\n\u2714 approval input validation and trust configuration fail before networking (1.458031ms)\n\u2714 approval request and trust pins are snapshotted before asynchronous credential lookup (2.953659ms)\n\u2714 packaged README documents a complete CLI lifecycle without external workspace knowledge (12.442474ms)\n\u2714 V2 payload digest, signature, trust, policy, key ordering and legacy rejection (956.520516ms)\n\u2714 field-by-field V2 tamper matrix fails closed (1591.681744ms)\n\u2714 signed but internally inconsistent approval binding is not trusted (1098.129719ms)\n\u2714 approval request binding is reconstructed before execution (1437.438876ms)\n\u2714 compensation creates an authenticated append-only successor chain (898.520466ms)\n\u2714 strict JSON rejects duplicate keys and canonicalizer preserves meaningful array order (441.995375ms)\n\u2714 correlation identity is durable, immutable and distinct across lifecycle results (523.00877ms)\n\u2714 missing or mismatched durable, requested and predecessor correlations fail closed (686.966044ms)\n\u2714 unsigned compensation cannot mutate after a signed receipt (325.144018ms)\n\u2714 public reconciliation is correlation-bound and idempotently returns the durable receipt (312.417444ms)\n\u2714 real GitHub seconds-precision publication time becomes canonical signed protocol time (3.381805ms)\n\u2714 GitHub timestamp conversion rejects invalid dates, offsets and coercions (1.025448ms)\n\u2714 release-v1 source schemas remain deterministic (84.197728ms)\n\u2714 release-v1 subject and approval schema reject foreign targets and unknown fields (166.047371ms)\n\u2714 separate Release Receipt V2 schema is strict and does not imply independent verification (77.7744ms)\n\u2714 exact authorised release, one mutation, durable retry and independently signed V2 evidence (171.498053ms)\n\u2714 lost successful publication response reconciles by readback without re-publication (155.763471ms)\n\u2714 unavailable post-effect readback never retries the effect (128.527695ms)\n\u2714 signer outage after verified effect recovers by signing alone (359.13032ms)\n\u2714 wrong preconditions, altered authority or expired grant fail before publication (151.435953ms)\n\u2714 approval nonce is unique and idempotency is transaction-bound (312.793413ms)\n\u2714 GH provider binds numeric owner/repository, immutable tag, two asset digests and PATCH body (41.084142ms)\n\u2714 HTTP adapter fails closed on changed identity and denied token without publishing (0.701039ms)\n\u2714 ambiguous unsuccessful PATCH is never invoked twice on restart (121.537346ms)\n\u2714 after-effect artifact drift cannot be signed or retried (95.933239ms)\n\u2714 target uniqueness also rejects a fresh nonce on a second transaction (189.671765ms)\n\u2714 repository store waits for another process before enabling WAL and installing schema (787.663113ms)\n\u2714 repository store keeps its five-second bound when another process retains the lock (5264.103107ms)\n\u2714 applies a multi-file patch, verifies, signs, and compensates exactly (1132.256705ms)\n\u2714 rejects dirty repository and file drift before mutation (565.340341ms)\n\u2714 rejects path escape, .git, undeclared new files, and secret-bearing content (876.864337ms)\n\u2714 rejects symlink targets (322.707186ms)\n\u2714 detects false success and unexpected untracked files (1264.187498ms)\n\u2714 runs verification commands in a disposable copy and stores only bounded digests (821.365653ms)\n\u2714 verification command failure and timeout fail verification (1191.449872ms)\n\u2714 untrusted and tampered receipts fail explicit trust policy (436.093046ms)\n\u2714 signer and compensation failures remain explicit (420.721055ms)\n\u2714 rejects changed base commit after approval (156.93742ms)\n\u2714 rejects a gitlink submodule path (79.641689ms)\n\u2714 restart reconciliation verifies a post-mutation crash without reapplying (314.011391ms)\n\u2714 reconciles crashes before mutation and during partial application without retry (388.226875ms)\n\u2714 every shipped schema is strict JSON without unconstrained properties (24.551625ms)\n\u2714 signed-receipt public schema and runtime reject the same structural mutations (147.970396ms)\n\u2714 all shipped RC3 fixtures match schema and runtime classifications (194.847634ms)\n\u2714 external approval and Vault adapters preserve production policy and recover without reexecution (fixtures only) (1033.808052ms)\n\u2139 tests 78\n\u2139 suites 0\n\u2139 pass 78\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 8587.784574\n\u2714 release verification rejects either digest mismatch (2.094824ms)\n\u2714 registry signature must bind the exact identity and integrity with a current key (5.209006ms)\n\u2714 network requires explicit consent and candidate cannot claim published release (0.41742ms)\n\u2714 engineering runs never count as independent adoption (3.157538ms)\n\u2714 ten distinct observations still require independence review (1.131199ms)\n\u2714 repeated participants count once and reused evidence cannot impersonate participants (0.687959ms)\n\u2714 missing comprehension, failures and unknown critical ambiguity do not qualify (0.243969ms)\n\u2714 invalid time, incomplete records and false receipt timing are rejected (0.535188ms)\n\u2714 empty collection remains collecting with no fabricated metrics (0.132791ms)\n\u2714 Detects actual production patch source drift without treating the live service as absent (4.902193ms)\n\u2714 Aligned services still never imply a successful release outcome (0.433264ms)\n\u2714 An unexpectedly enabled release signer is a higher-priority unsafe condition (0.33094ms)\n\u2714 An enabled verifier with an invalid or changed read-only policy never passes (0.281435ms)\n\u2714 Provider errors and malformed release lists are UNPROVEN, not a fabricated empty release (0.682421ms)\n\u2714 Observed GitHub releases cannot grant acceptance without independent signed verification (0.314975ms)\n\u2714 Missing exact GitHub main source is UNPROVEN even when live services return health (0.202686ms)\n\u2714 OpsTruth public MCP tool-surface change is surfaced, not silently accepted (0.242897ms)\n\u2714 Live fetcher rejects non-allowlisted targets before any network request (1.002174ms)\n\u2714 Live fetcher rejects redirects and responses beyond bounded public metadata size (38.544402ms)\n\u2714 Premature disabled-service signing-key or target configuration is hazardous, not successful readiness (0.472724ms)\n\u2714 public release uncertainty reproducer reports exactly eight fixture passes (513.667672ms)\n\u2714 public release uncertainty reproducer refuses unreviewed arguments (71.48448ms)\n\u2139 tests 22\n\u2139 suites 0\n\u2139 pass 22\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 681.616815\n\n> @oneclicksystems/agentproof@0.1.0-rc.6 docs:check\n> node scripts/check-documentation-closure.mjs\n\ndocumentation closure: ok\n\n> @oneclicksystems/agentproof@0.1.0-rc.6 pack:audit\n> npm pack --dry-run\n\n\n> @oneclicksystems/agentproof@0.1.0-rc.6 prepare\n> npm run build\n\n\n> @oneclicksystems/agentproof@0.1.0-rc.6 build\n> tsc\n\n\n> @oneclicksystems/agentproof@0.1.0-rc.6 postbuild\n> chmod 755 dist/cli.js dist/dev-authority-cli.js\n\nnpm notice\nnpm notice \ud83d\udce6  @oneclicksystems/agentproof@0.1.0-rc.6\nnpm notice Tarball Contents\nnpm notice 1.1kB AGENTS.md\nnpm notice 5.1kB CHANGELOG.md\nnpm notice 748B CONTRIBUTING.md\nnpm notice 11.4kB LICENSE\nnpm notice 17.1kB README.md\nnpm notice 3.3kB SECURITY.md\nnpm notice 31B dist/cli.d.ts\nnpm notice 7.2kB dist/cli.js\nnpm notice 31B dist/dev-authority-cli.d.ts\nnpm notice 4.0kB dist/dev-authority-cli.js\nnpm notice 180B dist/hash.d.ts\nnpm notice 2.0kB dist/hash.js\nnpm notice 271B dist/portable-development-authority.d.ts\nnpm notice 97B dist/portable-development-authority.js\nnpm notice 1.6kB dist/portable-production-providers.d.ts\nnpm notice 10.0kB dist/portable-production-providers.js\nnpm notice 4.1kB dist/portable-protocol.d.ts\nnpm notice 832B dist/portable-protocol.js\nnpm notice 1.4kB dist/portable-provider-http.d.ts\nnpm notice 5.6kB dist/portable-provider-http.js\nnpm notice 3.1kB dist/portable-sdk.d.ts\nnpm notice 19.7kB dist/portable-sdk.js\nnpm notice 1.2kB dist/portable.d.ts\nnpm notice 574B dist/portable.js\nnpm notice 5.8kB dist/receipt-v2.d.ts\nnpm notice 21.4kB dist/receipt-v2.js\nnpm notice 1.4kB dist/repository-git.d.ts\nnpm notice 5.5kB dist/repository-git.js\nnpm notice 11B dist/repository-patch-executor-child.d.ts\nnpm notice 3.2kB dist/repository-patch-executor-child.js\nnpm notice 722B dist/repository-patch-executor.d.ts\nnpm notice 1.8kB dist/repository-patch-executor.js\nnpm notice 3.6kB dist/repository-patch-service.d.ts\nnpm notice 26.5kB dist/repository-patch-service.js\nnpm notice 1.0kB dist/repository-patch-store.d.ts\nnpm notice 10.7kB dist/repository-patch-store.js\nnpm notice 5.0kB dist/repository-patch-types.d.ts\nnpm notice 11B dist/repository-patch-types.js\nnpm notice 1.8kB dist/signer.d.ts\nnpm notice 3.9kB dist/signer.js\nnpm notice 63B dist/strict-json.d.ts\nnpm notice 3.4kB dist/strict-json.js\nnpm notice 5.1kB dist/types.d.ts\nnpm notice 11B dist/types.js\nnpm notice 9.2kB docs/actions/release-v1-candidate.md\nnpm notice 3.6kB docs/actions/repository-patch-v1.md\nnpm notice 1.6kB docs/ADOPTION-VALIDATION.md\nnpm notice 6.2kB docs/adoption/install-record.schema.json\nnpm notice 6.3kB docs/adoption/NATIVE-WINDOWS.md\nnpm notice 22.9kB docs/adoption/RC6-FIRST-USE.md\nnpm notice 8.9kB docs/adoption/README.md\nnpm notice 1.5kB docs/ARCHITECTURE.md\nnpm notice 29.2kB docs/CURRENT-STATUS.md\nnpm notice 18.7kB docs/DECISION-LOG.md\nnpm notice 22.0kB docs/evidence/engineering-closeout-20261229.md\nnpm notice 8.4kB docs/evidence/engineering-rationalisation-20261229.md\nnpm notice 3.2kB docs/evidence/hosted-production-canary-acceptance-20261017.md\nnpm notice 1.9kB docs/evidence/hosted-production-oidc-refusals-20261017.md\nnpm notice 2.4kB docs/evidence/npm-rc5-registry-reconciliation.md\nnpm notice 3.5kB docs/evidence/npm-rc6-registry-reconciliation.md\nnpm notice 4.4kB docs/evidence/operator-incubation-durable-boundary.md\nnpm notice 10.9kB docs/evidence/production-acceptance-update-20261229.md\nnpm notice 1.5kB docs/evidence/rc1-to-rc4-validation-summary.md\nnpm notice 10.8kB docs/NPM-RELEASE.md\nnpm notice 1.6kB docs/PRODUCT-NORTH-STAR.md\nnpm notice 5.6kB docs/PROJECT-DIRECTION.md\nnpm notice 2.2kB docs/protocols/donestate-lifecycle-adapter.md\nnpm notice 6.3kB docs/protocols/hosted-production-canary.md\nnpm notice 1.1kB docs/protocols/identifier-semantics.md\nnpm notice 7.9kB docs/protocols/production-provider-adapters.md\nnpm notice 4.1kB docs/protocols/production-provider-readiness.md\nnpm notice 5.2kB docs/protocols/read-only-release-readiness.md\nnpm notice 1.5kB docs/protocols/signed-receipt-v2.md\nnpm notice 617B docs/releases/0.1.0-rc.4.md\nnpm notice 745B docs/releases/0.1.0-rc.5.md\nnpm notice 1.3kB docs/releases/0.1.0-rc.6.md\nnpm notice 24.7kB docs/research/ai-agent-market-research-2026.md\nnpm notice 9.9kB docs/research/repro-outcome-uncertainty/acceptance-and-open-questions.md\nnpm notice 9.2kB docs/research/repro-outcome-uncertainty/README.md\nnpm notice 11.1kB docs/research/repro-outcome-uncertainty/standards-comparison.md\nnpm notice 3.1kB docs/ROADMAP.md\nnpm notice 1.6kB docs/TRUST-MODEL.md\nnpm notice 12.0kB examples/rc6-sdk-first-use.mjs\nnpm notice 1.2kB examples/rc6-verify-receipts.mjs\nnpm notice 2.8kB fixtures/approval-approved.json\nnpm notice 2.8kB fixtures/approval-denied.json\nnpm notice 2.8kB fixtures/approval-expired.json\nnpm notice 1.7kB fixtures/approval-request.json\nnpm notice 600B fixtures/prepared-success.json\nnpm notice 7.4kB fixtures/receipt-compensated-successor.json\nnpm notice 2.5kB fixtures/receipt-legacy-rc1.json\nnpm notice 7.2kB fixtures/receipt-tampered.json\nnpm notice 7.2kB fixtures/receipt-trusted.json\nnpm notice 7.1kB fixtures/receipt-untrusted.json\nnpm notice 940B fixtures/request.json\nnpm notice 279B fixtures/trust-policy.json\nnpm notice 2.0kB migrations/001_agentproof_transaction_state.sql\nnpm notice 1.1kB migrations/002_agentproof_repository_patch.sql\nnpm notice 756B migrations/003_agentproof_signed_receipt_v2.sql\nnpm notice 3.1kB package.json\nnpm notice 885B schemas/agent-proof-error.schema.json\nnpm notice 5.9kB schemas/approval-decision.schema.json\nnpm notice 3.5kB schemas/approval-request.schema.json\nnpm notice 8.0kB schemas/execution-request.schema.json\nnpm notice 1.2kB schemas/prepared-repository-patch.schema.json\nnpm notice 1.6kB schemas/receipt-verification-result.schema.json\nnpm notice 1.5kB schemas/release-v1-approval.schema.json\nnpm notice 1.8kB schemas/release-v1-subject.schema.json\nnpm notice 9.6kB schemas/release-v2-receipt.schema.json\nnpm notice 5.8kB schemas/repository-patch-request.schema.json\nnpm notice 25.4kB schemas/signed-receipt.schema.json\nnpm notice 1.2kB schemas/transaction-status.schema.json\nnpm notice Tarball Details\nnpm notice name: @oneclicksystems/agentproof\nnpm notice version: 0.1.0-rc.6\nnpm notice filename: oneclicksystems-agentproof-0.1.0-rc.6.tgz\nnpm notice package size: 156.1 kB\nnpm notice unpacked size: 605.9 kB\nnpm notice shasum: 04baeba145b8f8cd001b35f3c5d4ed7dbb100b84\nnpm notice integrity: sha512-CFEESsH20dcat[...]Rw0yH7vd0B2LQ==\nnpm notice total files: 112\nnpm notice\noneclicksystems-agentproof-0.1.0-rc.6.tgz\n",
+      "stdoutSha256": "56e9304733aa24826c9b1cefc49986316b0e745f718c14a9e6d586803e87b380",
+      "originalCapturedOutputSha256": "56e9304733aa24826c9b1cefc49986316b0e745f718c14a9e6d586803e87b380",
+      "capturedStreams": "stdout_and_stderr_combined",
+      "redaction": "Only the isolated private workspace prefix was normalised; original output hash is retained."
+    },
+    {
+      "repository": "donestate",
+      "label": "donestate-fresh-offline-npm-ci",
+      "command": "npm ci --offline --no-audit --no-fund",
+      "result": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-29T04:03:56.095777+00:00",
+      "completedAt": "2026-12-29T04:04:01.662317+00:00",
+      "stdout": "\n> donestate@0.2.0 prepare\n> npm run build\n\n\n> donestate@0.2.0 build\n> node scripts/clean.mjs dist && tsc\n\n\n> donestate@0.2.0 postbuild\n> chmod 755 dist/cli.js\n\n\nadded 9 packages in 5s\n",
+      "stdoutSha256": "0ecf50d39827086075f01bf8d2bb5f6e32f9d78d8a93c9b71f3d2e5d63aa6bfe",
+      "originalCapturedOutputSha256": "0ecf50d39827086075f01bf8d2bb5f6e32f9d78d8a93c9b71f3d2e5d63aa6bfe",
+      "capturedStreams": "stdout_and_stderr_combined",
+      "redaction": "Only the isolated private workspace prefix was normalised; original output hash is retained."
+    },
+    {
+      "repository": "donestate",
+      "label": "donestate-root-check",
+      "command": "npm run check",
+      "result": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-29T04:04:01.665178+00:00",
+      "completedAt": "2026-12-29T04:04:24.007934+00:00",
+      "stdout": "\n> donestate@0.2.0 check\n> npm run ci:policy && npm run typecheck && npm test && npm run verification:contract-lock && npm run docs:check && npm run pack:audit\n\n\n> donestate@0.2.0 ci:policy\n> node ci/cloudflare/policy.mjs && node --test ci/cloudflare/policy.test.mjs\n\n{\"repository\":\"AyobamiH/donestate\",\"context\":\"Cloudflare Pages\",\"appId\":85455,\"sourcePolicy\":\"valid\",\"externalEnforcement\":\"requires_readback\"}\n\u2714 native policy validates without claiming live enforcement (4.576191ms)\n\u2714 reject missing fleet suite (0.706136ms)\n\u2714 reject wrong preview scope (0.609921ms)\n\u2714 reject untrusted app (0.327114ms)\n\u2714 reject wrong repository (0.144107ms)\n\u2714 reject wrong check context (0.353233ms)\n\u2714 reject untrusted check source (0.288996ms)\n\u2714 reject weakened freshness (0.306383ms)\n\u2714 reject new bypass (0.455207ms)\n\u2714 reject disabled enforcement (0.674012ms)\n\u2714 reject lost PR protection (0.76817ms)\n\u2714 reject paid Actions enabled (0.499524ms)\n\u2714 reject unbounded preview scope (0.869974ms)\n\u2714 reject changed test commands (1.274345ms)\n\u2714 reject changed runner (0.126241ms)\n\u2714 reject platform misrepresentation (0.19168ms)\n\u2139 tests 16\n\u2139 suites 0\n\u2139 pass 16\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 158.854257\n\n> donestate@0.2.0 typecheck\n> tsc --noEmit\n\n\n> donestate@0.2.0 test\n> npm run build && node scripts/clean.mjs test-dist && tsc -p tsconfig.test.json && node --test test-dist/test/*.test.js scripts/*.test.mjs\n\n\n> donestate@0.2.0 build\n> node scripts/clean.mjs dist && tsc\n\n\n> donestate@0.2.0 postbuild\n> chmod 755 dist/cli.js\n\n\u2714 isolated service changes cannot bypass the canonical ledger (4.559035ms)\n\u2714 service change with ledger but without generated state is refused (0.315527ms)\n\u2714 service and evidence changes with both canonical and generated state are admitted (2.175214ms)\n\u2714 existing source and workflow coupling remains enforced (0.544642ms)\n\u2714 native runner and administrator changes require canonical evidence and generated state (1.841271ms)\n\u2714 accepts verified active main protection (29.417703ms)\n\u2714 rejects provider regression to unprotected (15.539876ms)\n\u2714 rejects ruleset identity drift (6.654209ms)\n\u2714 rejects silently adding a Stage 1 approval (7.392834ms)\n\u2714 rejects required check drift (15.822698ms)\n\u2714 rejects stale blocked documentation (5.537011ms)\n\u2714 rejects reopening GOV-003 without evidence (5.609851ms)\n\u2714 the pending decision checkpoint resolves the original immutable evidence and role pins (93.850935ms)\n\u2714 nonempty evidence IDs cannot make incomplete release acceptance complete (79.232526ms)\n\u2714 edited checkpoint bytes must match the canonical ledger digest (37.777426ms)\n\u2714 recomputing the checkpoint hash cannot rebind the producing workflow (55.036906ms)\n\u2714 the original publication checkpoint cannot be rewritten as recovery success (94.000596ms)\n\u2714 a future receipt cannot replace the archived source of trusted signing roles (42.477699ms)\n\u2714 terminal booleans are not signed proof artifacts (38.986297ms)\n\u2714 terminal words without retained receipt and independent decision remain refused (87.409614ms)\n\u2714 current documentation must identify the latest canonical release checkpoint (93.187559ms)\n\u2714 a pending declaration cannot hide a terminal durable snapshot (132.584912ms)\n\u2714 a deployment claim requires hash-bound exact-source provider observations (39.589272ms)\n\u2714 a fresh disabled claim cannot reuse the historical closure (42.30268ms)\n\u2714 declared runtime BLOCKED requires retained durable refusal evidence (134.964435ms)\n\u2714 local validation cannot be declared without retained source and command evidence (57.141052ms)\n\u2714 production requires exactly one existing credential secret (1.572956ms)\n\u2714 production only deploys main after a successful read and cannot provision a replacement key (0.772096ms)\n\u2714 callback rejects a different state, issuer, target or duplicated code (2.278251ms)\nTAIL_CONNECTED_WAITING_FOR_NATURAL_HOURLY_SWEEP\n\u2714 loopback callback is bound locally and accepts a valid response only once (50.699439ms)\n\u2714 OAuth discovery refuses an endpoint on another origin before credentials are sent (3.234744ms)\n\u2714 ambiguous client registration is never automatically retried (0.459534ms)\n\u2714 fresh grant checks authenticated read-only MCP, refresh and revoke without publishing secrets (5.826499ms)\n\u2714 MCP failure still revokes the new grant once and excludes private response bodies (1.05286ms)\n\u2714 ambiguous token exchange is reported without another exchange or invented cleanup proof (0.358301ms)\n\u2714 incomplete refresh response preserves the previous refresh token for scoped cleanup (1.563371ms)\n\u2714 only a natural cron health event can produce an operational receipt; private fields are discarded (0.590792ms)\n\u2714 unresolved failures prevent a healthy operational result (0.433425ms)\n\u2714 provider lane permits only deployment/schedule reads and ephemeral tail lifecycle (1.135604ms)\n\u2714 provider schedule wrapper is recognised without accepting a missing or different cron (0.167022ms)\n\u2714 stored logs require the exact service, dataset and scheduled trigger and retain only aggregate health (0.375487ms)\nTAIL_CONNECTED_WAITING_FOR_NATURAL_HOURLY_SWEEP\n\u2714 natural observation checks deployment stability and removes its ephemeral tail (4.911497ms)\nTAIL_CONNECTED_WAITING_FOR_NATURAL_HOURLY_SWEEP\nTAIL_CONNECTED_WAITING_FOR_NATURAL_HOURLY_SWEEP\n\u2714 a confirmed normal closure rotates only after deleting the owned tail (12.652646ms)\nTAIL_CONNECTED_WAITING_FOR_NATURAL_HOURLY_SWEEP\nTAIL_CONNECTED_WAITING_FOR_NATURAL_HOURLY_SWEEP\nTAIL_CONNECTED_WAITING_FOR_NATURAL_HOURLY_SWEEP\n\u2714 uncertain deletion, abnormal closure and connection error never rotate or retry (5.427566ms)\nTAIL_CONNECTED_WAITING_FOR_NATURAL_HOURLY_SWEEP\nTAIL_CONNECTED_WAITING_FOR_NATURAL_HOURLY_SWEEP\nTAIL_CONNECTED_WAITING_FOR_NATURAL_HOURLY_SWEEP\nTAIL_CONNECTED_WAITING_FOR_NATURAL_HOURLY_SWEEP\n\u2714 bounded rotation stops at the global deadline and session budget (39.544225ms)\n\u2714 browser session rejects expiry, foreign targets and malformed PKCE material (2.145109ms)\n\u2714 browser callback rejects duplicates, mix-up, wrong state and untrusted callback (1.086441ms)\n\u2714 an existing browser session prevents another registration or network call (0.608228ms)\n\u2714 callback URL is stripped and session consumed before a single failed exchange; replay makes no request (16.407527ms)\n\u2714 generated browser asset has exact script/style hashes and no Node or external dependency (8.907731ms)\n\u2714 empty evidence is unobserved and never promoted from publisher launch to market fit (3.29144ms)\n\u2714 review computes denominators and evidence-based friction without pooling customers (2.955594ms)\n\u2714 unknown repeat eligibility and untested payment denominators remain null (0.321806ms)\n\u2714 test population, future/immature observation windows and duplicate cohorts are rejected (0.545794ms)\n\u2714 impossible conversions and payment without receipt evidence fail closed (0.70866ms)\n\u2714 extra personal-data fields, unsafe evidence references and impossible dates are rejected (0.506415ms)\n\u2714 rejects the memory profiles below the measured compiler footprint (7.41677ms)\n\u2714 accepts supported profiles with room for repository validation (0.363729ms)\n\u2714 fails closed when the production Sandbox identity or capacity is unspecified (1.170888ms)\n\u2714 the production configuration has sufficient capacity and a lite regression is rejected (48.101751ms)\n\u2714 accepts an Ed25519 attestation from a pinned independent verifier (36.901163ms)\n\u2714 rejects DoneState as its own verifier (7.478352ms)\n\u2714 CLI exposes machine-readable capabilities for humans and agents (155.441502ms)\n\u2714 CLI create/list/cancel/delete lifecycle is consumable as structured JSON (1312.714996ms)\n\u2714 CLI maintenance discovery persists labeled issues and keeps workflow failures evidence-only (571.19843ms)\n\u2714 executes a bounded objective and stops for independent verification (1472.087657ms)\n\u2714 only a trusted signed independent attestation can produce VERIFIED (602.829053ms)\n\u2714 records VERIFIED after a matching attestation from the pinned verifier (274.736347ms)\n\u2714 keeps an uncertain verifier decision in AWAITING_VERIFICATION for a fresh retry (284.389304ms)\n\u2714 blocks an action when its consequence lacks standing authority (150.331474ms)\n\u2714 resumes after a missing executable becomes available (557.611509ms)\n\u2714 reconciliation blocks a Git workspace that exceeds the changed-file budget (290.097644ms)\n\u2714 creates a durable objective without executing until explicitly started (263.284275ms)\n\u2714 cancels a created local objective before execution (80.21802ms)\n\u2714 refuses local cancellation while another worker lease is active (64.773234ms)\n\u2714 blocks publication before external effects when the changed-file budget is exceeded (283.778106ms)\n\u2714 admits a bounded objective under standing local authority (102.199152ms)\n\u2714 rejects a working directory that escapes the repository (5.806799ms)\n\u2714 binds an authority envelope to the exact objective digest (1.378161ms)\n\u2714 requires secret authority for secret-bearing environment keys (3.936534ms)\n\u2714 never persists a literal secret-bearing environment value (15.15802ms)\n\u2714 rejects duplicate explicit idempotency keys (1.505874ms)\n\u2714 reports malformed JSON contracts as invalid input (0.154523ms)\n\u2714 redacts explicit and recognisable secret material (3.014412ms)\n\u2714 truncates output by byte budget (2.617212ms)\n\u2714 source-only gate never creates DoneState VERIFIED from AgentProof receipt alone (31.019682ms)\n\u2714 separate pinned OpsTruth Ed25519 release report binds exact bytes, run and receipt (28.904518ms)\n\u2714 self-reported and unsigned OpsTruth VERIFIED is rejected (31.241342ms)\n\u2714 wrong agentproof release receipt, signer, environment and published subject cannot verify (16.826989ms)\n\u2714 a previously trusted verification cannot be transplanted to another run or release (12.538754ms)\n\u2714 signed uncertain or contradicted OpsTruth report does not produce VERIFIED (4.890034ms)\n\u2714 stale independently signed report or self-attestation of bytes cannot pass (2.74779ms)\n\u2714 DoneState signs canonical short-lived release verification handoff and validates own signature (99.623589ms)\n\u2714 Signed handoff is bound to exact run, transaction, GitHub execution and receipt digest (6.454016ms)\n\u2714 No signature, arbitrary fields and replaced digest cannot be accepted (2.37802ms)\n\u2714 Expiry and future-issued handoffs fail closed (3.305281ms)\n\u2714 Signer cannot be same key as AgentProof or OpsTruth roles (1.247294ms)\n\u2714 Malformed IDs and excessive handoff lifetime cannot mint a new authority claim (7.765316ms)\n\u2714 Signer outage produces no signed verification handoff (3.431401ms)\n\u2714 published schemas compile and examples conform (443.162159ms)\n\u2714 leases reject concurrent owners and advance fencing tokens after expiry (759.318926ms)\n\u2714 resume turns an unsettled mutating intent into AMBIGUOUS_EFFECT (442.54527ms)\n\u2714 lists recent runs and deletes only settled local run state (439.474084ms)\n\u2714 local published runs can complete the strict v2 independent-verification contract (1385.415004ms)\n\u2714 verification compatibility vectors bind signer fingerprints to their public keys (28.925574ms)\n\u2714 CLI help reports the package metadata version (165.602095ms)\n\u2714 counts Git workspace changes while excluding DoneState local state (157.393805ms)\n\u2139 tests 107\n\u2139 suites 0\n\u2139 pass 107\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 4757.335953\n\n> donestate@0.2.0 verification:contract-lock\n> node scripts/check-verification-contract-lock.mjs\n\nverification contract lock: ok (7 shared artifacts)\n\n> donestate@0.2.0 docs:check\n> npm run governance:check && npm run governance:main:check && npm run kb:check && node scripts/check-documentation-closure.mjs && node scripts/build-ga-oauth-page.mjs --check\n\n\n> donestate@0.2.0 governance:check\n> node scripts/render-project-state.mjs --check\n\nproject state: current\n\n> donestate@0.2.0 governance:main:check\n> node scripts/check-main-governance.mjs\n\nmain governance: historical protected baseline valid; current native policy requires separate live readback\n\n> donestate@0.2.0 kb:check\n> node scripts/check-knowledge-base.mjs\n\nDoneState knowledge-base closure passed\ndocumentation closure: ok\nbrowser OAuth assets: current\n\n> donestate@0.2.0 pack:audit\n> npm pack --dry-run\n\n\n> donestate@0.2.0 prepare\n> npm run build\n\n\n> donestate@0.2.0 build\n> node scripts/clean.mjs dist && tsc\n\n\n> donestate@0.2.0 postbuild\n> chmod 755 dist/cli.js\n\nnpm notice\nnpm notice \ud83d\udce6  donestate@0.2.0\nnpm notice Tarball Contents\nnpm notice 2.6kB AGENTS.md\nnpm notice 4.6kB CHANGELOG.md\nnpm notice 653B CONTRIBUTING.md\nnpm notice 11.3kB LICENSE\nnpm notice 14.9kB README.md\nnpm notice 1.2kB SECURITY.md\nnpm notice 2.2kB contracts/donestate-opstruth-verification.v2.json\nnpm notice 382B dist/adapters/process-runner.d.ts\nnpm notice 5.3kB dist/adapters/process-runner.js\nnpm notice 479B dist/attestation.d.ts\nnpm notice 2.7kB dist/attestation.js\nnpm notice 31B dist/cli.d.ts\nnpm notice 37.8kB dist/cli.js\nnpm notice 637B dist/controller.d.ts\nnpm notice 10.7kB dist/controller.js\nnpm notice 493B dist/errors.d.ts\nnpm notice 233B dist/errors.js\nnpm notice 469B dist/handoff.d.ts\nnpm notice 2.2kB dist/handoff.js\nnpm notice 215B dist/hash.d.ts\nnpm notice 865B dist/hash.js\nnpm notice 863B dist/index.d.ts\nnpm notice 863B dist/index.js\nnpm notice 579B dist/policy.d.ts\nnpm notice 17.1kB dist/policy.js\nnpm notice 208B dist/redaction.d.ts\nnpm notice 977B dist/redaction.js\nnpm notice 1.5kB dist/release-v1-evidence.d.ts\nnpm notice 13.1kB dist/release-v1-evidence.js\nnpm notice 1.8kB dist/release-v1-handoff.d.ts\nnpm notice 5.1kB dist/release-v1-handoff.js\nnpm notice 3.2kB dist/store.d.ts\nnpm notice 32.7kB dist/store.js\nnpm notice 8.2kB dist/types.d.ts\nnpm notice 666B dist/types.js\nnpm notice 870B dist/verification-v2.d.ts\nnpm notice 15.1kB dist/verification-v2.js\nnpm notice 259B dist/verification.d.ts\nnpm notice 677B dist/verification.js\nnpm notice 116B dist/version.d.ts\nnpm notice 454B dist/version.js\nnpm notice 236B dist/workspace.d.ts\nnpm notice 1.9kB dist/workspace.js\nnpm notice 7.8kB docs/ACCOUNT-CONTROLS-API.md\nnpm notice 2.8kB docs/ACCOUNT-DELETION-ACCEPTANCE.md\nnpm notice 1.5kB docs/adr/001-product-boundary.md\nnpm notice 5.1kB docs/adr/002-deterministic-release-recovery.md\nnpm notice 4.4kB docs/ARCHITECTURE.md\nnpm notice 6.1kB docs/cli-command-manifest.json\nnpm notice 4.6kB docs/CLI-PARITY.md\nnpm notice 7.5kB docs/CLI-REFERENCE.md\nnpm notice 2.9kB docs/CLI-RELEASE.md\nnpm notice 28.2kB docs/CURRENT-STATUS.md\nnpm notice 7.0kB docs/DESIGN.md\nnpm notice 14.5kB docs/DIRECTORY-SUBMISSION.md\nnpm notice 4.3kB docs/evidence/agentproof-90-days-20261226.json\nnpm notice 12.1kB docs/evidence/agentproof-ci-delivery-checkpoint-20261021.json\nnpm notice 12.3kB docs/evidence/agentproof-ci-reconciliation-checkpoint-20261021.json\nnpm notice 13.0kB docs/evidence/agentproof-native-ci-partial-checkpoint-20261021.json\nnpm notice 3.7kB docs/evidence/agentproof-quota-20261229.json\nnpm notice 4.2kB docs/evidence/agentproof-reconciliation-20261226.json\nnpm notice 21.5kB docs/evidence/agentproof-release-publication-checkpoint-20261018.json\nnpm notice 3.3kB docs/evidence/agentproof-release-recovery-checkpoint-20261020.json\nnpm notice 11.2kB docs/evidence/agentproof-release-recovery-ci-routing-20261020.json\nnpm notice 5.1kB docs/evidence/agentproof-release-recovery-source-checkpoint-20261020.json\nnpm notice 6.0kB docs/evidence/agentproof-typed-quota-checkpoint-20261229.json\nnpm notice 57.9kB docs/evidence/agentproof-typed-quota-source-20261229.json\nnpm notice 374B docs/evidence/engine-deferral-review-20261021.json\nnpm notice 4.4kB docs/evidence/governance-bounded-review-20261020.json\nnpm notice 1.5kB docs/evidence/native-ci-audit-repair-20261021.json\nnpm notice 141.1kB docs/evidence/native-ci-hosted-dependency-readback-20261021.json\nnpm notice 7.6kB docs/evidence/native-ci-provider-progress-20261021.json\nnpm notice 50.5kB docs/evidence/native-ci-skipped-readback-20261021.json\nnpm notice 13.6kB docs/evidence/native-cloudflare-ci-delivery-20261021.json\nnpm notice 11.7kB docs/evidence/native-cloudflare-ci-source-20261021.json\nnpm notice 1.7kB docs/evidence/native-cloudflare-ci-source-manifest-20261021.json\nnpm notice 10.6kB docs/evidence/openai-reviewer-acceptance-20261020.json\nnpm notice 4.0kB docs/evidence/openai-reviewer-walkthrough-20261020.md\nnpm notice 11.8kB docs/evidence/quota-source-20261229.json\nnpm notice 12.7kB docs/evidence/recovery-90-days-source-20261226.json\nnpm notice 90.7kB docs/evidence/recovery-20261020/source-checks.json\nnpm notice 16.8kB docs/evidence/recovery-20261229/controller-live-0325.json\nnpm notice 3.8kB docs/evidence/recovery-20261229/recovery-deployment-0330.json\nnpm notice 12.6kB docs/evidence/recovery-source-checks-20261226.json\nnpm notice 7.3kB docs/evidence/release-20261018/authorised.json\nnpm notice 2.0kB docs/evidence/release-20261018/completion.json\nnpm notice 2.8kB docs/evidence/release-20261018/prepared.json\nnpm notice 8.7kB docs/GA-LAUNCH.md\nnpm notice 11.3kB docs/GITHUB-MARKETPLACE-DEVELOPMENT.md\nnpm notice 6.4kB docs/GITHUB-MARKETPLACE-PREFLIGHT.md\nnpm notice 10.9kB docs/GITHUB-MARKETPLACE.md\nnpm notice 13.6kB docs/HOSTED-PLUGIN.md\nnpm notice 6.1kB docs/INCIDENT-RESPONSE.md\nnpm notice 4.5kB docs/KNOWLEDGE-BASE.md\nnpm notice 3.5kB docs/MAIN-GOVERNANCE.md\nnpm notice 1.9kB docs/MAINTENANCE-CANARY.md\nnpm notice 8.9kB docs/MARKET-FIT.md\nnpm notice 2.3kB docs/MEASUREMENT.md\nnpm notice 6.0kB docs/NATIVE-CI-PROVIDER.md\nnpm notice 4.2kB docs/OPENAI-REVIEW-ACCESS.md\nnpm notice 3.7kB docs/OPENAI-REVIEW.md\nnpm notice 11.2kB docs/OPENAI-REVIEWER-ACCESS.md\nnpm notice 3.3kB docs/OWNED-DOMAIN-CUTOVER.md\nnpm notice 11.6kB docs/PRIVACY.md\nnpm notice 2.9kB docs/PRIVATE-VERIFICATION-PILOT.md\nnpm notice 384.0kB docs/PROJECT-STATE.md\nnpm notice 18.4kB docs/RELEASE-V1-CANDIDATE-GATE.md\nnpm notice 4.8kB docs/ROADMAP.md\nnpm notice 11.8kB docs/STANDALONE-MCP.md\nnpm notice 10.8kB docs/TERMS.md\nnpm notice 4.1kB docs/THREAT-MODEL.md\nnpm notice 3.5kB docs/TROUBLESHOOTING.md\nnpm notice 2.5kB docs/TRUST-MODEL.md\nnpm notice 2.8kB docs/USER-WORKFLOW.md\nnpm notice 5.9kB docs/VERIFICATION-CONTRACT.md\nnpm notice 156B examples/account-controls.mcp.json\nnpm notice 1.3kB examples/local-objective.json\nnpm notice 1.2kB examples/local-policy.json\nnpm notice 67B examples/market-fit-cohorts.json\nnpm notice 2.5kB package.json\nnpm notice 8.2kB schemas/objective.schema.json\nnpm notice 2.7kB schemas/policy.schema.json\nnpm notice 3.4kB schemas/vectors/donestate-v2.json\nnpm notice 4.7kB schemas/vectors/verification-contract-v2-failed.json\nnpm notice 2.5kB schemas/vectors/verification-contract-v2-negative.json\nnpm notice 4.7kB schemas/vectors/verification-contract-v2-uncertain.json\nnpm notice 4.7kB schemas/vectors/verification-contract-v2-verified.json\nnpm notice 1.7kB schemas/verification-attestation-v2.schema.json\nnpm notice 1.4kB schemas/verification-attestation.schema.json\nnpm notice 6.3kB schemas/verification-handoff-v2.schema.json\nnpm notice 1.5kB schemas/verification-handoff.schema.json\nnpm notice 3.5kB schemas/verification-report-v1.schema.json\nnpm notice 668B schemas/verification-response-v2.schema.json\nnpm notice Tarball Details\nnpm notice name: donestate\nnpm notice version: 0.2.0\nnpm notice filename: donestate-0.2.0.tgz\nnpm notice package size: 378.4 kB\nnpm notice unpacked size: 1.5 MB\nnpm notice shasum: fb00798d27fbd7b7947ad0a76088484b51383577\nnpm notice integrity: sha512-pX7rJX/+5zTtK[...]INaOAYTELZR5g==\nnpm notice total files: 133\nnpm notice\ndonestate-0.2.0.tgz\n",
+      "stdoutSha256": "23451e8aa85a830dcf6058d1704debb74eee6246be8a2bd2aea6e60edab0b06f",
+      "originalCapturedOutputSha256": "23451e8aa85a830dcf6058d1704debb74eee6246be8a2bd2aea6e60edab0b06f",
+      "capturedStreams": "stdout_and_stderr_combined",
+      "redaction": "Only the isolated private workspace prefix was normalised; original output hash is retained."
+    }
+  ],
+  "protectedCi": false,
+  "independentAdoptionCredit": 0,
+  "serviceNativeChecks": "NOT_RUN: normal A5 admission remains separate. Existing AP34/DS49 light service tests and OpsTruth full native service evidence are distinct.",
+  "sourceFilesUnchangedDuringValidation": true,
+  "evidenceRecordingQualification": "The full DS root run covered the recorded E-168 input snapshot. Appending this resulting evidence changes documentation afterwards; run documentation closure after recording it. The 26 bound runtime/source files are unchanged.",
+  "summarySha256": "95718e09aa45de6edebbb45af3545ea06bfdab013ab696dabba9332d89ee1f8b",
+  "validationSlotReleasedAt": "2026-12-29T04:04:24.039391+00:00"
+}

@@ -308,3 +308,421 @@ test("reconciliation rejects substituted receipt evidence without another signer
   assert.equal(stopped.readbackRecovery.state,"BLOCKED");assert.equal(stopped.status,"AUTHORISED");
   assert.equal(f.calls.filter(call => call.method === "sign").length,1);assert.equal(stopped.receipt,null);
 });
+
+test("quota reset delays durable retries without spending attempts or repeating publication",async () => {
+  const f = await recoveryFixture(), observe = f.handlers.observe;
+  const reset = Math.floor(f.now/1000)+2417;
+  const diagnostic = {endpoint:"repository",upstreamStatus:403,rateLimitRemaining:0,
+    rateLimitReset:reset,retryAfterSeconds:null};
+  f.handlers.observe = () => ({state:"BLOCKED",signed:false,reasonCode:"public_readback_unavailable",
+    status:503,diagnostic});
+  await f.recovery.arm();await tick(f);
+  const wake = (reset+1)*1000;
+  assert.equal(Date.parse(f.recovery.get().readbackRecovery.nextWakeAt),wake);
+  f.now = wake-1;
+  await f.recovery.arm();await f.recovery.alarm();
+  assert.equal(f.recovery.get().readbackRecovery.attempts,1);
+  f.handlers.observe = observe;
+  const result = await finish(f);
+  assert.equal(result.status,"VERIFIED");
+  assert.deepEqual(f.calls.map(c => c.method),["observe","observe","sign","verify"]);
+  audit(result);
+});
+
+test("rate limit hints respect the backoff floor and bounded retry policy",async () => {
+  for (const [status,left,seconds,after,delay] of [
+    [429,0,120,240,240], [403,0,-10,null,60], [403,1,800,null,60],
+    [500,0,800,900,60], [429,0,60,7200,7200]
+  ]) {
+    const f = await recoveryFixture(), start = f.now;
+    const diagnostic = {endpoint:"repository",upstreamStatus:status,rateLimitRemaining:left,
+      rateLimitReset:Math.floor(start/1000)+seconds,retryAfterSeconds:after};
+    f.handlers.observe = () => ({state:"BLOCKED",signed:false,reasonCode:"public_readback_unavailable",
+      status:503,diagnostic});
+    await f.recovery.arm();await tick(f);
+    assert.equal(Date.parse(f.recovery.get().readbackRecovery.nextWakeAt),start+delay*1000);
+  }
+});
+
+
+test("long provider retry minimum survives restart without early reads",async () => {
+  const f = await recoveryFixture(), original = structuredClone(f.record), observe = f.handlers.observe;
+  const start = f.now, notBefore = start+7200000;
+  const diagnostic = {endpoint:"repository",upstreamStatus:429,rateLimitRemaining:1,
+    rateLimitReset:null,retryAfterSeconds:7200};
+  f.handlers.observe = () => ({state:"BLOCKED",signed:false,reasonCode:"public_readback_unavailable",
+    status:503,diagnostic});
+  await f.recovery.arm();await tick(f);
+  assert.equal(Date.parse(f.recovery.get().readbackRecovery.nextWakeAt),notBefore);
+  for (const elapsed of [3600000,7199999]) {
+    f.now = start+elapsed;
+    await f.restart().arm();await f.restart().alarm();
+    assert.equal(f.calls.length,1);
+    assert.equal(f.recovery.get().readbackRecovery.attempts,1);
+  }
+  f.handlers.observe = observe;
+  const terminal = await finish(f);
+  assert.equal(terminal.status,"VERIFIED");
+  assert.deepEqual(terminal.recoveryAuthorisation,original.recoveryAuthorisation);
+  assert.deepEqual(terminal.authorisationHistory,original.authorisationHistory);
+  assert.deepEqual(f.calls.map(call => call.method),["observe","observe","sign","verify"]);
+  assert.equal(terminal.receipt.payload.verifiedAt,f.completion.verifiedAt);
+  audit(terminal);
+});
+
+test("provider minimum beyond the retained deadline stops without another call",async () => {
+  const f = await recoveryFixture(), original = structuredClone(f.record);
+  const diagnostic = {endpoint:"repository",upstreamStatus:429,rateLimitRemaining:0,
+    rateLimitReset:9999999999,retryAfterSeconds:999999};
+  f.handlers.observe = () => ({state:"BLOCKED",signed:false,reasonCode:"public_readback_unavailable",
+    status:503,diagnostic});
+  await f.recovery.arm();
+  const deadline = f.recovery.get().readbackRecovery.deadlineAt;
+  await tick(f);
+  assert.equal(f.recovery.get().readbackRecovery.nextWakeAt,deadline);
+  f.now = Date.parse(deadline);
+  const stopped = await f.restart().alarm();
+  assert.equal(stopped.readbackRecovery.state,"BLOCKED");
+  assert.equal(stopped.readbackRecovery.lastError.reasonCode,"recovery_retry_budget_exhausted");
+  assert.equal(stopped.readbackRecovery.deadlineAt,deadline);
+  assert.equal(stopped.readbackRecovery.attempts,1);
+  assert.equal(stopped.status,"AUTHORISED");
+  assert.deepEqual(stopped.recoveryAuthorisation,original.recoveryAuthorisation);
+  assert.deepEqual(stopped.authorisationHistory,original.authorisationHistory);
+  assert.equal(f.calls.length,1);
+  assert.equal(await f.storage.getAlarm(),null);
+  audit(stopped);
+});
+
+
+test("read credential availability retries only an explicit 503 within the original budget",async () => {
+  for (const [status,state,retry] of [[503,"BLOCKED",true],[409,"BLOCKED",false],[500,"BLOCKED",false],
+    [undefined,"BLOCKED",false],[503,"CONTRADICTED",false]]) {
+    const f = await recoveryFixture(), original = structuredClone(f.record), observe = f.handlers.observe;
+    f.handlers.observe = () => ({state,signed:false,reasonCode:"recovery_read_credentials_unavailable",status});
+    await f.recovery.arm();
+    const initial = structuredClone(f.recovery.get().readbackRecovery);
+    await tick(f);
+    assert.equal(f.calls.length,1);
+    let result = f.recovery.get();
+    assert.equal(result.readbackRecovery.state,retry ? "SCHEDULED" : "BLOCKED");
+    if (retry) {
+      assert.equal(result.readbackRecovery.attempts,1);
+      assert.equal(result.readbackRecovery.failures,1);
+      assert.equal(result.readbackRecovery.deadlineAt,initial.deadlineAt);
+      await f.restart().arm();
+      assert.equal(f.recovery.get().readbackRecovery.attempts,1);
+      f.handlers.observe = observe;
+      result = await finish(f);
+      assert.equal(result.status,"VERIFIED");
+      assert.deepEqual(f.calls.map(call => call.method),["observe","observe","sign","verify"]);
+    } else {
+      assert.equal(result.status,"AUTHORISED");
+      assert.equal(result.receipt,null);
+      assert.equal(await f.storage.getAlarm(),null);
+    }
+    assert.equal(result.readbackRecovery.deadlineAt,initial.deadlineAt);
+    assert.deepEqual(result.recoveryAuthorisation,original.recoveryAuthorisation);
+    assert.deepEqual(result.authorisationHistory,original.authorisationHistory);
+    audit(result);
+  }
+});
+
+function noSigningRefusal(input) {
+  return {state:"BLOCKED",signed:false,reasonCode:"recovery_read_credentials_unavailable",status:503,
+    signingEffect:{schema:"agentproof.release-signing-not-started.v1",state:"NOT_STARTED",
+      requestDigest:digest(input.request),completionDigest:digest(input.completion),
+      observationDigest:digest(input.observation)}};
+}
+async function preEffectSigningFixture(options) {
+  const f=await recoveryFixture(options);
+  let available=false,receipt=null,actualSignings=0;
+  // Replace the binding: handlers.sign runs after the old fixture has already
+  // signed/persisted, so it cannot model a genuine pre-effect rejection.
+  f.env.AGENTPROOF_RECEIPTS={
+    sign:async input=>{
+      f.calls.push({role:"receipt",method:"sign",input});
+      assert.equal(f.recovery.get().readbackRecovery.signIntent.observationDigest,digest(input.observation));
+      if (!available) return noSigningRefusal(input);
+      if (!receipt) {receipt=f.receipt();actualSignings++;}
+      return {state:"signed",receipt};
+    },
+    readReceipt:async input=>{
+      f.calls.push({role:"receipt",method:"readReceipt",input});
+      return receipt ? {state:"signed",receipt} : {state:"absent",receipt:null};
+    },
+  };
+  return {f,setAvailable(value){available=value;},get signedReceipt(){return receipt;},
+    get actualSignings(){return actualSignings;}};
+}
+
+test("a definite pre-effect signing rejection survives restart and credential rotation without resetting authority",async () => {
+  const h=await preEffectSigningFixture(),f=h.f,original=structuredClone(f.record);
+  await f.recovery.arm();
+  const initial=structuredClone(f.recovery.get().readbackRecovery);
+  await tick(f);await tick(f);
+  const rejected=structuredClone(f.recovery.get());
+  assert.equal(rejected.readbackRecovery.state,"SCHEDULED");assert.equal(rejected.readbackRecovery.stage,"SIGN");
+  assert.equal(rejected.readbackRecovery.signIntent.state,"REJECTED_BEFORE_SIGNING");
+  assert.equal(rejected.readbackRecovery.attempts,2);assert.equal(rejected.readbackRecovery.failures,1);
+  assert.equal(rejected.receipt,null);assert.equal(h.signedReceipt,null);assert.equal(h.actualSignings,0);
+  assert.equal(f.signedReceipt,null,"the old fixture must not silently create a receipt");
+  const settlement=rejected.audit.at(-1);
+  assert.equal(settlement.action,"reject_unstarted_receipt_signing");
+  assert.equal(settlement.detail.signingRejection.priorIntent.state,"ATTEMPT_RECORDED");
+  assert.deepEqual(settlement.detail.signingRejection.settledIntent,rejected.readbackRecovery.signIntent);
+  f.recovery=f.restart();await f.recovery.arm();await f.recovery.alarm();
+  assert.equal(f.calls.length,2);assert.equal(f.recovery.get().readbackRecovery.attempts,2);
+  // Force a new observation after restart: a settled rejection must remain
+  // settled when the old sidecar expires.
+  h.setAvailable(true);f.now+=300001;
+  const terminal=await finish(f);
+  assert.equal(terminal.status,"VERIFIED");assert.equal(h.actualSignings,1);
+  assert.deepEqual(f.calls.map(x=>x.method),["observe","sign","observe","sign","verify"]);
+  assert.equal(terminal.readbackRecovery.attempts,5);assert.equal(terminal.readbackRecovery.failures,1);
+  assert.equal(terminal.readbackRecovery.deadlineAt,initial.deadlineAt);
+  assert.equal(terminal.readbackRecovery.startedAt,initial.startedAt);
+  assert.deepEqual(terminal.audit.slice(0,rejected.audit.length),rejected.audit);
+  assert.deepEqual(terminal.recoveryAuthorisation,original.recoveryAuthorisation);
+  assert.deepEqual(terminal.authorisationHistory,original.authorisationHistory);
+  assert.deepEqual(terminal.readbackRecovery.execution.completion,f.completion);
+  assert.equal(terminal.receipt.payload.verifiedAt,f.completion.verifiedAt);audit(terminal);
+});
+
+test("foreign or non-authoritative refusal markers cannot release a signing intent",async () => {
+  const mutations=[
+    r=>{delete r.signingEffect;},r=>{r.signingEffect.requestDigest="0".repeat(64);},
+    r=>{r.signingEffect.completionDigest="0".repeat(64);},
+    r=>{r.signingEffect.observationDigest="0".repeat(64);},
+    r=>{r.signingEffect.extra=true;},r=>{r.extra=true;},r=>{r.signed=true;},
+    r=>{r.status=409;},r=>{r.status=500;},r=>{delete r.status;},
+    r=>{r.state="CONTRADICTED";},r=>{r.reasonCode="public_readback_unavailable";},
+  ];
+  for (const mutate of mutations) {
+    const h=await preEffectSigningFixture(),f=h.f;
+    f.env.AGENTPROOF_RECEIPTS.sign=async input=>{
+      f.calls.push({role:"receipt",method:"sign",input});
+      const result=noSigningRefusal(input);mutate(result);return result;
+    };
+    await f.recovery.arm();await tick(f);await tick(f);
+    assert.equal(f.recovery.get().readbackRecovery.signIntent.state,"ATTEMPT_RECORDED");
+    assert(!f.recovery.get().audit.some(x=>x.action==="reject_unstarted_receipt_signing"));
+    f.recovery=f.restart();
+    for (let i=0;i<3 && f.recovery.get().readbackRecovery.state!=="BLOCKED";i++) await tick(f);
+    assert.equal(f.calls.filter(x=>x.method==="sign").length,1);
+    assert.equal(h.actualSignings,0);assert.equal(f.recovery.get().receipt,null);
+    assert(f.recovery.get().readbackRecovery.state==="BLOCKED" ||
+      ["OBSERVE","RECONCILE_SIGN"].includes(f.recovery.get().readbackRecovery.stage));
+    audit(f.recovery.get());
+  }
+});
+
+test("a marker returned outside the signing binding cannot settle an earlier ambiguous signing attempt",async () => {
+  const h=await preEffectSigningFixture(),f=h.f;
+  f.env.AGENTPROOF_RECEIPTS.sign=async input=>{
+    f.calls.push({role:"receipt",method:"sign",input});throw Error("unknown signing outcome");
+  };
+  await f.recovery.arm();await tick(f);await tick(f);
+  const pending=f.recovery.get().readbackRecovery;
+  f.handlers.observe=()=>noSigningRefusal({...pending.execution,observation:pending.observation});
+  f.now+=300001;await tick(f,f.restart());
+  assert.equal(f.recovery.get().readbackRecovery.signIntent.state,"ATTEMPT_RECORDED");
+  assert(!f.recovery.get().audit.some(x=>x.action==="reject_unstarted_receipt_signing"));
+  assert.equal(f.calls.filter(x=>x.method==="sign").length,1);assert.equal(h.actualSignings,0);
+  audit(f.recovery.get());
+});
+
+test("timeout with no receipt remains reconciliation-only after restart",async t => {
+  const h=await preEffectSigningFixture(),f=h.f;
+  f.env.AGENTPROOF_RECEIPTS.sign=input=>{
+    f.calls.push({role:"receipt",method:"sign",input});return new Promise(()=>{});
+  };
+  await f.recovery.arm();await tick(f);
+  t.mock.timers.enable({apis:["setTimeout"]});
+  const attempt=tick(f);
+  for (let i=0;i<8 && !f.calls.some(x=>x.method==="sign");i++) await Promise.resolve();
+  assert(f.calls.some(x=>x.method==="sign"));
+  t.mock.timers.tick(75000);await attempt;t.mock.timers.reset();
+  assert.equal(f.recovery.get().readbackRecovery.lastError.reasonCode,"recovery_service_timeout");
+  assert.equal(f.recovery.get().readbackRecovery.signIntent.state,"ATTEMPT_RECORDED");
+  f.recovery=f.restart();await tick(f);
+  assert.deepEqual(f.calls.map(x=>x.method),["observe","sign","readReceipt"]);
+  assert.equal(f.recovery.get().readbackRecovery.stage,"RECONCILE_SIGN");assert.equal(h.actualSignings,0);
+  audit(f.recovery.get());
+});
+
+test("a lost acknowledgement after a later valid signing still reconciles the retained receipt once",async () => {
+  const h=await preEffectSigningFixture(),f=h.f,sign=f.env.AGENTPROOF_RECEIPTS.sign;
+  let lost=false;
+  f.env.AGENTPROOF_RECEIPTS.sign=async input=>{
+    const result=await sign(input);
+    if (result.state==="signed" && !lost) {lost=true;throw Error("response lost after persistence");}
+    return result;
+  };
+  await f.recovery.arm();await tick(f);await tick(f);
+  h.setAvailable(true);f.recovery=f.restart();await tick(f);
+  assert.equal(f.recovery.get().readbackRecovery.stage,"RECONCILE_SIGN");
+  assert.equal(f.recovery.get().readbackRecovery.signIntent.state,"ATTEMPT_RECORDED");
+  const persisted=structuredClone(h.signedReceipt),terminal=await finish(f);
+  assert.equal(terminal.status,"VERIFIED");assert.deepEqual(terminal.receipt,persisted);
+  assert.equal(h.actualSignings,1);
+  assert.deepEqual(f.calls.map(x=>x.method),["observe","sign","sign","readReceipt","verify"]);
+  assert.equal(terminal.audit.filter(x=>x.action==="reject_unstarted_receipt_signing").length,1);audit(terminal);
+});
+
+test("known pre-effect refusals retain the original attempt and duration budgets, including final refusal evidence",async () => {
+  for (const duration of [false,true]) {
+    const h=await preEffectSigningFixture({maxAttempts:3}),f=h.f,original=structuredClone(f.record);
+    if (duration) {
+      f.env.READBACK_RECOVERY_MAX_DURATION_MS="60000";
+      const sign=f.env.AGENTPROOF_RECEIPTS.sign;
+      f.env.AGENTPROOF_RECEIPTS.sign=async input=>{
+        const result=await sign(input);f.now=Date.parse(f.recovery.get().readbackRecovery.deadlineAt);return result;
+      };
+    }
+    await f.recovery.arm();
+    const initial=structuredClone(f.recovery.get().readbackRecovery);
+    const blocked=await finish(f);
+    assert.equal(blocked.status,"AUTHORISED");assert.equal(blocked.readbackRecovery.state,"BLOCKED");
+    assert.equal(blocked.readbackRecovery.lastError.reasonCode,"recovery_retry_budget_exhausted");
+    assert.equal(blocked.readbackRecovery.attempts,duration ? 2 : 3);
+    assert.equal(blocked.readbackRecovery.deadlineAt,initial.deadlineAt);
+    assert.equal(blocked.readbackRecovery.startedAt,initial.startedAt);
+    assert.equal(blocked.readbackRecovery.signIntent.state,"REJECTED_BEFORE_SIGNING");
+    assert.equal(blocked.audit.at(-1).detail.signingRejection.priorIntent.state,"ATTEMPT_RECORDED");
+    assert.equal(h.actualSignings,0);assert.equal(blocked.receipt,null);
+    const count=f.calls.length;await f.restart().arm();await f.restart().alarm();
+    assert.equal(f.calls.length,count);assert.equal(await f.storage.getAlarm(),null);
+    assert.deepEqual(blocked.recoveryAuthorisation,original.recoveryAuthorisation);
+    assert.deepEqual(blocked.authorisationHistory,original.authorisationHistory);audit(blocked);
+  }
+});
+
+test("a stale pre-effect response cannot settle a newer signing lease",async () => {
+  const h=await preEffectSigningFixture(),f=h.f;
+  let release;
+  f.env.AGENTPROOF_RECEIPTS.sign=input=>{
+    f.calls.push({role:"receipt",method:"sign",input});
+    return new Promise(resolve=>{release=()=>resolve(noSigningRefusal(input));});
+  };
+  await f.recovery.arm();await tick(f);
+  const attempt=tick(f);
+  for (let i=0;i<8 && !release;i++) await Promise.resolve();
+  assert.equal(typeof release,"function");
+  const old=f.recovery.get().readbackRecovery.lease.token;
+  f.now+=90000;const newer=f.restart().claim(f.now);
+  assert.notEqual(newer.readbackRecovery.lease.token,old);
+  assert.equal(newer.readbackRecovery.stage,"RECONCILE_SIGN");
+  release();await attempt;
+  assert.equal(f.recovery.get().readbackRecovery.lease.token,newer.readbackRecovery.lease.token);
+  assert.equal(f.recovery.get().readbackRecovery.signIntent.state,"ATTEMPT_RECORDED");
+  assert(!f.recovery.get().audit.some(x=>x.action==="reject_unstarted_receipt_signing"));
+  assert.equal(f.calls.filter(x=>x.method==="sign").length,1);assert.equal(h.actualSignings,0);audit(f.recovery.get());
+});
+
+test("settled-looking intents with missing or mismatched persisted observation bindings remain ambiguous",async () => {
+  for (const missing of [true,false]) {
+    const h=await preEffectSigningFixture(),f=h.f;
+    await f.recovery.arm();await tick(f);await tick(f);
+    const saved=f.recovery.get(),intent={...saved.readbackRecovery.signIntent};
+    saved.readbackRecovery.signIntent=intent;
+    assert.equal(intent.state,"REJECTED_BEFORE_SIGNING");
+    assert.equal(intent.observationDigest,intent.signingEffect.observationDigest);
+    if (missing) delete intent.observationDigest;else intent.observationDigest="0".repeat(64);
+    f.storage.kv.put("run",saved);
+    h.setAvailable(true);f.recovery=f.restart();await f.recovery.arm();
+    for (let i=0;i<3;i++) await tick(f);
+    assert.equal(f.calls.filter(x=>x.method==="sign").length,1);
+    assert(f.calls.some(x=>x.method==="readReceipt"));
+    assert.equal(h.actualSignings,0);assert.equal(f.recovery.get().receipt,null);
+    assert.equal(f.recovery.get().readbackRecovery.deadlineAt,saved.readbackRecovery.deadlineAt);
+    assert.deepEqual(f.recovery.get().audit.slice(0,saved.audit.length),saved.audit);
+    audit(f.recovery.get());
+  }
+});
+
+function quotaSigningRefusal(input,diagnostic) {
+  return {...noSigningRefusal(input),reasonCode:"public_readback_unavailable",diagnostic};
+}
+
+test("a typed pre-signing quota refusal honours two hours across restart then signs once under the original authority",async () => {
+  const h=await preEffectSigningFixture(),f=h.f,original=structuredClone(f.record);
+  const sign=f.env.AGENTPROOF_RECEIPTS.sign;let limited=true,diagnostic;
+  f.env.AGENTPROOF_RECEIPTS.sign=async input=>{
+    if (!limited) return sign(input);
+    f.calls.push({role:"receipt",method:"sign",input});
+    diagnostic={endpoint:"repository",upstreamStatus:403,rateLimitRemaining:0,
+      rateLimitReset:Math.floor(f.now/1000)+7199,retryAfterSeconds:7200};
+    return quotaSigningRefusal(input,diagnostic);
+  };
+  await f.recovery.arm();const initial=structuredClone(f.recovery.get().readbackRecovery);
+  await tick(f);await tick(f);
+  const rejected=structuredClone(f.recovery.get()),notBefore=f.now+7200000;
+  assert.equal(rejected.readbackRecovery.stage,"SIGN");
+  assert.equal(rejected.readbackRecovery.signIntent.state,"REJECTED_BEFORE_SIGNING");
+  assert.equal(Date.parse(rejected.readbackRecovery.nextWakeAt),notBefore);
+  assert.deepEqual(rejected.readbackRecovery.lastError.diagnostic,diagnostic);
+  assert.deepEqual(rejected.audit.at(-1).detail.diagnostic,diagnostic);
+  assert.equal(h.actualSignings,0);assert.equal(h.signedReceipt,null);
+  for (const before of [notBefore-3600000,notBefore-1]) {
+    f.now=before;f.recovery=f.restart();await f.recovery.arm();await f.recovery.alarm();
+    assert.equal(f.calls.length,2);assert.equal(f.recovery.get().readbackRecovery.attempts,2);
+  }
+  limited=false;h.setAvailable(true);f.now=notBefore;f.recovery=f.restart();
+  const terminal=await finish(f);
+  assert.equal(terminal.status,"VERIFIED");assert.equal(h.actualSignings,1);
+  assert.deepEqual(f.calls.map(x=>x.method),["observe","sign","observe","sign","verify"]);
+  assert.equal(terminal.readbackRecovery.attempts,5);assert.equal(terminal.readbackRecovery.failures,1);
+  assert.equal(terminal.readbackRecovery.deadlineAt,initial.deadlineAt);
+  assert.equal(terminal.readbackRecovery.startedAt,initial.startedAt);
+  assert.deepEqual(terminal.audit.slice(0,rejected.audit.length),rejected.audit);
+  assert.deepEqual(terminal.recoveryAuthorisation,original.recoveryAuthorisation);
+  assert.deepEqual(terminal.authorisationHistory,original.authorisationHistory);
+  assert.equal(terminal.receipt.payload.verifiedAt,f.completion.verifiedAt);audit(terminal);
+});
+
+test("a typed signing quota minimum beyond the retained deadline stops without another provider call",async () => {
+  const h=await preEffectSigningFixture(),f=h.f,original=structuredClone(f.record);
+  f.env.AGENTPROOF_RECEIPTS.sign=async input=>{
+    f.calls.push({role:"receipt",method:"sign",input});
+    return quotaSigningRefusal(input,{endpoint:"release",upstreamStatus:429,rateLimitRemaining:0,
+      rateLimitReset:9999999999,retryAfterSeconds:1000000});
+  };
+  await f.recovery.arm();const initial=structuredClone(f.recovery.get().readbackRecovery);
+  await tick(f);await tick(f);
+  const rejected=structuredClone(f.recovery.get());
+  assert.equal(rejected.readbackRecovery.nextWakeAt,initial.deadlineAt);
+  assert.equal(rejected.readbackRecovery.signIntent.state,"REJECTED_BEFORE_SIGNING");
+  f.now=Date.parse(initial.deadlineAt);f.recovery=f.restart();
+  const stopped=await f.recovery.alarm();
+  assert.equal(stopped.status,"AUTHORISED");assert.equal(stopped.readbackRecovery.state,"BLOCKED");
+  assert.equal(stopped.readbackRecovery.lastError.reasonCode,"recovery_retry_budget_exhausted");
+  assert.equal(stopped.readbackRecovery.attempts,2);assert.equal(f.calls.length,2);
+  assert.equal(stopped.readbackRecovery.deadlineAt,initial.deadlineAt);
+  assert.equal(h.actualSignings,0);assert.equal(stopped.receipt,null);assert.equal(await f.storage.getAlarm(),null);
+  assert.deepEqual(stopped.audit.slice(0,rejected.audit.length),rejected.audit);
+  assert.deepEqual(stopped.recoveryAuthorisation,original.recoveryAuthorisation);
+  assert.deepEqual(stopped.authorisationHistory,original.authorisationHistory);audit(stopped);
+});
+
+test("missing, malformed or contradictory diagnostics cannot release a quota-blocked signing intent",async () => {
+  const valid={endpoint:"tag",upstreamStatus:429,rateLimitRemaining:0,rateLimitReset:1798518000,retryAfterSeconds:60};
+  for (const diagnostic of [undefined,{...valid,body:"untrusted secret response"},
+    {...valid,rateLimitReset:"1798518000"},{...valid,retryAfterSeconds:-1},
+    {...valid,retryAfterSeconds:10000000000},{...valid,rateLimitRemaining:1.5},
+    {...valid,endpoint:"asset"},{...valid,upstreamStatus:200}]) {
+    const h=await preEffectSigningFixture(),f=h.f;
+    f.env.AGENTPROOF_RECEIPTS.sign=async input=>{
+      f.calls.push({role:"receipt",method:"sign",input});return quotaSigningRefusal(input,diagnostic);
+    };
+    await f.recovery.arm();await tick(f);await tick(f);
+    const pending=f.recovery.get();
+    assert.equal(pending.readbackRecovery.signIntent.state,"ATTEMPT_RECORDED");
+    assert.equal(pending.readbackRecovery.stage,"RECONCILE_SIGN");
+    assert(!pending.audit.some(x=>x.action==="reject_unstarted_receipt_signing"));
+    assert(!JSON.stringify(pending).includes("untrusted secret response"));
+    h.setAvailable(true);f.recovery=f.restart();await tick(f);
+    assert.equal(f.calls.filter(x=>x.method==="sign").length,1);
+    assert.equal(h.actualSignings,0);assert.equal(f.recovery.get().receipt,null);audit(f.recovery.get());
+  }
+});

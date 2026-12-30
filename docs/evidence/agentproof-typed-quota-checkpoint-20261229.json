@@ -1,0 +1,156 @@
+{
+  "schema": "donestate.agentproof.release-recovery-checkpoint.v1",
+  "recordedAt": "2026-12-29T03:51:40.656180+00:00",
+  "workItemId": "AGENTPROOF-001",
+  "evidenceId": "E-168",
+  "decision": {
+    "path": "docs/adr/002-deterministic-release-recovery.md",
+    "sha256": "f2da7e04fe43c7cc46b9d2cec30f33d269be47ed5e8992d3bdbd8426884c8819"
+  },
+  "predecessor": {
+    "path": "docs/evidence/agentproof-release-publication-checkpoint-20261018.json",
+    "sha256": "a47132f46afdac54a3053b03a2956c97845cd1d4380be092d08a5f81084bc1a5"
+  },
+  "original": {
+    "releaseId": 416342082,
+    "repositoryId": 1423718326,
+    "tagName": "v0.0.0-rc.2026101801",
+    "tagCommit": "1231076c12485a02fae3c38b0b850a25274985d5",
+    "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+    "doneStateRunId": "12741172-631f-47b4-88c2-a63eeb1f9574",
+    "githubRunId": "39124373253",
+    "producingWorkflowCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+    "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+    "completionFileSha256": "1004d55715a3bec00ff57485c6c647217e3dcb2eedf613ccfbc779523f796839",
+    "attemptedAt": "2026-10-18T11:43:36.818Z",
+    "verifiedAt": "2026-10-18T11:43:38.649Z",
+    "artifacts": {
+      "completion": {
+        "path": "docs/evidence/release-20261018/completion.json",
+        "sha256": "1004d55715a3bec00ff57485c6c647217e3dcb2eedf613ccfbc779523f796839"
+      },
+      "prepared": {
+        "path": "docs/evidence/release-20261018/prepared.json",
+        "sha256": "37dedc9dee09849d161ac89a028eb587d13f1770d2d1cb646e81f684e33eeac7"
+      },
+      "authorised": {
+        "path": "docs/evidence/release-20261018/authorised.json",
+        "sha256": "eae7ffc2b19822b891826e0cb98a1fc57e319b4b2c429adcc3572273bd71d093"
+      }
+    }
+  },
+  "implementation": {
+    "state": "LOCAL_VALIDATED",
+    "strategy": "deterministic_cloudflare_durable_objects",
+    "piHarness": "DEFERRED",
+    "sources": {
+      "agentproof": null,
+      "opstruth": null,
+      "donestate": null
+    },
+    "verification": [
+      {
+        "path": "docs/evidence/agentproof-typed-quota-source-20261229.json",
+        "sha256": "38cd62eda0d8afd68b8b2071b638a22dc3f85375210d0fee0cc74ef846d72d68"
+      }
+    ]
+  },
+  "recovery": {
+    "state": "SCHEDULED",
+    "additionalPublicationRequests": 0,
+    "restartEvidence": null,
+    "policy": {
+      "maxAttempts": 96,
+      "maxDurationMs": 259200000
+    }
+  },
+  "acceptance": {
+    "state": "PENDING",
+    "settledAt": null,
+    "receipt": null,
+    "readbackAttestation": null,
+    "independentDecision": null,
+    "controllerSnapshot": {
+      "path": "docs/evidence/recovery-20261229/controller-live-0325.json",
+      "sha256": "b81aaa6b643c234f53f74d756dbc0c5b1861294810a2f4974dd4e7b1a3208339"
+    },
+    "trustPolicy": {
+      "path": "docs/evidence/release-20261018/authorised.json",
+      "sha256": "eae7ffc2b19822b891826e0cb98a1fc57e319b4b2c429adcc3572273bd71d093"
+    }
+  },
+  "closure": {
+    "state": "PENDING",
+    "freshReadback": null
+  },
+  "limits": [
+    "Current source and fixture success are engineering evidence only. AGENTPROOF-001 remains blocked, acceptance PENDING and settledAt null.",
+    "The 03:25 snapshot and 03:30 provider readback describe the deployed predecessor, not this uncommitted candidate.",
+    "Full DoneState root/service validation is separately recorded in the source report; protected exact-source integration remains required.",
+    "Original publication, execution fence, authority, deadline, completion times and trust pins remain unchanged. Zero additional publication requests were made by this closeout."
+  ],
+  "deployment": {
+    "state": "NOT_OBSERVED",
+    "artifact": null
+  },
+  "review": {
+    "state": "BLOCKED",
+    "reasonCode": "PROTECTED_CHECKS_AND_CANDIDATE_INTEGRATION_PENDING"
+  },
+  "previousRecoveryCheckpoint": {
+    "path": "docs/evidence/agentproof-90-days-20261226.json",
+    "sha256": "4468d35f8e3cae893d706f671d1379d88ce015c69cc0b5d4aaf8bbccece9394f"
+  },
+  "livePredecessorObservation": {
+    "observedAt": "2026-12-29T03:25:00Z",
+    "observationPrecision": "minute; provider retrieval record is dated 03:25 UTC",
+    "controllerSnapshot": {
+      "path": "docs/evidence/recovery-20261229/controller-live-0325.json",
+      "sha256": "b81aaa6b643c234f53f74d756dbc0c5b1861294810a2f4974dd4e7b1a3208339"
+    },
+    "providerReadback": {
+      "path": "docs/evidence/recovery-20261229/recovery-deployment-0330.json",
+      "sha256": "a4e3819d83e052ef647dc0c1c094c23db1b4eb7855747fdfa035e49f867526b3"
+    },
+    "candidateDeploymentObserved": false,
+    "runStatus": "AUTHORISED",
+    "recoveryState": "SCHEDULED",
+    "stage": "OBSERVE",
+    "attempts": 7,
+    "nextWakeAt": "2026-12-29T04:18:15.353Z",
+    "startedAt": "2026-12-29T02:15:13.372Z",
+    "deadlineAt": "2027-01-01T02:15:13.372Z",
+    "lastError": {
+      "reasonCode": "public_readback_unavailable",
+      "stage": "OBSERVE",
+      "at": "2026-12-29T03:18:15.353Z",
+      "diagnostic": {
+        "endpoint": "repository",
+        "upstreamStatus": 403,
+        "rateLimitRemaining": 0,
+        "rateLimitReset": 1798516530,
+        "retryAfterSeconds": null
+      }
+    },
+    "meaning": "Existing deployed predecessor only; the typed-refusal candidate is not deployed. No signing intent, receipt or independent decision was present in this dated snapshot."
+  },
+  "previousCandidateCheckpoint": {
+    "path": "docs/evidence/agentproof-quota-20261229.json",
+    "sha256": "88b0961cff328a28a3ae8b913c5a2824f2587d32be1ddfb0aae0f28f14e2d755"
+  },
+  "previousCandidateSourceReport": {
+    "path": "docs/evidence/quota-source-20261229.json",
+    "sha256": "7a9d0c74c1a8b2d231db6a20b304193c8e147d8e4f765e6e36d9a9e842b10c5e"
+  },
+  "fullCandidateValidation": {
+    "state": "ROOT_PASS_SERVICE_PENDING",
+    "freshOfflineRoot": {
+      "path": "docs/evidence/ap-ds-fresh-offline-root-20261229.json",
+      "sha256": "4bc31014856956cfe268b824c689e3b65c668a451a26596097fea74160f7b10f"
+    },
+    "rootCompletedAt": "2026-12-29T04:04:24.039409+00:00",
+    "serviceNativeChecks": "DEFERRED_SHARED_GUARD",
+    "protectedCi": false,
+    "documentationRecordingAfterRootCheck": true
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "agentproof.release-recovery-independent-review.v1",
+  "startedAt": "2026-12-30T04:23:33.485Z",
+  "readOnly": true,
+  "providerMutationsByThisVerifier": 0,
+  "publicationRequestsByThisVerifier": 0,
+  "newAuthorityIssued": false,
+  "checks": [
+    {
+      "name": "immutable original identity, signed-authority artefact hashes and complete audit chain",
+      "result": "PASS"
+    },
+    {
+      "name": "historical authority signatures at original lifetime and unchanged durable recovery policy",
+      "result": "PASS"
+    }
+  ],
+  "publicReadback": {
+    "state": "NOT_REQUESTED"
+  },
+  "limitations": [
+    "Offline contract verification does not independently prove the snapshot origin or persistence.",
+    "This review issues no AgentProof receipt or OpsTruth production decision.",
+    "A snapshot cannot itself count every historical external publication or signing request.",
+    "Deployment, disabled closure, public package acceptance and independent adoption remain separate evidence."
+  ],
+  "inputs": {
+    "snapshot": {
+      "path": "<PRIVATE_OUTCOME_DIRECTORY>/live-status-041854.json",
+      "sha256": "531957584535712fe20d77936d2d2dc29e2dccef64dae72c0f9cb1a4c1296fc0"
+    },
+    "immutableOriginals": {
+      "authorised": {
+        "path": "<INDEPENDENT_VERIFIER_CHECKOUT>/docs/evidence/release-20261018/authorised.json",
+        "sha256": "eae7ffc2b19822b891826e0cb98a1fc57e319b4b2c429adcc3572273bd71d093"
+      },
+      "prepared": {
+        "path": "<INDEPENDENT_VERIFIER_CHECKOUT>/docs/evidence/release-20261018/prepared.json",
+        "sha256": "37dedc9dee09849d161ac89a028eb587d13f1770d2d1cb646e81f684e33eeac7"
+      },
+      "completion": {
+        "path": "<INDEPENDENT_VERIFIER_CHECKOUT>/docs/evidence/release-20261018/completion.json",
+        "sha256": "1004d55715a3bec00ff57485c6c647217e3dcb2eedf613ccfbc779523f796839"
+      }
+    }
+  },
+  "identity": {
+    "runId": "12741172-631f-47b4-88c2-a63eeb1f9574",
+    "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+    "githubRunId": "39124373253",
+    "releaseId": 416342082,
+    "publicationAt": "2026-10-18T11:43:37.000Z",
+    "attemptedAt": "2026-10-18T11:43:36.818Z",
+    "verifiedAt": "2026-10-18T11:43:38.649Z",
+    "trustPins": [
+      "sha256:7bcdd49fd3025d805fe73c063b56ee9576b2b15b82d72cf29ee392d31698631d",
+      "sha256:59e12c7560667e99a3140cea9181cadbcb7aa023c7328ea76f39780698a1d36a",
+      "sha256:b365bc88efe4e02f7af22210b961fb6f801dece1ee5df736f9018ad0a6c8af5c",
+      "sha256:08f70564dbfe6e78ecbf2e8f8a5da552cfa58f3888a2e6326defca5f237dc4f1",
+      "sha256:ced7fb1c1fde59a6b3fb1379328bc8d00620b53332611565302fcfb5070b2795"
+    ]
+  },
+  "verifierSources": {
+    "donestate": {
+      "root": "<INDEPENDENT_VERIFIER_CHECKOUT>",
+      "commit": "cbbfee63341c37965ef8774fa6c7fc0b3a90e178",
+      "files": {
+        "services/release-controller/src/readback.mjs": "69923d18b8852632d1814ca60c43aa1e3f9dfd4ed0b8be4c786047fafbb0a37d",
+        "services/release-controller/src/controller.mjs": "9cea6e51b4976f516e46bf8f62a1be256b1d26a30363e652d0c2af7c41981f84",
+        "services/release-controller/src/identity.mjs": "0f304b7b0780861d81c04cf6e4cb7d437a4fb3be4f0fdf36d43794dc66e2ef8a",
+        "dist/hash.js": "530c692d028af7d947d04558c28f34f442fc0dd9d43a0105a714a505a25826c6",
+        "dist/release-v1-handoff.js": "02924450d773a4d3d3bfca007fc7fedc1967867bd53f594adb2da51c34ac3cfb",
+        "dist/release-v1-evidence.js": "3b1a1133a1ebed3dfc59cb8bda9118f908f9503e14f7359cc09db642d56d7c56"
+      }
+    }
+  },
+  "controller": {
+    "status": "AUTHORISED",
+    "recoveryState": "SCHEDULED",
+    "stage": "RECONCILE_SIGN",
+    "attempts": 35,
+    "failures": 32,
+    "auditEntries": 73,
+    "lastError": {
+      "reasonCode": "recovery_receipt_not_observed",
+      "stage": "RECONCILE_SIGN",
+      "at": "2026-12-30T04:18:30.364Z"
+    },
+    "nextWakeAt": "2026-12-30T05:18:30.364Z"
+  },
+  "result": "PENDING",
+  "terminalReleaseContractsVerified": false,
+  "finishedAt": "2026-12-30T04:23:33.583Z",
+  "inputCaptureSha256": "cb3f2490d993aaa0bd4fdf5ecb0cd0eb82eebb028ab977cd41a9330297250c6d",
+  "normalisation": "Only private local path prefixes were replaced. Signature, identity, audit and result evidence is unchanged; the original captured report digest is retained."
+}
