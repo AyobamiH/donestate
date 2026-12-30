@@ -82,17 +82,42 @@ async function branchHead(http, spec, branch, sha) {
 
 async function history(http, spec) {
   const deployments = [];
-  for (let page = 1; page <= 3; page += 1) {
-    const response = await http.api(`/${spec.name}/deployments?page=${page}&per_page=10`);
-    requireThat(Array.isArray(response.value) && response.value.length <= 10, 'INVALID_DEPLOYMENT_HISTORY');
-    deployments.push(...response.value);
+  const seen = new Set();
+  // Read the complete, stable inventory before admitting any build. The previous
+  // three-page limit stopped ordinary projects once they accumulated 31 entries.
+  const pageSize = 10;
+  const maxPages = 100;
+  let expectedPages, expectedCount;
+  for (let page = 1; page <= maxPages; page += 1) {
+    const response = await http.api(`/${spec.name}/deployments?page=${page}&per_page=${pageSize}`);
+    requireThat(Array.isArray(response.value) && response.value.length <= pageSize, 'INVALID_DEPLOYMENT_HISTORY');
     const info = response.envelope.result_info;
-    requireThat(info?.per_page == null || info.per_page === 10, 'UNEXPECTED_HISTORY_PAGE_SIZE');
-    if (Number.isSafeInteger(info?.total_pages)) {
-      if (page >= info.total_pages) return deployments;
-    } else if (Number.isSafeInteger(info?.total_count)) {
-      if (deployments.length >= info.total_count) return deployments;
-    } else if (response.value.length < 10) return deployments;
+    requireThat(info?.per_page == null || info.per_page === pageSize, 'UNEXPECTED_HISTORY_PAGE_SIZE');
+    requireThat(info?.page == null || info.page === page, 'UNEXPECTED_HISTORY_PAGE');
+    requireThat(info?.count == null || info.count === response.value.length, 'DEPLOYMENT_HISTORY_COUNT_MISMATCH');
+    const pages = Number.isSafeInteger(info?.total_pages) && info.total_pages >= 0 ? info.total_pages : undefined;
+    const count = Number.isSafeInteger(info?.total_count) && info.total_count >= 0 ? info.total_count : undefined;
+    if (page === 1) {
+      expectedPages = pages;
+      expectedCount = count;
+      requireThat((pages ?? 0) <= maxPages && (count ?? 0) <= maxPages * pageSize,
+        'DEPLOYMENT_HISTORY_LIMIT_RECONCILE_MANUALLY');
+    } else {
+      requireThat(expectedPages === pages && expectedCount === count, 'DEPLOYMENT_HISTORY_CHANGED');
+    }
+    for (const deployment of response.value) {
+      requireThat(typeof deployment?.id === 'string' && deployment.id.length > 0 && !seen.has(deployment.id),
+        'DUPLICATE_OR_INVALID_DEPLOYMENT_HISTORY_ID');
+      seen.add(deployment.id);
+      deployments.push(deployment);
+    }
+    const complete = expectedPages !== undefined ? page >= Math.max(expectedPages, 1)
+      : expectedCount !== undefined ? deployments.length >= expectedCount : response.value.length < pageSize;
+    if (complete) {
+      requireThat(expectedCount === undefined || deployments.length === expectedCount, 'DEPLOYMENT_HISTORY_COUNT_MISMATCH');
+      return deployments;
+    }
+    requireThat(response.value.length === pageSize, 'INCOMPLETE_DEPLOYMENT_HISTORY_PAGE');
   }
   throw new AdminError('DEPLOYMENT_HISTORY_LIMIT_RECONCILE_MANUALLY');
 }

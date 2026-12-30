@@ -1,5 +1,7 @@
 # Current status
 
+**29 December 2026 · first-use acceptance.** The public ChatGPT listing displays 0.3.6, Proof & State, four skills and a guided no-key first-PR prompt; npm registry reports CLI 0.2.0. GitHub independently reads [fixture PR #4](https://github.com/OneClickPostFactory/donestate-review-fixture/pull/4) as open and unmerged at `934c6dc1e602c7c233c719457999ed50b56b3bd5` with just `fixtures/invoice.json` total 50 → 55. The earlier customer acceptance reported no model calls, nine passing fixture tests and signed OpsTruth VERIFIED; the existing installation and historically keyed identity limit that acceptance. Fresh installation and a genuinely never-keyed customer remain outstanding. No paid execution is authorised.
+
 The publisher portal on 26 December shows [DoneState](https://chatgpt.com/plugins/plugin_asdk_app_6abf3b8d3cb08191b1b4e670a707e652) v0.3.3 published and listed publicly, four skills, 20 published tools, an authorised MCP server, a verified domain and no findings in the latest scan. The date of the last successful scheduled scan and first use from a new independent account remain unconfirmed.
 
 **26 December 2026 · CI-002.** The candidate requires A5 Pro Node 22, Node 24 and provider checks plus the app-pinned Cloudflare Pages build for all four Linux jobs. The reviewed scope is PR #201. Historical preview and rollout records below do not authorise changes. Retain the existing rules until the exact candidate passes. See [source policy](../governance/native-ci-provider-policy.json).

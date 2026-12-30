@@ -387,10 +387,10 @@
       "stream": "go-to-market",
       "status": "active",
       "owner": "Proof & State maintainers",
-      "lastUpdated": "2026-12-27",
-      "staleDate": "2027-01-02",
-      "nextAction": "Verify the destination organisation, transfer the existing App and confirm selected access, exact fixture diff and signed OpsTruth proof.",
-      "waitCondition": "Require verified organisation control, protected release checks and customer confirmation. Keep paid execution paused.",
+      "lastUpdated": "2026-12-29",
+      "staleDate": "2027-01-05",
+      "nextAction": "Correct conflicting first-use guidance on the owned website through its repository owner; prove a never-keyed customer with a fresh selected-only installation, real PR and independent VERIFIED result. Review current aggregate funnel and separate actual repeat use.",
+      "waitCondition": "No existing authorised never-keyed identity was available in the inspected signed-in accounts. Preserve existing credentials and installations. Paid execution remains paused. Website and directory release states must be observed independently.",
       "reentryCondition": "Review real observations as they arrive, within seven days of first entry. Preserve channel/cohort separation, consent, independent-verifier authority and existing permission boundaries. Post-Once publishing integration is a later reconciliation, not certified by this slice.",
       "dependencies": [
         "CUST-001",
@@ -411,7 +411,8 @@
         "E-162",
         "E-163",
         "E-164",
-        "E-165"
+        "E-165",
+        "E-166"
       ]
     },
     {
@@ -459,10 +460,10 @@
       "stream": "verification",
       "status": "active",
       "owner": "DoneState maintainers",
-      "lastUpdated": "2026-12-26",
-      "staleDate": "2027-01-02",
-      "nextAction": "Test a new authorised installation via the public directory and compare publisher metadata with the installable revision.",
-      "waitCondition": "The approved listing has four skills and 20 tools. Its 0.3.3 package is distinct from the local 0.3.0 ZIP. Do not upload an older package.",
+      "lastUpdated": "2026-12-29",
+      "staleDate": "2027-01-05",
+      "nextAction": "Retain public 0.3.6 readback and validate exact source archive. Exercise new authorised installation and verify separate Codex channel.",
+      "waitCondition": "Live ChatGPT directory 0.3.6 observed with four skills. A separate fresh installation from a never-keyed identity is outstanding; do not upload an older package.",
       "reentryCondition": "Repeat archive validation after any plugin edit and verify identity in the publisher console.",
       "dependencies": [
         "MKT-001",
@@ -473,7 +474,8 @@
         "E-126",
         "E-136",
         "E-154",
-        "E-157"
+        "E-157",
+        "E-166"
       ]
     },
     {
@@ -598,7 +600,7 @@
       "lastUpdated": "2026-10-09",
       "staleDate": "2026-12-01",
       "nextAction": "Retain passing OAuth and authorised owned-domain GA evidence; monitor the published controls and review first-cohort outcomes within seven days of entry.",
-      "waitCondition": "None for the owned-domain launch slice. Actual secure GitHub account choice submitted as OneClickPostFactory. Canonical HTTPS receipt at 2026-10-09T22:25:29.744Z\u201322:25:33.617Z passes discovery, callback state/issuer, code exchange, authenticated read-only MCP, refresh and refreshed MCP. Own new grant revocation is confirmed and revoked access denied. Credential absent; zero model starts, credential setups or repository mutations. Client-ID SHA256 22ee9a4bcc2d7e5f5e145c2bbb4b457706fa81fb82d2499d870cfe724a037902. Fresh client consent does not establish first-ever identity history. Non-secret client registration metadata remains under the provider public API limit. E-117 records the actual healthy 19:00:45Z scheduled sweep on Worker 3c9564a7-3800-4727-b791-b5b88c354183, unchanged deployment f609425c-8f23-48c1-a0b7-d3793da78fe3, zero unresolved failures and both owned tails removed. Latest successful hosted deployment remains workflow 37973107201/source 3d56bb97c2f8bcc2d3a7e263f10b416c00eb8f7a; subsequent main 4f3dd65bbb77bd548fde7aa17bea39b4812457e5 is evidence-only with successful CI 37977860318.",
+      "waitCondition": "None for the owned-domain launch slice. Actual secure GitHub account choice submitted as OneClickPostFactory. Canonical HTTPS receipt at 2026-10-09T22:25:29.744Z–22:25:33.617Z passes discovery, callback state/issuer, code exchange, authenticated read-only MCP, refresh and refreshed MCP. Own new grant revocation is confirmed and revoked access denied. Credential absent; zero model starts, credential setups or repository mutations. Client-ID SHA256 22ee9a4bcc2d7e5f5e145c2bbb4b457706fa81fb82d2499d870cfe724a037902. Fresh client consent does not establish first-ever identity history. Non-secret client registration metadata remains under the provider public API limit. E-117 records the actual healthy 19:00:45Z scheduled sweep on Worker 3c9564a7-3800-4727-b791-b5b88c354183, unchanged deployment f609425c-8f23-48c1-a0b7-d3793da78fe3, zero unresolved failures and both owned tails removed. Latest successful hosted deployment remains workflow 37973107201/source 3d56bb97c2f8bcc2d3a7e263f10b416c00eb8f7a; subsequent main 4f3dd65bbb77bd548fde7aa17bea39b4812457e5 is evidence-only with successful CI 37977860318.",
       "reentryCondition": "Re-open for a real OAuth, deletion, authority, verifier or production-health regression. Future channel releases keep their own work items and provider evidence; do not replay completed acceptance effects.",
       "dependencies": [
         "VERIFY-004",
@@ -966,7 +968,7 @@
       "lastUpdated": "2026-10-09",
       "staleDate": "2026-12-01",
       "nextAction": "Retain passing OAuth and authorised owned-domain GA evidence; monitor the published controls and review first-cohort outcomes within seven days of entry.",
-      "waitCondition": "None for the owned-domain launch slice. Actual secure GitHub account choice submitted as OneClickPostFactory. Canonical HTTPS receipt at 2026-10-09T22:25:29.744Z\u201322:25:33.617Z passes discovery, callback state/issuer, code exchange, authenticated read-only MCP, refresh and refreshed MCP. Own new grant revocation is confirmed and revoked access denied. Credential absent; zero model starts, credential setups or repository mutations. Client-ID SHA256 22ee9a4bcc2d7e5f5e145c2bbb4b457706fa81fb82d2499d870cfe724a037902. Fresh client consent does not establish first-ever identity history. Non-secret client registration metadata remains under the provider public API limit. E-117 records the actual healthy 19:00:45Z scheduled sweep on Worker 3c9564a7-3800-4727-b791-b5b88c354183, unchanged deployment f609425c-8f23-48c1-a0b7-d3793da78fe3, zero unresolved failures and both owned tails removed. Latest successful hosted deployment remains workflow 37973107201/source 3d56bb97c2f8bcc2d3a7e263f10b416c00eb8f7a; subsequent main 4f3dd65bbb77bd548fde7aa17bea39b4812457e5 is evidence-only with successful CI 37977860318.",
+      "waitCondition": "None for the owned-domain launch slice. Actual secure GitHub account choice submitted as OneClickPostFactory. Canonical HTTPS receipt at 2026-10-09T22:25:29.744Z–22:25:33.617Z passes discovery, callback state/issuer, code exchange, authenticated read-only MCP, refresh and refreshed MCP. Own new grant revocation is confirmed and revoked access denied. Credential absent; zero model starts, credential setups or repository mutations. Client-ID SHA256 22ee9a4bcc2d7e5f5e145c2bbb4b457706fa81fb82d2499d870cfe724a037902. Fresh client consent does not establish first-ever identity history. Non-secret client registration metadata remains under the provider public API limit. E-117 records the actual healthy 19:00:45Z scheduled sweep on Worker 3c9564a7-3800-4727-b791-b5b88c354183, unchanged deployment f609425c-8f23-48c1-a0b7-d3793da78fe3, zero unresolved failures and both owned tails removed. Latest successful hosted deployment remains workflow 37973107201/source 3d56bb97c2f8bcc2d3a7e263f10b416c00eb8f7a; subsequent main 4f3dd65bbb77bd548fde7aa17bea39b4812457e5 is evidence-only with successful CI 37977860318.",
       "reentryCondition": "Re-open for a real OAuth, deletion, authority, verifier or production-health regression. Future channel releases keep their own work items and provider evidence; do not replay completed acceptance effects.",
       "dependencies": [
         "CUST-001",
@@ -987,10 +989,10 @@
       "stream": "governance",
       "status": "active",
       "owner": "Repository owner AyobamiH",
-      "lastUpdated": "2026-12-26",
-      "staleDate": "2027-01-02",
-      "nextAction": "Confirm three A5 suites and four native jobs for the same head. Compare live rules with the baseline before changing required checks. Recheck protected governance after integration.",
-      "waitCondition": "GitHub refused Actions run 51871208346 for billing. Fleet commit statuses alone lack provider pinning and PR impact coverage. No waiver or bypass.",
+      "lastUpdated": "2026-12-29",
+      "staleDate": "2027-01-05",
+      "nextAction": "Complete exact-head A5 and app-pinned Pages checks; the controller must reconcile the full stable deployment inventory before one quota-enforced static retry. Recheck protected governance after integration.",
+      "waitCondition": "The prior main provider suite failed during Vitest startup because the optional Linux workerd binary was missing despite the lockfile entry. A Pages retry refused before mutation when 63 deployments exceeded the former 30-entry history limit. No waiver or bypass.",
       "reentryCondition": "Resume on a failed build, stale branch, changed provider rules, quota refusal or unresolved reviewer finding; never manufacture a pass.",
       "dependencies": [
         "GOV-003"
@@ -1000,7 +1002,8 @@
         "E-151",
         "E-152",
         "E-153",
-        "E-156"
+        "E-156",
+        "E-167"
       ]
     }
   ],
@@ -1983,7 +1986,7 @@
       "accountability": {
         "owner": "DoneState maintainers",
         "status": "active",
-        "nextAction": "Use the Cloudflare-backed test apparatus for one real local publication \u2192 v2 handoff \u2192 OpsTruth verification loop, then reconcile the final public documentation state.",
+        "nextAction": "Use the Cloudflare-backed test apparatus for one real local publication → v2 handoff → OpsTruth verification loop, then reconcile the final public documentation state.",
         "waitCondition": "The npm publication itself is complete. Remaining work is external product acceptance and public documentation closure, not package publication.",
         "staleDate": "2026-10-10"
       },
@@ -2119,7 +2122,7 @@
       "accountability": {
         "owner": "DoneState maintainers and publisher owner",
         "status": "blocked",
-        "nextAction": "Keep controlled owned-domain access live. Reconnect the disposable customer execution credential through the secure form, then prove one fresh sign up \u2192 connect \u2192 select repo \u2192 create objective \u2192 execute \u2192 unmerged PR \u2192 OpsTruth VERIFIED \u2192 inspect account \u2192 delete account journey with evidence at every step. Complete the remaining LEGAL-001 publisher requirements before unrestricted self-serve GA. Continue external distribution channels independently.",
+        "nextAction": "Keep controlled owned-domain access live. Reconnect the disposable customer execution credential through the secure form, then prove one fresh sign up → connect → select repo → create objective → execute → unmerged PR → OpsTruth VERIFIED → inspect account → delete account journey with evidence at every step. Complete the remaining LEGAL-001 publisher requirements before unrestricted self-serve GA. Continue external distribution channels independently.",
         "waitCondition": "Customer execution credential must be reconnected securely. LEGAL-001 remains blocked on its existing publisher requirements.",
         "staleDate": "2026-10-09"
       },
@@ -2693,7 +2696,7 @@
       "date": "2026-10-09",
       "identity": "Fresh customer OAuth passes and authorised owned-domain GA decision recorded",
       "situation": "The user requested a renewed approval prompt after expired secure requests. A new short-lived client session reached GitHub; the secure chooser submitted the customer account and the actual canonical callback completed. Earlier failed and interrupted attempts remain historical.",
-      "verification": "Actual secure GitHub account choice submitted as OneClickPostFactory. Canonical HTTPS receipt at 2026-10-09T22:25:29.744Z\u201322:25:33.617Z passes discovery, callback state/issuer, code exchange, authenticated read-only MCP, refresh and refreshed MCP. Own new grant revocation is confirmed and revoked access denied. Credential absent; zero model starts, credential setups or repository mutations. Client-ID SHA256 22ee9a4bcc2d7e5f5e145c2bbb4b457706fa81fb82d2499d870cfe724a037902. Fresh client consent does not establish first-ever identity history. Non-secret client registration metadata remains under the provider public API limit. Receipt: evidence/ga-20261009/https-oauth-passed.json. E-117 records the actual healthy 19:00:45Z scheduled sweep on Worker 3c9564a7-3800-4727-b791-b5b88c354183, unchanged deployment f609425c-8f23-48c1-a0b7-d3793da78fe3, zero unresolved failures and both owned tails removed. Latest successful hosted deployment remains workflow 37973107201/source 3d56bb97c2f8bcc2d3a7e263f10b416c00eb8f7a; subsequent main 4f3dd65bbb77bd548fde7aa17bea39b4812457e5 is evidence-only with successful CI 37977860318. E-109 preserves selected-App execution, pinned OpsTruth VERIFIED, scoped indexed deletion and temporary Write removal. E-103/E-105 preserve live policy wording; support-drill.json preserves procedural support evidence.",
+      "verification": "Actual secure GitHub account choice submitted as OneClickPostFactory. Canonical HTTPS receipt at 2026-10-09T22:25:29.744Z–22:25:33.617Z passes discovery, callback state/issuer, code exchange, authenticated read-only MCP, refresh and refreshed MCP. Own new grant revocation is confirmed and revoked access denied. Credential absent; zero model starts, credential setups or repository mutations. Client-ID SHA256 22ee9a4bcc2d7e5f5e145c2bbb4b457706fa81fb82d2499d870cfe724a037902. Fresh client consent does not establish first-ever identity history. Non-secret client registration metadata remains under the provider public API limit. Receipt: evidence/ga-20261009/https-oauth-passed.json. E-117 records the actual healthy 19:00:45Z scheduled sweep on Worker 3c9564a7-3800-4727-b791-b5b88c354183, unchanged deployment f609425c-8f23-48c1-a0b7-d3793da78fe3, zero unresolved failures and both owned tails removed. Latest successful hosted deployment remains workflow 37973107201/source 3d56bb97c2f8bcc2d3a7e263f10b416c00eb8f7a; subsequent main 4f3dd65bbb77bd548fde7aa17bea39b4812457e5 is evidence-only with successful CI 37977860318. E-109 preserves selected-App execution, pinned OpsTruth VERIFIED, scoped indexed deletion and temporary Write removal. E-103/E-105 preserve live policy wording; support-drill.json preserves procedural support evidence.",
       "accountability": {
         "owner": "Publisher owner",
         "status": "complete",
@@ -3483,6 +3486,40 @@
         "waitCondition": "Require verified organisation control, protected release checks and customer confirmation. Keep paid execution paused.",
         "staleDate": "2027-01-02"
       }
+    },
+    {
+      "id": "E-166",
+      "date": "2026-12-29",
+      "identity": "Published no-key first-PR entry and conflicting public website guidance",
+      "situation": "The published ChatGPT listing offers a bounded free JSON correction, but the public website quickstart instructs all hosted customers to connect a funded model key. Historical account and existing installation acceptance cannot prove a never-keyed new customer.",
+      "verification": "GitHub main cbbfee63341c37965ef8774fa6c7fc0b3a90e178. Live directory v0.3.6, Proof & State, four skills, guided first PR prompt and public legal URLs. npm view donestate version returned 0.2.0. GitHub App public page github.com/apps/donestate names ProofAndState; current installation entry loads. GitHub PR OneClickPostFactory/donestate-review-fixture#4 open/unmerged, bot author, head 934c6dc1e602c7c233c719457999ed50b56b3bd5 and base ab56672b2f009f152d3dc0c0464add7e9e2f0e8c, only fixtures/invoice.json total 50 to 55. Prior acceptance reported 9/9 tests and signed OpsTruth VERIFIED with model usage none. The website get-started page still says hosted execution uses a funded OpenAI key. Source-only docs correction; no deployment or new customer outcome claimed.",
+      "content": "Separate no-key first-use and funded model-backed paths, explicit preview/approval, retry and returning-user guidance; retain exact historical evidence and independent verifier boundary.",
+      "measurement": "One fresh directory readback, one npm registry readback, one independent GitHub PR/diff readback, one live website discrepancy. No new objective, model charge, installation mutation or subscription.",
+      "outcome": "Existing controlled customer PR is preserved. Current source documentation aligned in candidate. Website release and never-keyed first-time outcome remain unverified.",
+      "accountability": {
+        "owner": "Proof & State maintainers",
+        "status": "active",
+        "nextAction": "Integrate checked docs; coordinate owned website entry correction; observe an authorised fresh customer completing the supported journey and a repeat result.",
+        "waitCondition": "Require protected checks, authorised never-keyed identity, selected-only installation and independently verified result. Preserve paid-execution pause.",
+        "staleDate": "2027-01-05"
+      }
+    },
+    {
+      "id": "E-167",
+      "date": "2026-12-29",
+      "identity": "Protected Pages history admission and native Worker baseline",
+      "situation": "The Pages controller stopped after three ten-entry pages; the provider reported 63 deployments across seven pages. The exact candidate was skipped by disabled automatic builds. Prior main provider CI failed because a Linux workerd optional binary was unavailable after npm ci.",
+      "verification": "A5 exact cbbfee63341c37965ef8774fa6c7fc0b3a90e178 baseline: 23 no-key/OAuth/installation/verifier and 42 coordinator/publication/executor/vault/contract tests passed. Cloudflare readback: Worker version 70566d21-f342-4e42-9d5f-7c96ce54648c at 100% traffic with cbbfee63341c37965ef8774fa6c7fc0b3a90e178 release message. Candidate Pages controller fixture: 42 tests passed, including seven-page inventory, active older build, duplicate IDs and count change; no live retry yet.",
+      "accountability": {
+        "owner": "Repository owner AyobamiH",
+        "status": "active",
+        "nextAction": "Integrate the tested controller correction and admit one exact static Pages retry; obtain all required statuses.",
+        "waitCondition": "Protected CI and full stable inventory required. No source integration, new deployment or independent customer acceptance claimed.",
+        "staleDate": "2027-01-05"
+      },
+      "outcome": "Candidate replaces a prematurely bounded history scan with a complete bounded scan and consistency rules; all existing mutation, quota and source admission checks remain.",
+      "content": "Durable acceptance depends on a protected delivery gate that continues to work as provider history accumulates.",
+      "measurement": "65 existing Worker tests and 42 Pages controller fixture tests; no new provider mutation or model usage from these tests."
     },
     {
       "id": "E-168",

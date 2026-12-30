@@ -1,17 +1,21 @@
 # Hosted service and ChatGPT plugin
 
-DoneState 0.2 introduces a hosted MCP execution plane and a ChatGPT plugin package. The supported public-repository path is deployed as the live hosted service and has recorded production evidence. Version 0.3.0 is submitted and in OpenAI Review as of 8 September 2026; the historical 0.2.0 disposition is unknown; separately gated capabilities and unresolved verification states are stated below.
+DoneState 0.2 introduces a hosted MCP execution plane and a ChatGPT plugin package. The supported public-repository path is deployed as the live hosted service and has recorded production evidence. The 8 September 2026 review of version 0.3.0 is historical. The public ChatGPT listing showed version 0.3.6 and Proof & State publisher on 29 December 2026; separately gated capabilities and unresolved verification states are stated below.
 
 Canonical hosted endpoint: `https://donestate.proofandstate.com/mcp`
 
 The original `https://donestate-mcp.woeinvests.workers.dev/mcp` endpoint remains enabled temporarily because OpenAI directory version 0.2.0 was submitted against that immutable review transport. New configuration and documentation use the Proof & State hostname.
 
-The Worker and Container application are deployed. Public reachability, OAuth protection, authenticated GitHub OAuth, user-funded OpenAI credential setup, an end-to-end pull-request objective, and the historical independent OpsTruth v2 round trip have been verified. The private GitHub App is installed on only `AyobamiH/donestate`. Its fresh PR-only canary PR was later owner-merged, but the canary run remains `AWAITING_VERIFICATION` because no fresh signed terminal verifier decision is publicly evidenced. OpenAI directory version 0.3.0 is in `Review` as observed on 8 September 2026; this does not establish the historical 0.2.0 disposition.
+Historical hosted acceptance: the Worker and Container application were deployed. Public reachability, OAuth protection, authenticated GitHub OAuth, user-funded OpenAI credential setup, an end-to-end pull-request objective, and the historical independent OpsTruth v2 round trip have been verified. The private GitHub App is installed on only `AyobamiH/donestate`. Its fresh PR-only canary PR was later owner-merged, but the canary run remains `AWAITING_VERIFICATION` because no fresh signed terminal verifier decision is publicly evidenced. OpenAI directory version 0.3.0 is in `Review` as observed on 8 September 2026; this does not establish the historical 0.2.0 disposition.
 
-## What the hosted slice does
+## Guided first PR without a model key
+
+Start with the [public ChatGPT listing](https://chatgpt.com/plugins/plugin_asdk_app_6abf3b8d3cb08191b1b4e670a707e652). A profile-only OAuth connection and a selected installation on one owned public personal repository admit the bounded deterministic JSON correction. Discovery is read-only; preview pins the exact base and expected scalar, and separate approval starts the run. No model call or repository scripts are used. The PR stays unmerged and OpsTruth supplies independent proof. See [current customer path](STANDALONE-MCP.md#current-customer-path-guided-no-key-first-pr). Broader model-backed coding uses the steps below and the customer's funded API account; no key is required for the guided deterministic path.
+
+## What the model-backed hosted slice does
 
 1. ChatGPT turns a prose outcome into one objective and grouped authority envelope.
-2. GitHub OAuth identifies the operator and grants access to public repositories.
+2. GitHub OAuth identifies the operator; selected-repository access is a separate GitHub App permission for the guided first-PR path.
 3. A Durable Object owns one run, its state transitions, encrypted run credential, action intents, settlements and hash-chained events.
 4. The user connects their own OpenAI API key through a single-use HTTPS setup page. The key is encrypted in a per-user Durable Object and never enters ChatGPT tool arguments.
 5. A Cloudflare Sandbox clones the pinned public base commit without a GitHub credential and runs a pinned Codex CLI without interactive approval using that user's key.
@@ -121,7 +125,7 @@ The following gates were used to prepare the directory submission and remain pub
 
 ## Owner-activated, independent verification pending
 
-The private GitHub App `donestate-maintenance-ayobamih` is configured and installed with Only select repositories on only `AyobamiH/donestate`. Installation `157513439` supplies short-lived App tokens for the PR-only maintenance path. Automatic repair and scheduling are enabled with required checks `core (22)`, `core (24)`, and `hosted-plugin`.
+The historical maintenance registration used the slug `donestate-maintenance-ayobamih`. GitHub App ID 4761698 now has the public customer-facing name DoneState, published by ProofAndState at https://github.com/apps/donestate (observed 29 December 2026). The live current-registration lookup resolves the installation URL; the legacy stored status slug is not an installation link. The original maintenance acceptance used Only select repositories on `AyobamiH/donestate`. Installation `157513439` supplies short-lived App tokens for the PR-only maintenance path. Automatic repair and scheduling are enabled with required checks `core (22)`, `core (24)`, and `hosted-plugin`.
 
 Maintenance branch retirement is deliberately narrower than maintenance publication. DoneState may retire only its own exact `donestate/<run-id>` branch after the corresponding maintenance run is independently `VERIFIED`, the exact pull request is closed as merged, and repository, base ref, branch, head SHA and pull-request number all still match the sealed run. Closed-unmerged, failed, uncertain, historical and foreign branches are preserved. The signed pull-request webhook attempts retirement immediately, while the hourly sweep reconciles verified merged branches if event ordering or an already-deleted ref prevented the immediate path. Branch-retirement failure never changes the verifier decision or grants merge authority.
 
