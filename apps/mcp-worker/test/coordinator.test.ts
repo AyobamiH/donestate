@@ -1,6 +1,7 @@
-import { env, runInDurableObject } from "cloudflare:test";
-import { describe, expect, it } from "vitest";
-import { canonicalJson } from "../src/canonical";
+import { deleteIndexedAccountData } from "../src/account-data";
+import { env, runInDurableObject, runDurableObjectAlarm, evictDurableObject } from "cloudflare:test";
+import { describe, expect, it, vi } from "vitest";
+import { canonicalJson, digest } from "../src/canonical";
 import type { RunCoordinator } from "../src/coordinator";
 import { verifierFingerprint } from "../src/crypto";
 import { VERIFICATION_CONTRACT_VERSION, type HostedObjective, type PublicRunRecord, type VerificationAttestationV1, type VerificationAttestationV2 } from "../src/types";
@@ -316,29 +317,7 @@ describe("RunCoordinator", () => {
       const internal = instance as unknown as {
         startImplementationAction(intent: Record<string, unknown>, draft: Record<string, unknown>): Promise<{ status: string; checkpoint: Record<string, unknown> }>;
       };
-      const draft = {
-        schema: "donestate.execution-checkpoint.v1",
-        runId,
-        sandboxId: `run-${runId}-clone-1`,
-        objectiveDigest: "1".repeat(64),
-        commandDigest: "2".repeat(64),
-        launchCommandDigest: "3".repeat(64),
-        wrapperDigest: "4".repeat(64),
-        receiptSchema: "donestate.implementation-receipt.v1",
-        receiptPath: `/workspace/.donestate-control/implementation-${runId}.receipt`,
-        receiptScriptPath: `/workspace/.donestate-control/implementation-${runId}.sh`,
-        receiptLogPath: `/workspace/.donestate-control/implementation-${runId}.log`,
-        receiptNonceDigest: "5".repeat(64),
-        implementationTimeoutMs: 60_000,
-        startedAtMs: 1_000,
-        deadlineMs: 76_000,
-        repositoryGovernanceRequired: true,
-        implementationPhase: "pending",
-        launchAcknowledged: null,
-        launchError: null,
-        lastControlError: null,
-        receiptPollAttempt: 0,
-      };
+      const draft = await pendingCheckpoint(runId, 1_000);
       const started = await internal.startImplementationAction({ idempotencyKey: `${runId}:implement:v1`, commandDigest: "2".repeat(64) }, draft);
       expect(started.status).toBe("started");
       const action = state.storage.sql.exec<{ state: string; intent_digest: string }>("SELECT state, intent_digest FROM actions WHERE id = 'implement'").one();
@@ -366,3 +345,308 @@ describe("RunCoordinator", () => {
   });
 
 });
+
+
+async function pendingCheckpoint(runId: string, startedAtMs: number, input = objective(runId)) {
+  return {
+    schema: "donestate.execution-checkpoint.v1",
+    runId,
+    sandboxId: `run-${runId}-clone-1`,
+    objectiveDigest: await digest(input),
+    commandDigest: "2".repeat(64),
+    launchCommandDigest: "3".repeat(64),
+    wrapperDigest: "4".repeat(64),
+    receiptSchema: "donestate.implementation-receipt.v1",
+    receiptPath: `/workspace/.donestate-control/implementation-${runId}.receipt`,
+    receiptScriptPath: `/workspace/.donestate-control/implementation-${runId}.sh`,
+    receiptLogPath: `/workspace/.donestate-control/implementation-${runId}.log`,
+    receiptNonceDigest: "5".repeat(64),
+    implementationTimeoutMs: 60_000,
+    startedAtMs,
+    deadlineMs: startedAtMs + 75_000,
+    repositoryGovernanceRequired: true,
+    implementationPhase: "pending",
+    launchAcknowledged: null,
+    launchError: null,
+    lastControlError: null,
+    receiptPollAttempt: 0,
+  };
+}
+
+for (const expired of [false, true]) {
+  it(`holds unresolved implementation when admission fails, receipt expired=${expired}`, async () => {
+    const runId = crypto.randomUUID();
+    const stub = env.RUN_COORDINATOR.getByName(runId);
+    await stub.create(objective(runId), "fixture-only-token");
+    await runInDurableObject(stub, async (instance: RunCoordinator, state) => {
+      const internal = instance as unknown as {
+        transition(toState: string, eventType: string): Promise<void>;
+        startImplementationAction(intent: Record<string, unknown>, draft: Record<string, unknown>): Promise<unknown>;
+        insertEvent(event: unknown): void;
+      };
+      await internal.transition("EXECUTING", "fixture_admission");
+      const draft = await pendingCheckpoint(runId, Date.now() - (expired ? 90_000 : 1_000));
+      await internal.startImplementationAction({ idempotencyKey: runId + ":implement:v1", commandDigest: draft.commandDigest }, draft);
+      const before = await instance.get("operator");
+      const checkpoint = () => state.storage.sql.exec("SELECT execution_checkpoint_json FROM run").one().execution_checkpoint_json;
+      const original = checkpoint();
+      expect(original).toBeTruthy();
+      if (expired) {
+        const insert = internal.insertEvent;
+        internal.insertEvent = () => { throw new Error("event write interrupted"); };
+        try {
+          await expect(instance.alarm()).rejects.toThrow("event write interrupted");
+        } finally {
+          internal.insertEvent = insert;
+        }
+        expect(await instance.get("operator")).toEqual(before);
+        expect(checkpoint()).toEqual(original);
+      }
+      await instance.alarm();
+      const after = await instance.get("operator");
+      expect(after.state).toBe("AMBIGUOUS_EFFECT");
+      expect(after.actions).toHaveLength(1);
+      expect(after.actions[0]).toMatchObject({
+        state: "AMBIGUOUS", intentDigest: before.actions[0]?.intentDigest, idempotencyKey: before.actions[0]?.idempotencyKey,
+      });
+      expect(after.events.at(-1)?.previousDigest).toBe(before.events.at(-1)?.digest);
+      expect(after.events.at(-1)?.toState).toBe(after.state);
+      // Test bindings have no Sandbox. A failed destroy must preserve the checkpoint.
+      expect(checkpoint()).toEqual(original);
+      await expect(instance.handoff("operator")).rejects.toThrow();
+      await instance.alarm();
+      expect(await instance.get("operator")).toEqual(after);
+    });
+  });
+}
+
+const { stop } = vi.hoisted(() => ({ stop: vi.fn() }));
+vi.mock("../src/sandbox-cleanup", async (original) => {
+  const actual = await original<typeof import("../src/sandbox-cleanup")>();
+  return { ...actual, cleanupTarget: (_env: unknown, id: string) => ({ stopAndConfirm: () => stop(id) }) };
+});
+const variants = [
+  "timeout",
+  "immediate",
+  "retry",
+  "lost-ack",
+  "cancel",
+  "exhausted",
+  "event-fault",
+  "during-purge",
+  "other-lease",
+  "deletion",
+  "stale-owner",
+  "wrong-sandbox",
+  "different-clone",
+  "duplicate",
+  "post-commit-crash",
+  "owner-retry",
+  "release-fault",
+] as const;
+for (const [i, kind] of variants.entries())
+  it(
+    "checkpoint sandbox cleanup " + kind,
+    async () => {
+      const login = "vae-cleanup-" + i,
+        id = "ae400000-0000-4000-8000-" + String(i + 1).padStart(12, "0");
+      const o = objective(id);
+      o.requestedBy = login;
+      const stub = env.RUN_COORDINATOR.getByName(id),
+        vault = env.CREDENTIAL_VAULT.getByName(login);
+      const registry = env.MAINTENANCE_REGISTRY.getByName("global");
+      await stub.create(o, "fixture-only-token");
+      await registry.recordRun(login, id, o.repository, "operator");
+      if (kind === "cancel") await vault.reserveRun(login, id, 60000);
+      if (kind === "other-lease") await vault.reserveRun(login, "other", 60000);
+      let local: RunCoordinator;
+      let attempts = 0,
+        stopped = false,
+        refused = false;
+      stop.mockReset();
+      stop.mockImplementation(async (target: string) => {
+        expect(target).toBe("run-" + id + "-clone-1");
+        attempts++;
+        if (kind === "timeout" && attempts === 1) return new Promise<boolean>(() => {});
+        if (kind === "during-purge") {
+          const other = local;
+          try {
+            await other.purge(login);
+          } catch {
+            refused = true;
+          }
+        }
+        if (
+          kind === "exhausted" ||
+          (kind === "owner-retry" && attempts <= 4) ||
+          (["retry", "cancel", "deletion", "duplicate", "other-lease"].includes(kind) && attempts === 1)
+        )
+          throw Error("opaque-fixture-transport-error");
+        if (kind === "lost-ack" && attempts === 1) {
+          stopped = true;
+          return false;
+        }
+        stopped = true;
+        return true;
+      });
+      const snapshot = () =>
+        runInDurableObject(stub, async (_, state) => {
+          const sql = state.storage.sql;
+          const checkpoint = sql.exec("SELECT execution_checkpoint_json FROM run").one().execution_checkpoint_json;
+          const debt = sql.exec("SELECT attempts,stopped,exhausted FROM sandbox_cleanup").toArray()[0];
+          return {
+            checkpoint: Boolean(checkpoint),
+            debt: debt ?? null,
+            armed: (await state.storage.getAlarm()) !== null,
+          };
+        });
+      await runInDurableObject(stub, async (instance: RunCoordinator, state) => {
+        local = instance;
+        const x = instance as unknown as {
+          transition(state: string, event: string): Promise<void>;
+          startAction(id: string, authority: string, intent: Record<string, unknown>): Promise<unknown>;
+          settleAction(id: string, settlement: Record<string, unknown>): void;
+          startImplementationAction(intent: Record<string, unknown>, draft: Record<string, unknown>): Promise<unknown>;
+          executionCheckpoint(strict: boolean): Record<string, unknown>;
+          cleanup: import("../src/sandbox-cleanup").SandboxCleanup;
+          insertEvent: () => void;
+          drainCleanup: () => void;
+        };
+        await x.transition("EXECUTING", "fixture_start");
+        const draft = await pendingCheckpoint(id, Date.now() - 90_000, o);
+        await x.startImplementationAction(
+          { idempotencyKey: id + ":implement:v1", commandDigest: draft.commandDigest },
+          draft,
+        );
+        if (kind === "different-clone") {
+          await x.startAction("clone", "local_read", { idempotencyKey: id + ":clone:v1" });
+          x.settleAction("clone", {
+            state: "SUCCEEDED",
+            result: { success: true, sandboxId: "run-" + id + "-clone-2" },
+          });
+        }
+        if (kind === "wrong-sandbox") {
+          const cp = x.executionCheckpoint(true);
+          cp.sandboxId = "run-" + id + "-clone-9";
+          state.storage.sql.exec("UPDATE run SET execution_checkpoint_json=?", JSON.stringify(cp));
+        }
+        if (kind === "release-fault") {
+          const drain = x.cleanup.drain.bind(x.cleanup);
+          x.cleanup.drain = (c, t) =>
+            drain(c, t, async () => {
+              throw Error("release interrupted");
+            });
+        }
+        if (kind === "event-fault" || kind === "post-commit-crash") {
+          const name = kind === "event-fault" ? "insertEvent" : "drainCleanup",
+            old = x[name];
+          x[name] = () => {
+            throw Error("fixture interruption");
+          };
+          await expect(instance.alarm()).rejects.toThrow("fixture interruption");
+          x[name] = old;
+          const after = await instance.get(login);
+          expect(after.state).toBe(kind === "event-fault" ? "EXECUTING" : "AMBIGUOUS_EFFECT");
+          expect(after.actions[0]?.state).toBe(kind === "event-fault" ? "RUNNING" : "AMBIGUOUS");
+          expect(await state.storage.getAlarm()).not.toBeNull();
+          return;
+        }
+        if (kind === "stale-owner") await expect(instance.cancel("wrong-owner")).rejects.toThrow();
+        if (kind === "cancel") await instance.cancel(login);
+        else await instance.alarm();
+      });
+      const first = await snapshot();
+      if (kind === "cancel") expect((await vault.status(login)).activeRunId).toBe(id);
+      if (kind === "event-fault") expect(first.debt).toBeNull();
+      if (kind === "wrong-sandbox" || kind === "different-clone") expect(stop).not.toHaveBeenCalled();
+      if (kind === "timeout" || kind === "retry" || kind === "lost-ack")
+        expect(first).toMatchObject({ armed: true, checkpoint: true, debt: { attempts: 1, stopped: 0 } });
+      if (kind === "deletion") {
+        await expect(deleteIndexedAccountData(env, login)).rejects.toThrow();
+        expect(await registry.listRuns(login)).toHaveLength(1);
+        expect((await snapshot()).debt).not.toBeNull();
+        refused = true;
+      }
+      if (kind === "during-purge") expect(refused).toBe(true);
+      if (kind === "duplicate") {
+        await runInDurableObject(stub, async (instance: RunCoordinator) => instance.alarm());
+        expect(attempts).toBe(1);
+      }
+      if (first.armed) {
+        expect(first.checkpoint).toBe(true);
+        if (kind !== "event-fault") expect(first.debt).not.toBeNull();
+        await evictDurableObject(stub);
+        for (let n = 0; n < 5 && (await snapshot()).armed; n++) {
+          // Advance just the retry deadline. The real test alarm consumes its scheduled wakeup.
+          await runInDurableObject(stub, async (_, state) => {
+            state.storage.sql.exec("UPDATE sandbox_cleanup SET due=0");
+          });
+          expect(await runDurableObjectAlarm(stub)).toBe(true);
+        }
+      }
+      if (kind === "release-fault") {
+        expect(first.debt?.stopped).toBe(1);
+        expect(first.armed).toBe(true);
+      }
+      if (kind === "owner-retry") {
+        expect((await snapshot()).debt?.exhausted).toBe(1);
+        await runInDurableObject(stub, async (instance: RunCoordinator, state) => {
+          await expect(instance.purge(login)).rejects.toThrow("cleanup is unconfirmed");
+          state.storage.sql.exec("UPDATE sandbox_cleanup SET due=0");
+          await expect(instance.purge("foreign-owner")).rejects.toThrow();
+        });
+        expect(attempts).toBe(4);
+        await deleteIndexedAccountData(env, login);
+        expect(await stub.accountDeletionState(login)).toBeNull();
+        expect(attempts).toBe(5);
+        expect(stopped).toBe(true);
+        return;
+      }
+      const last = await snapshot(),
+        after: PublicRunRecord = await stub.get(login);
+      expect(last.armed).toBe(false);
+      expect(after.state).toBe(kind === "cancel" ? "CANCELLED" : "AMBIGUOUS_EFFECT");
+      expect(after.actions).toHaveLength(kind === "different-clone" ? 2 : 1);
+      expect(after.actions.find((a) => a.id === "implement")?.state).toBe("AMBIGUOUS");
+      expect(after.events.at(-1)?.toState).toBe(after.state);
+      let prev: string | null = null;
+      for (const e of after.events) {
+        const { digest: hash, ...body } = e;
+        expect(e.previousDigest).toBe(prev);
+        expect(await digest(body)).toBe(hash);
+        prev = hash;
+      }
+      expect(JSON.stringify(after)).not.toContain("opaque-fixture");
+      await runInDurableObject(stub, async (instance: RunCoordinator) => {
+        await expect(instance.handoff(login)).rejects.toThrow("not awaiting independent verification");
+      });
+      if (kind === "exhausted" || kind === "wrong-sandbox" || kind === "different-clone") {
+        expect(last.checkpoint).toBe(true);
+        expect(attempts).toBe(kind === "exhausted" ? 4 : 0);
+        if (kind === "exhausted") expect(last.debt?.exhausted).toBe(1);
+        await runInDurableObject(stub, async (instance: RunCoordinator) => {
+          await expect(instance.purge(login)).rejects.toThrow("cleanup is unconfirmed");
+        });
+        refused = true;
+      } else {
+        expect(last.checkpoint).toBe(false);
+        expect(last.debt).toBeNull();
+        expect(stopped).toBe(true);
+        expect(attempts).toBe(
+          ["timeout", "retry", "cancel", "deletion", "lost-ack", "duplicate", "other-lease"].includes(kind) ? 2 : 1,
+        );
+      }
+      const count = attempts;
+      await runInDurableObject(stub, async (instance: RunCoordinator) => instance.alarm());
+      expect(attempts).toBe(count);
+      const quota = await vault.status(login);
+      expect(quota.activeRunId).toBe(kind === "other-lease" ? "other" : null);
+      expect(quota.dailyRunsUsed).toBe(["cancel", "other-lease"].includes(kind) ? 1 : 0);
+      if (kind === "deletion") {
+        await deleteIndexedAccountData(env, login);
+        expect(await registry.listRuns(login)).toEqual([]);
+        expect(await stub.accountDeletionState(login)).toBeNull();
+      }
+    },
+    20000,
+  );

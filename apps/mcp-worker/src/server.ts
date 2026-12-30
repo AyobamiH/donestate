@@ -32,7 +32,7 @@ export { RunCoordinator } from "./coordinator";
 export { CredentialVault } from "./credential-vault";
 export { MaintenanceRegistry } from "./maintenance-registry";
 export { OAuthStateStore } from "./oauth-state";
-export { Sandbox } from "@cloudflare/sandbox";
+export { Sandbox } from "./sandbox-cleanup";
 
 import { revokedVerifierFingerprints } from "./verification-contract";
 import { assertPublicOwner, noKeyPlan, NO_KEY_GUIDE, requestedNoKey } from "./no-key";

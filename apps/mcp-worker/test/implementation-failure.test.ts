@@ -14,7 +14,9 @@ const { sandbox } = vi.hoisted(() => ({
     readFile: vi.fn(), exec: vi.fn(), destroy: vi.fn(), startProcess: vi.fn(),
   },
 }));
-vi.mock("@cloudflare/sandbox", () => ({ getSandbox: () => sandbox }));
+vi.mock("@cloudflare/sandbox", async (original) => ({
+  ...await original<typeof import("@cloudflare/sandbox")>(), getSandbox: () => sandbox,
+}));
 
 const openaiKey = "sk-test-implementation-secret";
 const githubToken = "ghp_test-publication-secret";

@@ -7,7 +7,9 @@ import type { HostedObjective } from "../src/types";
 const { sandbox } = vi.hoisted(() => ({ sandbox: {
   mkdir: vi.fn(), exec: vi.fn(), destroy: vi.fn(), writeFile: vi.fn(), startProcess: vi.fn(),
 } }));
-vi.mock("@cloudflare/sandbox", () => ({ getSandbox: () => sandbox }));
+vi.mock("@cloudflare/sandbox", async (original) => ({
+  ...await original<typeof import("@cloudflare/sandbox")>(), getSandbox: () => sandbox,
+}));
 
 const token = "ghs_private-clone-test-token";
 const encoded = btoa(`x-access-token:${token}`);
