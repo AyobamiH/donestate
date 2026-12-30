@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "DoneState",
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "governanceRule": "Every consequential project event must update this ledger in the same change. Work is complete only when exact evidence is recorded; otherwise it remains active, blocked, planned, or deferred with an owner and re-entry condition.",
   "recoveryOrder": [
     {
@@ -562,11 +562,11 @@
       "stream": "verification",
       "status": "blocked",
       "owner": "DoneState and AgentProof maintainers",
-      "lastUpdated": "2026-12-26",
+      "lastUpdated": "2026-12-30",
       "staleDate": "2027-01-02",
-      "nextAction": "Verify successor checks and integration across the three repositories, then reconcile only the original effect. Preserve original publication time, require fresh observations and a signed independent decision before settlement.",
-      "waitCondition": "Release 416342082 already exists. No repeat publication. PR #201 requires signed integration and protected CI. The production recovery controller remains disabled.",
-      "reentryCondition": "Resume from PR #201 and its provider counterpart once source pins, reviewer parity, platform checks and recovery-only authority are verified.",
+      "nextAction": "Complete exact-head protected integration and the DoneState recovery-only rollout, then let the existing fenced scheduler reconcile the exact legacy refusal. Require a genuine AgentProof receipt, independently signed OpsTruth decision and original durable settlement before closure.",
+      "waitCondition": "The 04:18:54 predecessor snapshot is SCHEDULED at RECONCILE_SIGN after 35 attempts with a legacy signing intent, no receipt and no independent decision. The narrowly bound migration has passed source tests but its DoneState deployment and protected integration remain outstanding.",
+      "reentryCondition": "Resume through the existing private recovery after exact-source checks and recovery-only deployment. Preserve the original authority, permanent publication fence, audit prefix, attempt/deadline budget and separate signer/verifier roles.",
       "dependencies": [
         "VERIFY-004"
       ],
@@ -588,7 +588,9 @@
         "E-142",
         "E-143",
         "E-145",
-        "E-153"
+        "E-153",
+        "E-168",
+        "E-AGENTPROOF-LEGACY-001"
       ]
     },
     {
@@ -3554,6 +3556,48 @@
         "nextAction": "Verify exact-source protected integration, Worker rollout and production readback. Preserve customer and verifier contracts.",
         "waitCondition": "The isolated fixture does not prove production acceptance.",
         "staleDate": "2027-01-05"
+      }
+    },
+    {
+      "id": "E-168",
+      "date": "2026-12-29",
+      "identity": "Original AgentProof release recovery: quota timing and typed pre-signing refusal candidate",
+      "situation": "Release 416342082 remains the original published effect. Main and all seven open PR heads were inspected; unrelated PR211 owns E-166/E-167. This unintegrated candidate is recorded as E-168 while its earlier quota artifacts retain their exact historical bytes.",
+      "verification": "The checker imports the exact 26-file DoneState source inventory. Distinct final AP34/DS49 service tests and actual OpsTruth root/fresh-service checks passed. Original interop remains one signing call/one lookup/zero publication requests over a 90-day fixture delay. The added quota fixture records two signing RPC attempts but only one issued/persisted receipt and one lookup. Fresh offline root npm ci and full checks also passed separately: AgentProof 78 compiled plus 22 script tests; DoneState 16 CI-policy plus 107 root/script tests. Original lock-SRI-verified cached tarballs seeded empty private caches. AP/DS native service checks remain pending; protected CI and deployment are separate.",
+      "content": "Preserve bounded reset/backoff timing and original durable identity. Treat a typed refusal before any signing effect differently from a lost signing acknowledgement; retain normal receipt lookup and fail-closed ambiguous outcomes.",
+      "measurement": "Live predecessor snapshot at 03:25: AUTHORISED, SCHEDULED OBSERVE, attempts7, next04:18:15.353Z, no sign intent/receipt/decision. Original deadline remains 2027-01-01T02:15:13.372Z. All source fixtures made zero additional publication requests.",
+      "outcome": "LOCAL_VALIDATED candidate only; candidate deployment NOT_OBSERVED, production acceptance PENDING, settledAt null. AGENTPROOF-001 stays blocked and RELEASE-001 remains complete and unchanged.",
+      "accountability": {
+        "owner": "DoneState and AgentProof maintainers",
+        "status": "blocked",
+        "nextAction": "Complete the remaining native service checks and protected integration, then reconcile only the existing release through the normal private path. Require its genuine signed receipt, fresh independent OpsTruth decision and original durable settlement before closure.",
+        "waitCondition": "The deployed predecessor was SCHEDULED at OBSERVE after seven quota refusals in the 03:25 readback. The typed pre-signing refusal candidate is locally validated but not deployed; no receipt or independent terminal decision is present.",
+        "staleDate": "2027-01-02"
+      },
+      "artifact": {
+        "path": "docs/evidence/agentproof-typed-quota-checkpoint-20261229.json",
+        "sha256": "dfdfdb2f820a9cfff1eed546565a84a77c0ce5756d6dcb54a46bd837343c174f"
+      }
+    },
+    {
+      "id": "E-AGENTPROOF-LEGACY-001",
+      "date": "2026-12-30",
+      "identity": "Legacy signing-refusal migration for the original AgentProof release",
+      "situation": "The scheduler is advancing its attempts but remains at receipt reconciliation. The deployed predecessor retained a signing intent after the exact repository-quota refusal at audit entries 33 to 35; its older RPC response did not include the newer signing-effect marker.",
+      "verification": "Independent source review corroborates that the pinned legacy typed refusal occurs before signing and receipt persistence. Current DoneState source passed all 55 controller tests, six focused legacy cases, workerd and the current cross-service lost-acknowledgement fixture. The report binds all 28 recovery source/check files. Earlier AP/OpsTruth outputs are explicitly retained against unchanged source hashes, not presented as reruns. Independent contract review verified the original identity, historical authority and complete 73-entry audit.",
+      "content": "Require the exact run, authority, source provenance and audit evidence plus a fresh private absent lookup under the current live lease. Append a distinct compatibility proof, preserve all prior history and budgets, and obtain a new observation before any normal signing claim. Generic errors and later lost acknowledgements retain lookup-only behaviour.",
+      "measurement": "The full 73-entry fixture preserves its original prefix, authority, failures and deadline while one current lookup advances attempts from 35 to 36 and appends one migration with zero signing calls. The separate cross-service fixture retains one signer call, one reconciliation lookup and zero publication requests.",
+      "outcome": "LOCAL_VALIDATED DoneState candidate only. Its deployment remains NOT_OBSERVED and production release acceptance remains PENDING with no settlement timestamp. AgentProof source rollout has separate provider evidence; E-168 and RELEASE-001 are preserved.",
+      "accountability": {
+        "owner": "DoneState and AgentProof maintainers",
+        "status": "blocked",
+        "nextAction": "Complete exact-head protected integration and the DoneState recovery-only rollout, then let the existing fenced scheduler reconcile the exact legacy refusal. Require a genuine AgentProof receipt, independently signed OpsTruth decision and original durable settlement before closure.",
+        "waitCondition": "The 04:18:54 predecessor snapshot is SCHEDULED at RECONCILE_SIGN after 35 attempts with a legacy signing intent, no receipt and no independent decision. The narrowly bound migration has passed source tests but its DoneState deployment and protected integration remain outstanding.",
+        "staleDate": "2027-01-02"
+      },
+      "artifact": {
+        "path": "docs/evidence/agentproof-legacy-refusal-checkpoint-20261230.json",
+        "sha256": "d8795e8511c26ad15362901e58b0fa2d8bba7c1b99b0eb35b14756f1cb30d757"
       }
     }
   ]

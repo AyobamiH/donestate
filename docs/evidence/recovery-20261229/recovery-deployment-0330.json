@@ -1,0 +1,110 @@
+{
+  "schema": "donestate.agentproof.release-recovery-deployment.v1",
+  "observedAt": "2026-12-29T03:30:19.269869+00:00",
+  "sources": {
+    "agentproof": "0824836cb1774be9568246735cbb0473608134f1",
+    "donestate": "cbbfee63341c37965ef8774fa6c7fc0b3a90e178",
+    "opstruth": "66e8b2d1d579d49ee1cb958c40866d871d2493fa"
+  },
+  "services": [
+    {
+      "name": "agentproof-release-approval",
+      "source": "0824836cb1774be9568246735cbb0473608134f1",
+      "namespaces": [
+        "1bce61e3dfcf4a228a9ae1e8c6581bc0"
+      ],
+      "versions": [
+        {
+          "version_id": "3cd28ac1-8ce9-4885-8a59-3dadd4322c2d",
+          "percentage": 100
+        }
+      ],
+      "health": {
+        "service": "agentproof-release-canary",
+        "role": "approval",
+        "enabled": false,
+        "custody": "cloudflare-encrypted-worker-secret",
+        "sourceCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+        "trustedWorkflowCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+        "serviceSourceCommit": "0824836cb1774be9568246735cbb0473608134f1",
+        "recoveryRequired": true,
+        "readbackRecoveryEnabled": true,
+        "targetConfigured": true
+      },
+      "observedAt": "2026-12-29T03:30:17.908680+00:00"
+    },
+    {
+      "name": "agentproof-release-sign",
+      "source": "0824836cb1774be9568246735cbb0473608134f1",
+      "namespaces": [
+        "3a739e4c6eb348888dbdbcf208b31a5c"
+      ],
+      "versions": [
+        {
+          "version_id": "b6545a43-edd9-4af0-b10b-ed621501b92f",
+          "percentage": 100
+        }
+      ],
+      "health": {
+        "service": "agentproof-release-canary",
+        "role": "signing",
+        "enabled": false,
+        "custody": "cloudflare-encrypted-worker-secret",
+        "sourceCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+        "trustedWorkflowCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+        "serviceSourceCommit": "0824836cb1774be9568246735cbb0473608134f1",
+        "recoveryRequired": true,
+        "readbackRecoveryEnabled": true,
+        "targetConfigured": true
+      },
+      "observedAt": "2026-12-29T03:30:19.268539+00:00"
+    },
+    {
+      "name": "opstruth-release-verify",
+      "source": "66e8b2d1d579d49ee1cb958c40866d871d2493fa",
+      "namespaces": [],
+      "versions": [
+        {
+          "version_id": "90acb3b3-0da0-4fe7-b9be-9c5718d38d3c",
+          "percentage": 100
+        }
+      ],
+      "health": {
+        "service": "opstruth-release-verifier",
+        "enabled": false,
+        "readbackRecoveryEnabled": true,
+        "sourceCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+        "trustedWorkflowCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+        "serviceSourceCommit": "66e8b2d1d579d49ee1cb958c40866d871d2493fa",
+        "readOnly": true,
+        "independentSignerConfigured": true
+      },
+      "observedAt": "2026-12-29T03:30:18.035684+00:00"
+    },
+    {
+      "name": "donestate-release-canary",
+      "source": "cbbfee63341c37965ef8774fa6c7fc0b3a90e178",
+      "namespaces": [
+        "c9e53762e1de4fbb9f440ff74c675962"
+      ],
+      "versions": [
+        {
+          "version_id": "2bf9d3ec-5be5-4887-9240-d2b714492639",
+          "percentage": 100
+        }
+      ],
+      "health": {
+        "service": "donestate-isolated-release-controller",
+        "enabled": false,
+        "sourceCommit": "cbbfee63341c37965ef8774fa6c7fc0b3a90e178",
+        "trustedWorkflowCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+        "targetConfigured": true,
+        "signerConfigured": true,
+        "readbackRecoveryEnabled": true
+      },
+      "observedAt": "2026-12-29T03:30:17.870606+00:00"
+    }
+  ],
+  "transport": "authenticated Cloudflare provider API and public health GET using identified application client",
+  "publicExecutionEnabled": false
+}

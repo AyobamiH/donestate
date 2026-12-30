@@ -1,0 +1,422 @@
+{
+  "schema": "donestate.release-canary-run.v1",
+  "runId": "12741172-631f-47b4-88c2-a63eeb1f9574",
+  "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+  "githubRunId": "39124373253",
+  "subject": {
+    "schema": "agentproof.release.subject.v1",
+    "owner": "AyobamiH",
+    "repository": "agentproof-release-canary",
+    "ownerId": 47716486,
+    "repositoryId": 1423718326,
+    "releaseId": 416342082,
+    "tagName": "v0.0.0-rc.2026101801",
+    "tagCommit": "1231076c12485a02fae3c38b0b850a25274985d5",
+    "packageAssetId": 653036082,
+    "packageAssetName": "agentproof-disposable-canary.tgz",
+    "packageDigest": "sha256:064f989c25b86269004401959b1e2aa68cc0b3acbf310ba647b892aa5e28b186",
+    "provenanceAssetId": 653046879,
+    "provenanceDigest": "sha256:fa76d7de87ba327ccd81943563af7daed1c87775e049e52a047df59c5b1475b4",
+    "provider": "github",
+    "prerelease": true,
+    "makeLatest": false
+  },
+  "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+  "trustPins": [
+    "sha256:7bcdd49fd3025d805fe73c063b56ee9576b2b15b82d72cf29ee392d31698631d",
+    "sha256:59e12c7560667e99a3140cea9181cadbcb7aa023c7328ea76f39780698a1d36a",
+    "sha256:b365bc88efe4e02f7af22210b961fb6f801dece1ee5df736f9018ad0a6c8af5c",
+    "sha256:08f70564dbfe6e78ecbf2e8f8a5da552cfa58f3888a2e6326defca5f237dc4f1",
+    "sha256:ced7fb1c1fde59a6b3fb1379328bc8d00620b53332611565302fcfb5070b2795"
+  ],
+  "trustDigest": "15f2d598f708e071754bf5a4d3a1f95e79404a1d14cd8d3070e4d924e96c023b",
+  "status": "AUTHORISED",
+  "authorisedAt": "2026-10-18T10:15:35.216Z",
+  "receipt": null,
+  "handoff": null,
+  "decision": null,
+  "outcome": null,
+  "handoffHistory": [],
+  "audit": [
+    {
+      "sequence": 1,
+      "action": "authorise_exact_release",
+      "at": "2026-10-18T10:15:35.216Z",
+      "previousDigest": null,
+      "detail": {
+        "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+        "trustDigest": "b8c9b24d55153c700979453e25377cd018bb0214b08fdd1b49f3937a9c8b5511"
+      },
+      "digest": "e8f9c65b3de9f9bfa7db2fe04305bcc90ee14f113e952567a179219f835e376d"
+    },
+    {
+      "sequence": 2,
+      "action": "resume_unexecuted_authorisation",
+      "at": "2026-10-18T11:43:35.411Z",
+      "previousDigest": "e8f9c65b3de9f9bfa7db2fe04305bcc90ee14f113e952567a179219f835e376d",
+      "detail": {
+        "previousGithubRunId": "39118530819",
+        "githubRunId": "39124373253",
+        "previousTrustDigest": "b8c9b24d55153c700979453e25377cd018bb0214b08fdd1b49f3937a9c8b5511",
+        "trustDigest": "15f2d598f708e071754bf5a4d3a1f95e79404a1d14cd8d3070e4d924e96c023b",
+        "reservationDigest": "0aac05689aa2260a66f13dafe3645ff28da5dd220d082075006f3d0d4f08edf7"
+      },
+      "digest": "18ad7877a9d0b4da762a93292043331ff9da31efc5d201f54c014a14d723d9b4"
+    },
+    {
+      "sequence": 3,
+      "action": "begin_published_readback_recovery",
+      "at": "2026-12-29T02:15:13.372Z",
+      "previousDigest": "18ad7877a9d0b4da762a93292043331ff9da31efc5d201f54c014a14d723d9b4",
+      "detail": {
+        "policyDigest": "d334bf3f9a49e80db97f66cb1cf92fb5c839b3d9f72d7c46750b804deb7a1adf",
+        "completionDigest": "d5f60028161f7613229e83a06c19e46ccc0358d2aef00ef2c38f2dbdee47ec81",
+        "recoveryAuthorisationDigest": "ddbc2c03fc5dd167aade880669264df5d21bbe91692d74adbdfe348b92a20304"
+      },
+      "digest": "91b4f0a4089810b0677e0670a24d9fd23de37f74648b2c59c2a130b5cce60eda"
+    },
+    {
+      "sequence": 4,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T02:15:13.398Z",
+      "previousDigest": "91b4f0a4089810b0677e0670a24d9fd23de37f74648b2c59c2a130b5cce60eda",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 1,
+        "nextWakeAt": "2026-12-29T02:16:43.398Z"
+      },
+      "digest": "9bb96366850a2962205ac4f5240f728ca8915c340863cc0a224639dd3a4c1830"
+    },
+    {
+      "sequence": 5,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T02:15:13.952Z",
+      "previousDigest": "9bb96366850a2962205ac4f5240f728ca8915c340863cc0a224639dd3a4c1830",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 1,
+        "nextWakeAt": "2026-12-29T02:16:13.952Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798512930,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "842cc50b122628a91e2e4e91823c6443a888400d5dba6b3a7914b5e8508dd64f"
+    },
+    {
+      "sequence": 6,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T02:16:13.952Z",
+      "previousDigest": "842cc50b122628a91e2e4e91823c6443a888400d5dba6b3a7914b5e8508dd64f",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 2,
+        "nextWakeAt": "2026-12-29T02:17:43.952Z"
+      },
+      "digest": "642e80479b4850b9f25678cdfd9683eef97bbf17a120e73301a4b4049224f0b4"
+    },
+    {
+      "sequence": 7,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T02:16:14.116Z",
+      "previousDigest": "642e80479b4850b9f25678cdfd9683eef97bbf17a120e73301a4b4049224f0b4",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 2,
+        "nextWakeAt": "2026-12-29T02:18:14.116Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798512930,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "eb2c06cff5fa7f2d21b6e2afa7da3a6685f4636b60b2fbf2f738252cacad9d96"
+    },
+    {
+      "sequence": 8,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T02:18:14.149Z",
+      "previousDigest": "eb2c06cff5fa7f2d21b6e2afa7da3a6685f4636b60b2fbf2f738252cacad9d96",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 3,
+        "nextWakeAt": "2026-12-29T02:19:44.149Z"
+      },
+      "digest": "faf915ac84ca5ce1bcced7a7737104a0928a6d2fba6dff3fee0100f3700661a0"
+    },
+    {
+      "sequence": 9,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T02:18:14.379Z",
+      "previousDigest": "faf915ac84ca5ce1bcced7a7737104a0928a6d2fba6dff3fee0100f3700661a0",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 3,
+        "nextWakeAt": "2026-12-29T02:22:14.379Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798512930,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "51e34e5e2aaa42eb0b61b8eeb2f38a64c25e0de7ddbc40fc08ff50f7f9e5cc93"
+    },
+    {
+      "sequence": 10,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T02:22:14.379Z",
+      "previousDigest": "51e34e5e2aaa42eb0b61b8eeb2f38a64c25e0de7ddbc40fc08ff50f7f9e5cc93",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 4,
+        "nextWakeAt": "2026-12-29T02:23:44.379Z"
+      },
+      "digest": "9b869959ede6dd361b5f519b27a45dd1fcfab8fa050e754ebf6421989bddc665"
+    },
+    {
+      "sequence": 11,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T02:22:14.585Z",
+      "previousDigest": "9b869959ede6dd361b5f519b27a45dd1fcfab8fa050e754ebf6421989bddc665",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 4,
+        "nextWakeAt": "2026-12-29T02:30:14.585Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798512423,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "7458701285455ea79c03e9e7985e319554644fc7cc99d5eedf3d64d284a8f777"
+    },
+    {
+      "sequence": 12,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T02:30:14.585Z",
+      "previousDigest": "7458701285455ea79c03e9e7985e319554644fc7cc99d5eedf3d64d284a8f777",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 5,
+        "nextWakeAt": "2026-12-29T02:31:44.585Z"
+      },
+      "digest": "44a9e3525bae115be60d9b265fe5644312b4e363d5ab2d161d4d6178add3f934"
+    },
+    {
+      "sequence": 13,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T02:30:14.796Z",
+      "previousDigest": "44a9e3525bae115be60d9b265fe5644312b4e363d5ab2d161d4d6178add3f934",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 5,
+        "nextWakeAt": "2026-12-29T02:46:14.796Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798512930,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "3dbecb29f1700e4c4d815cbb6a92a6d2ce97a7bb81e7561ef8bc7d43031c1f44"
+    },
+    {
+      "sequence": 14,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T02:46:14.796Z",
+      "previousDigest": "3dbecb29f1700e4c4d815cbb6a92a6d2ce97a7bb81e7561ef8bc7d43031c1f44",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 6,
+        "nextWakeAt": "2026-12-29T02:47:44.796Z"
+      },
+      "digest": "b229a716ee318592b886804b06992eb843585b3a8ce2db36b59f7f3a60442190"
+    },
+    {
+      "sequence": 15,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T02:46:15.025Z",
+      "previousDigest": "b229a716ee318592b886804b06992eb843585b3a8ce2db36b59f7f3a60442190",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 6,
+        "nextWakeAt": "2026-12-29T03:18:15.025Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798512930,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "a4469db65e4e93641222e8a3174e0c92fb684a3c1be9b59198847292c14f9cd7"
+    },
+    {
+      "sequence": 16,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T03:18:15.058Z",
+      "previousDigest": "a4469db65e4e93641222e8a3174e0c92fb684a3c1be9b59198847292c14f9cd7",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 7,
+        "nextWakeAt": "2026-12-29T03:19:45.058Z"
+      },
+      "digest": "27546fd89a93b92d3ee5e518205fe37687fba14994a7ee8a0b1d107927f7a89f"
+    },
+    {
+      "sequence": 17,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T03:18:15.353Z",
+      "previousDigest": "27546fd89a93b92d3ee5e518205fe37687fba14994a7ee8a0b1d107927f7a89f",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 7,
+        "nextWakeAt": "2026-12-29T04:18:15.353Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798516530,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "c70046f42367a12d4134178f41d80f6a9034a1b213f1473155c84d9233ced657"
+    }
+  ],
+  "executionNotBefore": "2026-10-18T11:43:35.411Z",
+  "recoveryEvidenceDigest": "19327e7a08c35feaa551248f9774a65d59cf8cf1c9b9af431727c3584895ce7e",
+  "recoveryReservation": {
+    "schema": "agentproof.release-reservation.v1",
+    "state": "reserved",
+    "recoveryPolicy": {
+      "fingerprint": "sha256:ced7fb1c1fde59a6b3fb1379328bc8d00620b53332611565302fcfb5070b2795",
+      "runId": "12741172-631f-47b4-88c2-a63eeb1f9574"
+    },
+    "requestDigest": "d759326ec04f3e33a4212014a6cab46da1d811747e0ce047e6be05c8dd1a907d",
+    "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+    "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+    "githubRunId": "39124373253",
+    "githubRunAttempt": 1,
+    "workflowCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+    "issuedAt": "2026-10-18T11:43:35.046Z",
+    "expiresAt": "2026-10-18T11:48:35.046Z",
+    "authorityPublicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAE1oky8U/4AGzkVKv1Wtq2v3r/KafucTJ7d84BUzWWXU=\n-----END PUBLIC KEY-----\n",
+    "signatureBase64": "dCZH529ohh/Yc1o1ry8yiL1JSB64E18qHquPOPULw0eZZNIzR5jbGRV6hg4UI2mynBiDK8UUY3f2YfAPs56dAA=="
+  },
+  "recoveryAuthorisation": {
+    "schema": "donestate.release-recovery-authorisation.v1",
+    "runId": "12741172-631f-47b4-88c2-a63eeb1f9574",
+    "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+    "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+    "githubRunId": "39124373253",
+    "githubRunAttempt": 1,
+    "workflowCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+    "reservationDigest": "0aac05689aa2260a66f13dafe3645ff28da5dd220d082075006f3d0d4f08edf7",
+    "authorisationAuditDigest": "18ad7877a9d0b4da762a93292043331ff9da31efc5d201f54c014a14d723d9b4",
+    "issuedAt": "2026-10-18T11:43:35.411Z",
+    "expiresAt": "2026-10-18T11:48:35.046Z",
+    "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA6jYGn21/ClEFMho4fNZ6QT7NOAy/dCTw2CniBXfEcNw=\n-----END PUBLIC KEY-----\n",
+    "signatureBase64": "1JUx/JvZMq+zVGaXu4oYQ/+LvUTYhRpJJgDbJ/hwlnQ3cfiaW2fvQf3oK/8nOeT0AQbWkIPVIOLTG9HcJ0oxAA=="
+  },
+  "authorisationHistory": [
+    {
+      "schema": "donestate.release-canary-run.v1",
+      "runId": "12741172-631f-47b4-88c2-a63eeb1f9574",
+      "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+      "githubRunId": "39118530819",
+      "subject": {
+        "schema": "agentproof.release.subject.v1",
+        "owner": "AyobamiH",
+        "repository": "agentproof-release-canary",
+        "ownerId": 47716486,
+        "repositoryId": 1423718326,
+        "releaseId": 416342082,
+        "tagName": "v0.0.0-rc.2026101801",
+        "tagCommit": "1231076c12485a02fae3c38b0b850a25274985d5",
+        "packageAssetId": 653036082,
+        "packageAssetName": "agentproof-disposable-canary.tgz",
+        "packageDigest": "sha256:064f989c25b86269004401959b1e2aa68cc0b3acbf310ba647b892aa5e28b186",
+        "provenanceAssetId": 653046879,
+        "provenanceDigest": "sha256:fa76d7de87ba327ccd81943563af7daed1c87775e049e52a047df59c5b1475b4",
+        "provider": "github",
+        "prerelease": true,
+        "makeLatest": false
+      },
+      "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+      "trustPins": [
+        "sha256:7bcdd49fd3025d805fe73c063b56ee9576b2b15b82d72cf29ee392d31698631d",
+        "sha256:59e12c7560667e99a3140cea9181cadbcb7aa023c7328ea76f39780698a1d36a",
+        "sha256:b365bc88efe4e02f7af22210b961fb6f801dece1ee5df736f9018ad0a6c8af5c",
+        "sha256:08f70564dbfe6e78ecbf2e8f8a5da552cfa58f3888a2e6326defca5f237dc4f1",
+        "sha256:ced7fb1c1fde59a6b3fb1379328bc8d00620b53332611565302fcfb5070b2795"
+      ],
+      "trustDigest": "b8c9b24d55153c700979453e25377cd018bb0214b08fdd1b49f3937a9c8b5511",
+      "status": "AUTHORISED",
+      "authorisedAt": "2026-10-18T10:15:35.216Z",
+      "receipt": null,
+      "handoff": null,
+      "decision": null,
+      "outcome": null,
+      "handoffHistory": [],
+      "audit": [
+        {
+          "sequence": 1,
+          "action": "authorise_exact_release",
+          "at": "2026-10-18T10:15:35.216Z",
+          "previousDigest": null,
+          "detail": {
+            "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+            "trustDigest": "b8c9b24d55153c700979453e25377cd018bb0214b08fdd1b49f3937a9c8b5511"
+          },
+          "digest": "e8f9c65b3de9f9bfa7db2fe04305bcc90ee14f113e952567a179219f835e376d"
+        }
+      ]
+    }
+  ],
+  "readbackRecovery": {
+    "schema": "donestate.release-readback-recovery.v1",
+    "state": "SCHEDULED",
+    "stage": "OBSERVE",
+    "policyDigest": "d334bf3f9a49e80db97f66cb1cf92fb5c839b3d9f72d7c46750b804deb7a1adf",
+    "completionDigest": "d5f60028161f7613229e83a06c19e46ccc0358d2aef00ef2c38f2dbdee47ec81",
+    "attempts": 7,
+    "failures": 7,
+    "startedAt": "2026-12-29T02:15:13.372Z",
+    "deadlineAt": "2027-01-01T02:15:13.372Z",
+    "nextWakeAt": "2026-12-29T04:18:15.353Z",
+    "lease": null,
+    "lastError": {
+      "reasonCode": "public_readback_unavailable",
+      "stage": "OBSERVE",
+      "at": "2026-12-29T03:18:15.353Z",
+      "diagnostic": {
+        "endpoint": "repository",
+        "upstreamStatus": 403,
+        "rateLimitRemaining": 0,
+        "rateLimitReset": 1798516530,
+        "retryAfterSeconds": null
+      }
+    },
+    "signIntent": null,
+    "execution": null,
+    "observation": null,
+    "observationHistory": []
+  }
+}

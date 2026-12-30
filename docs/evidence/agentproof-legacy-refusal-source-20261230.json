@@ -1,0 +1,190 @@
+{
+  "schema": "donestate.agentproof.release-recovery-source-checks.v1",
+  "engineeringOnly": true,
+  "observedAt": "2026-12-30T04:40:29.665525+00:00",
+  "evidenceId": "E-AGENTPROOF-LEGACY-001",
+  "sourceIdentityMeaning": "DoneState is the current uncommitted successor to caea19c, bound by all 28 recovery/runtime/check file hashes. Fresh DoneState controller, workerd and cross-service results are distinct from the explicitly retained 29 December AgentProof/OpsTruth outputs. No protected CI, deployment or terminal production acceptance is inferred.",
+  "sources": {
+    "agentproof": {
+      "commit": "9754ded2dc11453b2d3e94cbd8952e83f90571b3",
+      "base": "9754ded2dc11453b2d3e94cbd8952e83f90571b3",
+      "files": {
+        "services/release-provider/src/policy.mjs": "215eadce24047bb1db1a7153ee174243c3459818ccc39c68f64917f8b3faf730",
+        "services/release-provider/src/readback-recovery.mjs": "b4f9ab6c778c1bb94d3ce723f6d974660070fd9f515a752c2e7b6eafb4a8f9e8",
+        "services/release-provider/test/readback-recovery.test.mjs": "884d807427355c961cf6c38e702196997da4c16064249d152f3a1bd503724b76",
+        "services/release-provider/README.md": "ccb7aaf14ec3ea44c438bc7a47fce77a9accbd1c14732e3978d974792186b992"
+      }
+    },
+    "donestate": {
+      "commit": null,
+      "base": "caea19c44108c5150688853dc76026e21d42d3ba",
+      "inventorySource": "releaseRecoverySourcePaths exported by scripts/check-release-recovery-evidence.mjs",
+      "files": {
+        ".github/workflows/release-controller.yml": "20a5e3239e9901d1678cd08313ecf236d1a83b0a4167fe749a227bfb5ee09129",
+        "scripts/check-documentation-closure.mjs": "93c5196c9eff342938ad739592ad2b06f86e3136ea389eddea1639ba32645a92",
+        "scripts/check-governance-impact.mjs": "864bc5ba034bd3021d306dd4d9efd28bdb9c8725fdbdf1ee4839d9b2af0ecc57",
+        "scripts/check-governance-impact.test.mjs": "6944ec1a3f3d1331d546056ff131de94a9a8c0e1fddc96ad400fed08b0703013",
+        "scripts/check-release-recovery-evidence.mjs": "03a43f54f4c12cf9ab876235ee0202356a8bd59636280aa18deadde5b3f295ce",
+        "scripts/check-release-recovery-evidence.test.mjs": "9cd103f00e5e445e870955a3b21e11de56b1516ba7c9e0ae97d2f8931d3aa57a",
+        "scripts/check-release-recovery-interop.mjs": "f2bc76267a799f7d242d562b83f80c0b05869fbc552f4e2454ffefc9e84c9806",
+        "scripts/render-project-state.mjs": "0bc67b1ae6a0e6f754eb6662cd0b76c90a19828a6b5319a74a0d128d1bccf7e8",
+        "services/release-controller/package-lock.json": "866bd49edcf196db2f83d70289d91c36912bb6cbe6d30acf8b2dd17e0a880e5e",
+        "services/release-controller/package.json": "db562f54be94e6800158150f308da325d83863b9390d3689705708e96463214a",
+        "services/release-controller/src/controller.mjs": "9cea6e51b4976f516e46bf8f62a1be256b1d26a30363e652d0c2af7c41981f84",
+        "services/release-controller/src/entrypoints.mjs": "effdc536cccd9f3c52c80bca843cc72986c70c787b233662ebd3d8c0a997da0b",
+        "services/release-controller/src/identity.mjs": "0f304b7b0780861d81c04cf6e4cb7d437a4fb3be4f0fdf36d43794dc66e2ef8a",
+        "services/release-controller/src/legacy-readback-refusal.mjs": "6635893ff5bc990570422c9e5910dd97934238f2e7febd5ad0d5d294045714e6",
+        "services/release-controller/src/readback-recovery.mjs": "930dac1105b97657d2ecbe6b0162b3294c0eca46149c4a540437ab3d3627aafd",
+        "services/release-controller/src/readback.mjs": "69923d18b8852632d1814ca60c43aa1e3f9dfd4ed0b8be4c786047fafbb0a37d",
+        "services/release-controller/src/reservation.mjs": "335f9d199b60d76626cf4ce9dddb60257e9dcaa4f2853ccaca144bfd00ac6329",
+        "services/release-controller/src/worker.mjs": "bd4440063c75035ba31407e0e3c5710593a097a719ace13969e6d4e0017d86b6",
+        "services/release-controller/test/controller.test.mjs": "da16faf23a3103940cc192b5694df7274cf548bf33a8f01ee000a8e5bae7e6c7",
+        "services/release-controller/test/fixtures.mjs": "51e8d9f37a8d42a0a1cd814cb50565879ba564ae8471c63fe132d3e9b5198aa6",
+        "services/release-controller/test/legacy-readback-refusal.test.mjs": "33b08b6fbef4ee9e48d638b6aa9441a4baed1a7d400255341361ca311fea91e0",
+        "services/release-controller/test/readback-fixtures.mjs": "e0e5a9468281401e0d9e4e9bed74db64652c0dbc6793bcf1a2702147aad92373",
+        "services/release-controller/test/readback-recovery.test.mjs": "56bde52e7760dcfff974834c5d891c1082914253e714a2e7d116bd4995cc3f46",
+        "services/release-controller/test/workerd-recovery.check.mjs": "a106bfeb66ab797e5caa23b33007e754a7c0140777f6a77f513dcd6aa7300a64",
+        "services/release-controller/wrangler.jsonc": "df7f73491da19ca6bff6a26ebd662a611b5ecb68b2a6bc5d5c2929aa6d527713",
+        "src/hash.ts": "96d4b63535983ca05561c2d94dcde3682355d8d92d32b74ff3582d22756f3510",
+        "src/release-v1-evidence.ts": "d4512455fe2bbad4ed1eadc13f88f7793526c3bfe9eb0871222c7813872a0d95",
+        "src/release-v1-handoff.ts": "f2d340b01e4daf3ef7057f50e1d057f4cb4ca1509f34c9e1f68f3370b6a97536"
+      }
+    },
+    "opstruth": {
+      "commit": "4ce5464f02d1859e5e2c3fbf49ea7591c6a6f160",
+      "base": "4ce5464f02d1859e5e2c3fbf49ea7591c6a6f160",
+      "files": {
+        "services/release-verifier/src/github-reader.mjs": "1937362c186b73c370a85276eeb60fcd7a612814a65591a5312229fba7d2cfdc",
+        "services/release-verifier/src/worker.mjs": "bda16efdd776e4b6fc9b200683e086a4899ba5eea85c06e7d2688fb62c0d812f"
+      }
+    }
+  },
+  "checks": [
+    {
+      "repository": "agentproof",
+      "result": "PASS",
+      "exitCode": 0,
+      "command": "node --test --test-timeout=10000 test/provider.test.mjs test/readback-recovery.test.mjs (services/release-provider)",
+      "stdout": "✔ immutable GitHub actor/owner/repo/environment/sha are all exact (3.694967ms)\n✔ one durable global target claim, one GitHub publication and separate signed receipt (32.505648ms)\n✔ lost provider response may reconcile but never publishes twice (8.417269ms)\n✔ failed/ambiguous publication is permanently fenced; reconcile issues zero mutations (12.215805ms)\n✔ receipt signer refuses unverified completion or modified authority (7.965284ms)\n✔ rejected publication error bodies are not retained or returned (10.127583ms)\n✔ unattempted reservation is signed, durable and never returned after an attempt (9.787019ms)\n✔ recovery reservation cannot execute until a distinct signed committed-authority grant activates it (36.147282ms)\n✔ GitHub redirects cannot reserve a release or satisfy independent signer readback (5.26293ms)\n✔ signer readback refusal reports bounded upstream status without signing or disclosing bodies (32.517831ms)\n✔ two-day-old completion recovers with fresh GETs, unchanged execution and idempotent receipt (49.565932ms)\n✔ forged, stale, wrongly bound or extended attestations fail before independent reads or signing (20.456279ms)\n✔ persistent predecessor drift or absent completion blocks before any provider request (11.081523ms)\n✔ transport refusal retains bounded diagnostics and reentry preserves the original proof (14.118571ms)\n✔ public routes never forward the private capability and disabled recovery refuses without IO (3.077215ms)\n✔ readback drift and expiry during the separate signer GET cannot produce a receipt (14.053639ms)\n✔ legacy authenticated receipt retrieval is historical but first public issuance still expires (15.317885ms)\n✔ network failure retries distinctly from malformed evidence, with bounded response consumption (6.650722ms)\n✔ refused response does not wait for stalled stream cancellation (4.956192ms)\n✔ an already expired metadata deadline refuses before an open body read (4.359476ms)\n✔ internal transport and undecodable responses retry while evidence refusals remain permanent (4.90467ms)\n✔ private receipt reconciliation reads an exact persisted identity without signing or provider IO (22.849512ms)\n✔ receipt lookup refuses a ledger bound to a different semantic (4.944415ms)\n✔ receipt lookup distinguishes an unavailable ledger from a confirmed absence (5.744613ms)\n✔ private recovery may read the exact public release using separate expiring credentials (14.299791ms)\n✔ expired, partial, broad CLI or mixed execution configuration fails before any read (9.794162ms)\n✔ authenticated reads reject alternate paths and never follow redirects or retry anonymously (3.530765ms)\n✔ read credential use cutoff requires canonical UTC without making an outbound request (8.413463ms)\n✔ a private pre-signing credential refusal is bound to the exact input and writes no receipt (10.688428ms)\n✔ typed credential and HTTP readback refusals prove no signing and preserve bounded quota diagnostics (53.22215ms)\n✔ expiry between reads is a genuine pre-effect refusal and later private rotation signs the original evidence (15.51006ms)\n✔ a signer failure after verification never claims that signing was not started (10.606943ms)\n✔ an existing receipt is returned unchanged despite later credential expiry (13.995027ms)\n✔ fetch transport and malformed readback failures cannot claim that signing never began (17.076711ms)\nℹ tests 34\nℹ suites 0\nℹ pass 34\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 505.243226\n",
+      "stdoutSha256": "7fd7d4a6e7a3e949637ccb1ee08d89250a046d5882a33acf5cbcc7853723b8a5",
+      "originalCapturedOutputSha256": "7fd7d4a6e7a3e949637ccb1ee08d89250a046d5882a33acf5cbcc7853723b8a5",
+      "redaction": "Only private absolute worktree/evidence prefixes normalised; original captured-output hash retained.",
+      "startedAt": "2026-12-29T03:39:21.329036+00:00",
+      "observedDurationMs": 605,
+      "retainedFrom": {
+        "path": "docs/evidence/agentproof-typed-quota-source-20261229.json",
+        "sha256": "38cd62eda0d8afd68b8b2071b638a22dc3f85375210d0fee0cc74ef846d72d68"
+      },
+      "retentionMeaning": "Historical passing output retained at its original time. Its recorded service source hashes still match the unchanged checkout used by the fresh cross-service fixture. This candidate did not rerun this repository suite."
+    },
+    {
+      "repository": "opstruth",
+      "result": "PASS",
+      "exitCode": 0,
+      "command": "npm run check (services/release-verifier; after fresh service npm ci)",
+      "stdout": "\n> @oneclicksystems/opstruth-release-verifier@0.0.0 check\n> npm test && wrangler deploy --config wrangler.jsonc --dry-run\n\n\n> @oneclicksystems/opstruth-release-verifier@0.0.0 test\n> node --test cases/*.check.mjs\n\n✔ exact approved release + signed DoneState handoff + independent bytes gives bound verifier decision (17.5563ms)\n✔ no signed DoneState handoff means no VERIFIED despite valid receipt and published bytes (4.381474ms)\n✔ handoff cannot be replayed for another GitHub workflow run, DoneState run, or receipt (6.695307ms)\n✔ handed-off trust must be independent from AgentProof approval and receipt signer (3.493069ms)\n✔ receipt alteration or false approval cannot be rescued by a trusted AgentProof receipt signer (8.259674ms)\n✔ absence of current downloaded release bytes never produces an independently signed VERIFICATION (3.797786ms)\n✔ foreign source SHA, actor, ref or protected workflow are denied (1.347438ms)\n✔ all five authority and evidence signer pins must be separate (2.737817ms)\n✔ public read-only adapter performs only GitHub GETs with manual redirects (6.539652ms)\n✔ binding-only recovery verifies a days-old receipt using fresh linked evidence and independent bytes (7.149498ms)\n✔ 70-day evidence needs signed recovery and an independent matching publication (22.419048ms)\n✔ recovery rejects forged, stale, drifted and foreign sidecars before any external read (24.986971ms)\n✔ fresh readback cannot rescue a forged historical approval or a stale handoff (10.93894ms)\n✔ sidecar and handoff expiry during byte reads prevents a late recovery signature (12.207357ms)\n✔ a recovery observation cannot precede its original verified execution (2.096419ms)\n✔ recovery capability needs every immutable predecessor pin and rejects credential inputs (11.812969ms)\n✔ outage, changed bytes and the existing provenance age limit cannot create signed recovery success (15.413217ms)\n✔ public worker exposes neither unauthenticated recovery nor an RPC forwarding route (5.853855ms)\n✔ metadata response and hanging body reads have a bounded deadline (41.842079ms)\n✔ asset redirects share one timeout and cancel a stalled final response body (23.213295ms)\n✔ private recovery independently observes three authenticated metadata GETs and anonymous asset bytes (31.128716ms)\n✔ absent settings preserve anonymous recovery and the ordinary public reader never selects the secret (17.851007ms)\n✔ configured malformed, partial, expired and non-canonical credentials fail before any read (1.069089ms)\n✔ a credential cannot authorise another target or a public/enabled execution mode (0.275343ms)\n✔ every metadata redirect is refused without credential forwarding or anonymous fallback (1.893244ms)\n✔ all allowed asset redirect hosts remain anonymous even while recovery authentication is configured (2.822217ms)\n✔ an asset redirect cannot send credentials or reach an API or untrusted host (2.203978ms)\n✔ upstream auth rejection is a redacted retryable refusal and never falls back anonymously (8.190817ms)\n✔ recovery preserves provider quota minimums without confusing them with credential rejection (19.725114ms)\n✔ quota diagnostics reject malformed and oversized header values (19.202733ms)\n✔ expiry between metadata calls refuses the next request without changing receipt identity (4.957869ms)\n✔ legitimate private credential rotation can resume the same evidence without new authority (9.396782ms)\n✔ configured credentials are absent from health and cannot arrive through the recovery request (3.395326ms)\n✔ a cutoff reached after asset bytes arrive cannot produce a late verification signature (7.454106ms)\n✔ the recovery RPC reports wrong original-target configuration before outbound reads (4.756778ms)\n✔ quota minimum beyond the recovery budget remains explicit (11.113913ms)\n✔ actual Workers RPC verifies old evidence through a named binding while public recovery stays absent (556.560333ms)\nℹ tests 37\nℹ suites 0\nℹ pass 37\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1001.035243\n\n ⛅️ wrangler 4.176.0\n────────────────────\n\nCloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md\nTotal Upload: 80.70 KiB / gzip: 20.90 KiB\nYour Worker has access to the following bindings:\nBinding                                                                                      Resource                  \nenv.ROLE (\"release-verifier\")                                                                Environment Variable      \nenv.ENABLED (\"false\")                                                                        Environment Variable      \nenv.READBACK_RECOVERY_ENABLED (\"false\")                                                      Environment Variable      \nenv.READBACK_RECOVERY_RUN_ID (\"\")                                                            Environment Variable      \nenv.READBACK_RECOVERY_GITHUB_RUN_ID (\"\")                                                     Environment Variable      \nenv.READBACK_RECOVERY_TRANSACTION_ID (\"\")                                                    Environment Variable      \nenv.READBACK_RECOVERY_COMPLETION_DIGEST (\"\")                                                 Environment Variable      \nenv.READBACK_RECOVERY_AUTHORISATION_DIGEST (\"\")                                              Environment Variable      \nenv.TRUSTED_SOURCE_SHA (\"0000000000000000000000000000000000000...\")                          Environment Variable      \nenv.AUDIENCE (\"https://opstruth-release-verify.woein...\")                                    Environment Variable      \nenv.TARGET_SUBJECT_JSON (\"\")                                                                 Environment Variable      \n\n--dry-run: exiting now.\n\n",
+      "stdoutSha256": "c6456e51c6fb6846aff0a1dbdee1fe211bc644e8ca504e18fe907e363ba16eb4",
+      "originalCapturedOutputSha256": "c6456e51c6fb6846aff0a1dbdee1fe211bc644e8ca504e18fe907e363ba16eb4",
+      "redaction": "Only private absolute worktree/evidence prefixes normalised; original captured-output hash retained.",
+      "capturedFrom": "clean-service-check",
+      "completedAt": "2026-12-29T03:28:30.726202+00:00",
+      "retainedFrom": {
+        "path": "docs/evidence/agentproof-typed-quota-source-20261229.json",
+        "sha256": "38cd62eda0d8afd68b8b2071b638a22dc3f85375210d0fee0cc74ef846d72d68"
+      },
+      "retentionMeaning": "Historical passing output retained at its original time. Its recorded service source hashes still match the unchanged checkout used by the fresh cross-service fixture. This candidate did not rerun this repository suite."
+    },
+    {
+      "repository": "donestate",
+      "label": "controller-tests",
+      "command": "node --test --test-timeout=10000 test/controller.test.mjs test/legacy-readback-refusal.test.mjs test/readback-recovery.test.mjs (services/release-controller)",
+      "result": "PASS",
+      "exitCode": 0,
+      "stdout": "✔ durable authorised run, handoff, independent terminal result and recovery are idempotent (20.938286ms)\n✔ foreign workflow, target drift, absent run and premature settlement cannot change state (3.249944ms)\n✔ tampered or foreign receipts and wrong run IDs are rejected before handoff (8.155362ms)\n✔ unsigned, stale, wrong signer, wrong target, expired handoff and changed terminal evidence fail closed (29.234715ms)\n✔ signer outage and colliding roles cannot reserve or advance a run (3.194078ms)\n✔ OIDC exact identity rejects foreign claims and admits authenticated recovery attempts (2.237633ms)\n✔ anonymous, publisher credential and unsupported route requests are rejected (6.436316ms)\n✔ every trust role is frozen before receipt and settlement (26.259786ms)\n✔ valid signed negative decisions are immutable terminal outcomes (9.049585ms)\n✔ same-run recovery can refresh an expired handoff without authorising a new release (9.432828ms)\n✔ handoff renewal cannot extend the receipt deadline for settlement (4.542381ms)\n✔ fresh signed fence reservation resumes exact unexecuted authority and preserves history (6.533119ms)\n✔ recovery rejects stale, tampered, foreign, attempted and changed authority proofs without writes (32.133147ms)\n✔ receipt or terminal evidence forbids recovery and execution before recovery is refused (10.957108ms)\n✔ recovery grant is signed only after durable commit and signer outage cannot admit a receipt (6.006723ms)\n✔ the exact historical refusal reconciles once, survives restart and still fences a later lost signing acknowledgement (81.916374ms)\n✔ absence with a generic failure or different typed refusal remains reconciliation-only (21.213116ms)\n✔ a lost or generic receipt-lookup response cannot commit the compatibility transition (7.266198ms)\n✔ self-labelled intent and rewritten source claims do not survive evidence validation (61.931044ms)\n✔ an old absent lookup cannot migrate a newer lease; a restarted current lookup can (21.336165ms)\n✔ the complete 73-entry live history reconciles without discarding later read-only attempts (18.02553ms)\n✔ two-day-old signed execution recovers through fresh readback without renewed authority or publication (54.996084ms)\n✔ provider outage longer than two days resumes from durable backoff after object reconstruction (272.235782ms)\n✔ crash after durable lease and lost signer response preserve receipt identity and permanent execution evidence (26.272746ms)\n✔ persisted receipt survives observation expiry and lost verifier response without being reissued (32.556288ms)\n✔ duplicate concurrent alarm delivery performs one bounded RPC for the current lease (7.587967ms)\n✔ unsigned contradiction blocks recovery without fabricating a terminal DoneState verdict (19.645538ms)\n✔ separately signed negative decisions remain immutable terminal evidence (41.993152ms)\n✔ authority expiring during independent I/O returns to fresh observation while retaining the receipt (62.809988ms)\n✔ only bounded public transport diagnostics survive retry and audit persistence (8.306959ms)\n✔ retry and elapsed-time budgets stop visibly without clearing existing authority (12.704635ms)\n✔ fresh sidecar cannot substitute for stale, altered or untrusted predecessor evidence (10.738002ms)\n✔ trust or predecessor drift halts a scheduled run before outbound work (16.54154ms)\n✔ scheduled bootstrap only resumes an existing pinned record and private paths stay off public routing (9.221281ms)\n✔ bootstrap repairs an interruption between persisting a pending stage and scheduling its alarm (3.517961ms)\n✔ sign timeout reconciles the persisted receipt and never repeats signing (26.757815ms)\n✔ interrupted signing lease only reconciles, including when absence persists beyond observation expiry (37.180049ms)\n✔ legacy interrupted signing records cannot replay the mutating call (26.479328ms)\n✔ reconciliation rejects substituted receipt evidence without another signer call (15.554051ms)\n✔ quota reset delays durable retries without spending attempts or repeating publication (23.663355ms)\n✔ rate limit hints respect the backoff floor and bounded retry policy (25.901564ms)\n✔ long provider retry minimum survives restart without early reads (26.675449ms)\n✔ provider minimum beyond the retained deadline stops without another call (5.729899ms)\n✔ read credential availability retries only an explicit 503 within the original budget (41.019038ms)\n✔ a definite pre-effect signing rejection survives restart and credential rotation without resetting authority (31.294204ms)\n✔ foreign or non-authoritative refusal markers cannot release a signing intent (240.624506ms)\n✔ a marker returned outside the signing binding cannot settle an earlier ambiguous signing attempt (14.54007ms)\n✔ timeout with no receipt remains reconciliation-only after restart (15.486313ms)\n✔ a lost acknowledgement after a later valid signing still reconciles the retained receipt once (31.359499ms)\n✔ known pre-effect refusals retain the original attempt and duration budgets, including final refusal evidence (29.164071ms)\n✔ a stale pre-effect response cannot settle a newer signing lease (12.854059ms)\n✔ settled-looking intents with missing or mismatched persisted observation bindings remain ambiguous (57.472052ms)\n✔ a typed pre-signing quota refusal honours two hours across restart then signs once under the original authority (37.472222ms)\n✔ a typed signing quota minimum beyond the retained deadline stops without another provider call (13.861016ms)\n✔ missing, malformed or contradictory diagnostics cannot release a quota-blocked signing intent (125.687755ms)\nℹ tests 55\nℹ suites 0\nℹ pass 55\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1583.909926\n",
+      "stdoutSha256": "59ef6c5771b7783fe95af4979c3b34a9ea2d94ba8cf5630fcd5d1e8291fa2677",
+      "originalCapturedOutputSha256": "59ef6c5771b7783fe95af4979c3b34a9ea2d94ba8cf5630fcd5d1e8291fa2677",
+      "capturedStreams": "stdout_and_stderr_combined",
+      "fixtureOnly": true,
+      "startedAt": "2026-12-30T04:37:40.319313+00:00",
+      "completedAt": "2026-12-30T04:37:41.947149+00:00",
+      "tests": 55,
+      "passed": 55,
+      "admission": {
+        "memoryMiB": 3072,
+        "admitted": true,
+        "reason": ""
+      }
+    },
+    {
+      "repository": "donestate",
+      "label": "workerd-runtime",
+      "command": "npm run test:runtime (services/release-controller)",
+      "result": "PASS",
+      "exitCode": 0,
+      "stdout": "{\"checkpoint\":\"sqlite_seeded\",\"state\":\"RUNNING\"}\n{\"checkpoint\":\"sqlite_reopened\",\"state\":\"RUNNING\"}\n{\"runtime\":\"workerd\",\"persistedSQLiteRestart\":true,\"nativeAlarmStages\":3,\"namedBindings\":true,\"status\":\"VERIFIED\",\"originalCompletionPreserved\":true,\"publicRecoveryRouteStatus\":404,\"publicationRequests\":0}\n{\"runtime\":\"workerd\",\"interruptedSignerReconciled\":true,\"signingReplayed\":false,\"privateReadReceiptRpc\":true,\"status\":\"VERIFIED\"}\n",
+      "stdoutSha256": "d286f6de3b8b5072bb16806bcb5adafc6557317218fa2bce0449ffc893f6d4e6",
+      "originalCapturedOutputSha256": "d286f6de3b8b5072bb16806bcb5adafc6557317218fa2bce0449ffc893f6d4e6",
+      "capturedStreams": "stdout_and_stderr_combined",
+      "fixtureOnly": true
+    },
+    {
+      "repository": "donestate",
+      "label": "cross-service-fixture",
+      "command": "node scripts/check-release-recovery-interop.mjs --agentproof-root <AGENTPROOF_CHECKOUT> --opstruth-root <OPSTRUTH_CHECKOUT>",
+      "result": "PASS",
+      "exitCode": 0,
+      "stdout": "{\n  \"schema\": \"release-recovery-cross-service-fixture.v1\",\n  \"fixtureOnly\": true,\n  \"publicationAgeDays\": 90,\n  \"observedAt\": \"2026-12-30T04:36:12.019Z\",\n  \"fixtureClock\": \"2027-01-16T11:43:03.004Z\",\n  \"outcome\": \"VERIFIED\",\n  \"outageReason\": \"public_readback_unavailable\",\n  \"reconstructedBetweenStages\": true,\n  \"completionPreserved\": true,\n  \"additionalPublicationRequests\": 0,\n  \"providerGetCount\": 12,\n  \"alarmAttempts\": 5,\n  \"signingCalls\": 1,\n  \"reconciliationReads\": 1,\n  \"signerResponseLost\": true,\n  \"terminalDuplicateNoOp\": true,\n  \"sourceHashes\": {\n    \"agentproof\": \"b4f9ab6c778c1bb94d3ce723f6d974660070fd9f515a752c2e7b6eafb4a8f9e8\",\n    \"opstruth\": \"bda16efdd776e4b6fc9b200683e086a4899ba5eea85c06e7d2688fb62c0d812f\"\n  }\n}\n",
+      "stdoutSha256": "d8003b2542f44c2855d399716320d8868b59eb98fd6a1c746be073525ebd22fa",
+      "originalCapturedOutputSha256": "d8003b2542f44c2855d399716320d8868b59eb98fd6a1c746be073525ebd22fa",
+      "capturedStreams": "stdout_and_stderr_combined",
+      "fixtureOnly": true
+    }
+  ],
+  "crossServiceFixture": {
+    "schema": "release-recovery-cross-service-fixture.v1",
+    "fixtureOnly": true,
+    "publicationAgeDays": 90,
+    "observedAt": "2026-12-30T04:36:12.019Z",
+    "fixtureClock": "2027-01-16T11:43:03.004Z",
+    "outcome": "VERIFIED",
+    "outageReason": "public_readback_unavailable",
+    "reconstructedBetweenStages": true,
+    "completionPreserved": true,
+    "additionalPublicationRequests": 0,
+    "providerGetCount": 12,
+    "alarmAttempts": 5,
+    "signingCalls": 1,
+    "reconciliationReads": 1,
+    "signerResponseLost": true,
+    "terminalDuplicateNoOp": true,
+    "sourceHashes": {
+      "agentproof": "b4f9ab6c778c1bb94d3ce723f6d974660070fd9f515a752c2e7b6eafb4a8f9e8",
+      "opstruth": "bda16efdd776e4b6fc9b200683e086a4899ba5eea85c06e7d2688fb62c0d812f"
+    }
+  },
+  "crossServiceFixtureOutputSha256": "d8003b2542f44c2855d399716320d8868b59eb98fd6a1c746be073525ebd22fa",
+  "legacyMigrationCoverage": {
+    "focusedTests": 6,
+    "fullControllerTests": 55,
+    "retainedLiveAuditEntries": 73,
+    "migrationEvents": 1,
+    "migrationLookupCalls": 1,
+    "migrationSigningCalls": 0,
+    "originalAuthorityAndBudgetPreserved": true,
+    "laterLostAcknowledgementRemainsLookupOnly": true,
+    "noSyntheticProductionPrivateKey": true
+  },
+  "supportingFiles": {
+    "docs/evidence/recovery-20261230/controller-live-041854.json": "531957584535712fe20d77936d2d2dc29e2dccef64dae72c0f9cb1a4c1296fc0",
+    "services/release-controller/docs/legacy-refusal-provenance-20261230.md": "8a123f8fcc6c9176f8fe08b836127a55c711fb35b5192abab4c102eb21a57393"
+  },
+  "validationLimits": [
+    "The native workerd and cross-service VERIFIED values are fixture outcomes only.",
+    "AgentProof and OpsTruth suites were not rerun for this candidate; unchanged recorded source inputs and original passing outputs are explicitly carried forward.",
+    "Protected exact-head integration, candidate DoneState deployment, genuine receipt, independent OpsTruth verdict and original durable settlement remain separate."
+  ],
+  "previousSourceReport": {
+    "path": "docs/evidence/agentproof-typed-quota-source-20261229.json",
+    "sha256": "38cd62eda0d8afd68b8b2071b638a22dc3f85375210d0fee0cc74ef846d72d68"
+  }
+}
