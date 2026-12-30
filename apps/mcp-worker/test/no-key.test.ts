@@ -22,7 +22,7 @@ const args = {
   ],
 };
 
-async function call(name: string, input: unknown) {
+async function call(name: string, input: unknown, githubId: number | null = 42) {
   const handler = createMcpHandler(createServer);
   const response = await handler.fetch(new Request("https://done.example/mcp", {
     method: "POST",
@@ -30,7 +30,7 @@ async function call(name: string, input: unknown) {
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: input } }),
   }), { authInfo: {
     token: "test", clientId: "test-client", scopes: ["donestate:execute"], resource: new URL("https://done.example/mcp"),
-    extra: { props: { login, githubId: 42, origin: "https://done.example" } },
+    extra: { props: { login, githubId, origin: "https://done.example" } },
   } });
   const text = await response.text();
   return JSON.parse(text.startsWith("{") ? text : text.split("\n").find(line => line.startsWith("data: "))!.slice(6)).result;
@@ -62,9 +62,20 @@ function github(url:string, init:RequestInit, grant = installation, allowWrite=f
 }
 afterEach(() => vi.unstubAllGlobals());
 describe("no-key PR", () => {
+  it("explains an older sign-in before attempting repository discovery", async () => {
+    const network = vi.fn();
+    vi.stubGlobal("fetch", network);
+    const guide = JSON.parse((await call("guide_first_pr", {}, null)).content[0].text);
+    expect(guide).toMatchObject({ status: "reconnect_required", connectedAccount: login });
+    expect(guide.next).toContain("same GitHub account");
+    expect(guide.installUrl).toBeUndefined();
+    expect(network).not.toHaveBeenCalled();
+  });
+
   it("guides a keyless customer from discovery to one pinned preview without writes", async () => {
     const head = "a".repeat(40), tree = "b".repeat(40), blob = "c".repeat(40);
-    await setup();
+    const registry = await setup();
+    const beforeCounts = (await registry.funnelDailySnapshot()).counts;
     const repo = project;
     const raw = '{"total":50,"apiKey":"hidden","nested":{}}';
     const routes = new Map<string, unknown>([
@@ -98,6 +109,9 @@ describe("no-key PR", () => {
     const plan = JSON.parse((await call("create_objective", {...args,baseRef:choice.baseRef})).content[0].text);
     expect(plan).toMatchObject({modelUsage:"none",run:{state:"RECEIVED",objective:{baseHeadSha:head}}});
     expect(await env.CREDENTIAL_VAULT.getByName(login).status(login)).toMatchObject({connected:false,dailyRunsUsed:0});
+    const counts = (await registry.funnelDailySnapshot()).counts;
+    expect(counts.guided_repository_inspected).toBe((beforeCounts.guided_repository_inspected ?? 0) + 1);
+    expect(counts.no_key_preview_created).toBe((beforeCounts.no_key_preview_created ?? 0) + 1);
     routes.set("/repos/" + repository, {...repo,private:true});
     routes.set("/app", {id: installation.app_id, slug: "donestate-renamed"});
     expect(await guide({repository})).toMatchObject({status:"selection_unconfirmed", installUrl:"https://github.com/apps/donestate-renamed/installations/new"});
@@ -131,15 +145,34 @@ describe("no-key PR", () => {
     await expect(guideFirstPr("test",login,[repository],{repository})).rejects.toThrow("maintenance");
     expect(fetch).not.toHaveBeenCalled();
   });
-  it("admits a public owner without a credential, pins the base and stops before execution", async () => {
-    await setup();
-    vi.stubGlobal("fetch", vi.fn(async (url: string,init:RequestInit) => {
+  it("admits a public owner without a credential, pins the observed base and stops before execution", async () => {
+    const registry = await setup();
+    let head = "a".repeat(40), raw = '{"total":50}';
+    let tree = "b".repeat(40), blob = "c".repeat(40);
+    const fetch = vi.fn(async (url: string,init: RequestInit) => {
       const res = github(url,init); if (res) return res;
-      if (String(url) === "https://api.github.com/repos/" + repository)
-        return Response.json(project);
-      if (String(url).endsWith("/git/ref/heads/main")) return Response.json({ object: { sha: "a".repeat(40) } });
+      expect(init.method ?? "GET").toBe("GET");
+      const route = String(url).replace("https://api.github.com/repos/" + repository, "");
+      if (route === "") return Response.json(project);
+      if (route === "/git/ref/heads/main") return Response.json({ object: { sha: head } });
+      if (route === "/git/trees/" + head) return Response.json({tree:[{path:"fixtures",mode:"040000",type:"tree",sha:tree}]});
+      if (route === "/git/trees/" + tree) return Response.json({tree:[{path:"invoice.json",mode:"100644",type:"blob",sha:blob,size:raw.length}]});
+      if (route === "/git/blobs/" + blob) return Response.json({sha:blob,encoding:"base64",content:btoa(raw)});
       throw new Error("unexpected network request");
-    }));
+    });
+    vi.stubGlobal("fetch", fetch);
+    const guide = JSON.parse((await call("guide_first_pr",{repository,path,field:"total"})).content[0].text);
+    expect(guide).toMatchObject({before:50,baseHeadSha:head});
+    const counts = (await registry.funnelDailySnapshot()).counts;
+    const runsBefore = await registry.listRuns(login);
+    head = "d".repeat(40); tree = "e".repeat(40); blob = "f".repeat(40); raw = '{"total":51}';
+    const stale = await call("create_objective",args);
+    expect(stale.isError).toBe(true);
+    expect(stale.content[0].text).toContain("existing value or default branch has changed");
+    expect(await registry.listRuns(login)).toEqual(runsBefore);
+    expect((await registry.funnelDailySnapshot()).counts.no_key_preview_created).toBe(counts.no_key_preview_created);
+    // A new preview uses the observed commit, never the stale discovery SHA.
+    head = "1".repeat(40); tree = "2".repeat(40); blob = "3".repeat(40); raw = '{"total":50}';
     const status = JSON.parse((await call("get_openai_credential_status", {})).content[0].text);
     expect(status.connected).toBe(false);
     expect(status.noKeyOption).toContain("No-key JSON");
@@ -147,7 +180,8 @@ describe("no-key PR", () => {
     const result = await call("create_objective", args);
     expect(result.content[0].text).toContain("no_key_json_v1");
     const draft = JSON.parse(result.content[0].text);
-    expect(draft).toMatchObject({ run: { state: "RECEIVED", objective: { baseHeadSha: "a".repeat(40) } }, plan: { before: 50, after: 55 }, modelUsage: "none" });
+    expect(draft).toMatchObject({ run: { state: "RECEIVED", objective: { baseHeadSha: head } }, plan: { before: 50, after: 55 }, modelUsage: "none" });
+    expect((await registry.funnelDailySnapshot()).counts.no_key_preview_created).toBe((counts.no_key_preview_created ?? 0) + 1);
     expect(await env.CREDENTIAL_VAULT.getByName(login).status(login)).toMatchObject({ connected: false, dailyRunsUsed: 0 });
   });
   it("preserves daily and active-run limits without using a stored key", async () => {

@@ -229,7 +229,12 @@ export function createServer(): McpServer {
     const identity = authProps(context);
     if (isReviewIdentity(identity.login)) throw new Error("Use only the dedicated review fixture.");
     const registry = maintenanceRegistry();
-    if (!identity.githubId) return textResult({ next: "Reconnect DoneState for identity-only GitHub sign-in, then retry." });
+    if (!identity.githubId) return textResult({
+      status: "reconnect_required",
+      connectedAccount: identity.login,
+      next: "Reconnect DoneState in ChatGPT using the same GitHub account that owns your repository. " +
+        "Approve read-only profile access, then retry discovery. Keep your existing repository selection. No model key is needed.",
+    });
     validateChoice(identity.login, [], choice);
     const next = "Install or configure DoneState on your personal account. Choose Only select repositories and select one public repository. Return here and retry. Never grant all repositories.";
     const blocked = (await registry.listRepositories(identity.login)).map(r => r.repository.toLowerCase());
@@ -242,7 +247,9 @@ export function createServer(): McpServer {
       return textResult({ repositories, ...(!repositories.length ? { installUrl: await registry.customerInstallationUrl() } : {}), next: repositories.length ? "Choose a GitHub-selected repository." : next });
     }
     if (!access.token) throw Error("Missing repository access.");
-    return textResult(await guideFirstPr(access.token, identity.login, blocked, choice));
+    const result = await guideFirstPr(access.token, identity.login, blocked, choice);
+    if (!choice.path) await recordFunnelBestEffort("guided_repository_inspected");
+    return textResult(result);
   });
 
   server.registerTool(
@@ -472,7 +479,8 @@ export function createServer(): McpServer {
       assertRef(input.baseRef);
       assertReviewRepository(identity.login, input.repository, doneStateEnv());
       assertReviewObjective({ ...input, requestedBy: identity.login }, doneStateEnv());
-      const selected = (await maintenanceRegistry().listRepositories(identity.login)).find((item) => item.repository === input.repository);
+      const selectedRepositories = await maintenanceRegistry().listRepositories(identity.login);
+      const selected = selectedRepositories.find((item) => item.repository === input.repository);
       if (isReviewIdentity(identity.login) && !selected) throw new Error("BLOCKED_CAPABILITY: select the demo repository before starting work");
       const credentialSource = "github_app_installation";
       let githubToken: string;
@@ -501,7 +509,16 @@ export function createServer(): McpServer {
         await assertPublicOwner(githubToken, input.repository, identity.login);
         if (input.baseRef !== access.defaultBranch) throw new Error("Use the public default branch for no-key PRs");
       }
-      const baseHeadSha = await getBranchHead(githubToken, input.repository, input.baseRef);
+      // Read the eligible file at the very commit used for the preview. Do not
+      // trust an earlier discovery response or a caller-supplied old value.
+      const observed = plan ? await guideFirstPr(githubToken, identity.login,
+        selectedRepositories.map(item => item.repository), {
+          repository: input.repository, path: plan.path, field: plan.pointer.slice(1),
+        }) : null;
+      if (observed && (observed.baseRef !== input.baseRef || !("before" in observed) || observed.before !== plan?.before)) {
+        throw new Error("No-key preview: the existing value or default branch has changed. Inspect the field again before requesting a new preview.");
+      }
+      const baseHeadSha = observed?.baseHeadSha ?? await getBranchHead(githubToken, input.repository, input.baseRef);
       if (!baseHeadSha) throw new Error("baseRef does not exist");
       const runId = crypto.randomUUID();
       const objective: HostedObjective = {
@@ -537,6 +554,7 @@ export function createServer(): McpServer {
         await maintenanceRegistry().requireAccountWritable(identity.login, admission.accountGeneration);
         await recordFunnelBestEffort("objective_created");
         const run = input.autoStart ? await stub.start(identity.login) : await stub.get(identity.login);
+        if (plan) await recordFunnelBestEffort("no_key_preview_created");
         return textResult({ run, repositoryPrivate: access.private, credentialSource,
           ...(plan ? { plan, modelUsage: "none", nextAction: "Confirm the change and pinned base before start_objective. Only GitHub credentials are used. Validation checks JSON and diff, not repository scripts." } : {}) });
       } catch (error) {

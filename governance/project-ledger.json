@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "DoneState",
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "governanceRule": "Every consequential project event must update this ledger in the same change. Work is complete only when exact evidence is recorded; otherwise it remains active, blocked, planned, or deferred with an owner and re-entry condition.",
   "recoveryOrder": [
     {
@@ -388,9 +388,9 @@
       "stream": "go-to-market",
       "status": "active",
       "owner": "Proof & State maintainers",
-      "lastUpdated": "2026-12-29",
+      "lastUpdated": "2026-12-30",
       "staleDate": "2027-01-05",
-      "nextAction": "Correct conflicting first-use guidance on the owned website through its repository owner; prove a never-keyed customer with a fresh selected-only installation, real PR and independent VERIFIED result. Review current aggregate funnel and separate actual repeat use.",
+      "nextAction": "Release the verified preview correction through existing protected checks. Measure aggregate guided repository inspection and no-key preview creation separately from general objective creation; do not treat event counts as unique users. Correct the owned website through its repository owner; observe a fresh selected-only installation, never-keyed PR, independent VERIFIED result and distinct repeat use.",
       "waitCondition": "No existing authorised never-keyed identity was available in the inspected signed-in accounts. Preserve existing credentials and installations. Paid execution remains paused. Website and directory release states must be observed independently.",
       "reentryCondition": "Review real observations as they arrive, within seven days of first entry. Preserve channel/cohort separation, consent, independent-verifier authority and existing permission boundaries. Post-Once publishing integration is a later reconciliation, not certified by this slice.",
       "dependencies": [
@@ -413,7 +413,8 @@
         "E-163",
         "E-164",
         "E-165",
-        "E-166"
+        "E-166",
+        "E-169"
       ]
     },
     {
@@ -1012,11 +1013,11 @@
       "stream": "verification",
       "status": "active",
       "owner": "DoneState maintainers",
-      "lastUpdated": "2026-12-29",
+      "lastUpdated": "2026-12-30",
       "staleDate": "2027-01-05",
-      "nextAction": "Verify exact-source protected integration, Worker rollout and production readback. Preserve customer and verifier contracts.",
-      "waitCondition": "The isolated fixture does not prove production acceptance.",
-      "reentryCondition": "Verify the protected checks and compare the active deployment with the accepted source.",
+      "nextAction": "Read an authorised interrupted run through get_objective and match its event chain to the deployed version. Confirm sandbox termination independently when provider evidence is available.",
+      "waitCondition": "Observe a real checkpoint-backed interruption without injecting a fault into customer work. Paid execution remains paused.",
+      "reentryCondition": "A matching run is available for owner-authorised readback, or the protected integration needs attention.",
       "dependencies": [
         "VERIFY-006"
       ],
@@ -3523,6 +3524,23 @@
       }
     },
     {
+      "id": "E-169",
+      "date": "2026-12-30",
+      "identity": "No-key preview reconciles the observed scalar to the pinned GitHub commit",
+      "situation": "The production predecessor allowed an objective preview from a caller-supplied old value even when the repository had changed after discovery. Existing aggregate counters also did not distinguish guided repository inspection and bounded no-key previews.",
+      "verification": "Exact merged base c1fa0a0b94e156b85e021f6bd05a6578e382ec1f (same tested tree as #211). In an isolated A5 native Worker fixture, discovery observed total 50 at one commit, the default branch then moved to total 51, and the original server accepted a preview: new regression failed at stale.isError. Corrected handler refuses before indexing an objective, leaves the no-key preview counter unchanged, then accepts a separate safe current commit with the exact observed value, no credential and zero daily execution reservations. The 7 no-key tests and 14 registry tests passed; Worker build and typecheck passed. Fresh offline npm ci installed 9 root and 258 Worker packages. Integrated against 4c080faa1d02907515dc3202df4dac4054a174ed. An older sign-in without numeric account binding now reports the connected account and requests identity-only reconnection before repository access.",
+      "content": "Reuse guideFirstPr to validate eligible JSON at the same immutable commit used for no-key preview. Leave start approval, GitHub write binding, quota, execution and independent verification unchanged. Add only two existing daily aggregate event names; no identity, repository, field, value or user attribution added.",
+      "measurement": "21 native focused tests pass; original stale-preview test fails before correction. Guided repository inspections and no-key preview creations are event counts, not unique users or verified PRs. No GitHub mutation, paid execution or external model call. The combined preview and coordinator tests passed 38/38. Discovery on a legacy grant made no repository requests.",
+      "outcome": "Candidate rejects false previews and records privacy-minimal milestones. Runtime not deployed; fresh installation, never-keyed live PR, repeat use and commercial readiness remain separately open.",
+      "accountability": {
+        "owner": "DoneState maintainers",
+        "status": "active",
+        "nextAction": "Obtain full protected source checks, integrate and use governed release path with exact deployed readback; verify real first-use and repeat journeys.",
+        "waitCondition": "Protected checks and signed source, no paid execution; independent fresh identity being arranged.",
+        "staleDate": "2027-01-05"
+      }
+    },
+    {
       "id": "E-167",
       "date": "2026-12-29",
       "identity": "Protected Pages history admission and native Worker baseline",
@@ -3541,18 +3559,18 @@
     },
     {
       "id": "E-RECOVERY-001",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "identity": "Checkpoint-backed recovery on cancellation and interrupted admission",
       "situation": "An interrupted implementation can survive loss of execution authority. An unconfirmed teardown must survive cancellation and deletion requests.",
-      "verification": "The hosted candidate passed 275 tests in 35 files. An isolated Cloudflare fixture covered cancellation, refused stop, lost response, failed release, timeout, interruption before drain, interrupted implementation and exhaustion after eviction.",
-      "content": "Reconcile local action intent under the existing lease. Persist hosted cleanup with terminal settlement, validate the checkpoint, retry on the existing alarm and defer deletion until the stop and matching lease release are confirmed. No new receipt read or replay authority.",
-      "measurement": "Eight native synthetic cases, one destroy each. Refused early purge and observed owner recovery after the retry window. The test exceeded its shared capacity and time targets. The temporary application, Worker and namespaces were removed. Future tests must reserve teardown time and stop at the agreed capacity.",
-      "outcome": "Source and isolated recovery evidence only. Production acceptance remains separate.",
+      "verification": "The hosted candidate passed 275 tests in 35 files. An isolated Cloudflare fixture covered cancellation, refused stop, lost response, failed release, timeout, interruption before drain, interrupted implementation and exhaustion after eviction. PR 213 merged as 4c080faa1d02907515dc3202df4dac4054a174ed with all four checks. Cloudflare deployment 330d0db1-c6c4-451c-92b8-768bae5abb2b served version 82638aa3-a0af-410b-8f3f-a1595c22715e at 100%. Four existing records retained all 26 event hashes. The uploaded bundle recovered from a simulated lost acknowledgement in local workerd.",
+      "content": "Reconcile local action intent under the existing lease. Persist hosted cleanup with terminal settlement, validate the checkpoint, retry on the existing alarm and defer deletion until the stop and matching lease release are confirmed. No new receipt read or replay authority. Append sandbox_cleanup_confirmed to the existing event chain in the transaction that clears the checkpoint and cleanup obligation. Preserve the original terminal outcome. No new service, storage migration, tool, or replay authority.",
+      "measurement": "Eight native synthetic cases, one destroy each. Refused early purge and observed owner recovery after the retry window. The test exceeded its shared capacity and time targets. The temporary application, Worker and namespaces were removed. Future tests must reserve teardown time and stop at the agreed capacity. The combined coordinator and first-use suites reproduced 15 failures before the new evidence and reconnect changes and passed 38/38 after correction, including a failed event write followed by eviction and recovery.",
+      "outcome": "Production source and existing run readback verified for #213. Confirmation events are prospective. Neither a genuine live interruption nor a fresh account is inferred from fixtures.",
       "accountability": {
         "owner": "DoneState maintainers",
         "status": "active",
-        "nextAction": "Verify exact-source protected integration, Worker rollout and production readback. Preserve customer and verifier contracts.",
-        "waitCondition": "The isolated fixture does not prove production acceptance.",
+        "nextAction": "Read an authorised interrupted run through get_objective and match its event chain to the deployed version. Confirm sandbox termination independently when provider evidence is available.",
+        "waitCondition": "Observe a real checkpoint-backed interruption without injecting a fault into customer work. Paid execution remains paused.",
         "staleDate": "2027-01-05"
       }
     }
