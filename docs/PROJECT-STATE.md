@@ -15,7 +15,7 @@ Repository, CI, deployment, runtime, credentials, Marketplace review, directory 
 3. **R2 — Synchronize Proof & State.** Proof & State points to exact DoneState commits and external review states. (1 complete)
 4. **R3 — Separate Marketplace development from production.** A separate development OAuth App and draft listing can test lifecycle events without changing either production app. (1 active)
 5. **R4 — Prepare unrestricted standalone customer access.** Standalone customers can inspect and delete their state, operators can support failures, and useful outcomes are measured before unrestricted self-serve GA. (4 complete, 1 active)
-6. **R5 — Close independent-verification proof gaps.** OpsTruth restores an authenticated exact-head read lane, both products enforce one versioned verification response contract, and synthetic plus live cross-product loops have exact evidence. (3 complete, 1 deferred, 1 active, 1 blocked)
+6. **R5 — Close independent-verification proof gaps.** OpsTruth restores an authenticated exact-head read lane, both products enforce one versioned verification response contract, and synthetic plus live cross-product loops have exact evidence. (3 complete, 1 deferred, 2 active, 1 blocked)
 7. **R6 — Release and grow only through explicit gates.** Owned-domain release, OpenAI distribution, GitHub Marketplace distribution and later capabilities advance through independent explicit gates; no external directory becomes the sole route to market and fleet authority remains last. (3 complete, 9 deferred, 2 active, 3 planned)
 
 ## Work ledger
@@ -71,6 +71,7 @@ Repository, CI, deployment, runtime, credentials, Marketplace review, directory 
 | VERIFY-006 — Enforce the versioned DoneState-to-OpsTruth response contract | complete | DoneState and OpsTruth contract maintainers | Keep the v2 response/report/attestation schemas and verified/failed/uncertain/negative vectors locked by deterministic Git-blob identity in both repositories. Keep the OpsTruth cross-repository read-only sentinel green and reopen this item on any contract, signer, exact-head, replay, uncertainty or historical-outcome regression. | Wait: None. Re-entry: Reopen if either repository's shared artifact lock changes without an explicit reviewed compatibility transition, if production no longer returns a complete strict bundle, or if any historical run outcome is rewritten. | 2026-12-01 |
 | VERIFY-004 — Prove synthetic and live DoneState-to-OpsTruth loops | complete | DoneState and OpsTruth maintainers | Preserve the successful #114 production milestone as immutable evidence and keep the read-only contract drift sentinel green. Use a new run identity for any future canary; never reuse or relaunch historical ambiguous, blocked or verified runs. | Wait: None. Re-entry: Reopen if a fresh production canary cannot reproduce the issue -> one run -> one implementation launch -> receipt -> validation -> branch -> PR -> exact-head CI -> complete OpsTruth v2 response -> DoneState VERIFIED chain, or if the sentinel detects shared-contract drift. | 2026-12-01 |
 | AGENTPROOF-001 — Complete AgentProof consequence-receipt integration | blocked | DoneState and AgentProof maintainers | Complete the remaining native service checks and protected integration, then reconcile only the existing release through the normal private path. Require its genuine signed receipt, fresh independent OpsTruth decision and original durable settlement before closure. | Wait: The deployed predecessor was SCHEDULED at OBSERVE after seven quota refusals in the 03:25 readback. The typed pre-signing refusal candidate is locally validated but not deployed; no receipt or independent terminal decision is present. Re-entry: Inspect the existing private recovery after its recorded next wake or a legitimate provider availability change. Preserve the original authority, publication fence, audit, attempt/deadline budget and independent signing roles. | 2027-01-02 |
+| RECOVERY-001 — Reconcile interrupted actions and recover checkpoint-backed sandbox cleanup | active | DoneState maintainers | Verify exact-source protected integration, Worker rollout and production readback. Preserve customer and verifier contracts. | Wait: The isolated fixture does not prove production acceptance. Re-entry: Verify the protected checks and compare the active deployment with the accepted source. | 2027-01-05 |
 
 ### R6 — Release and grow only through explicit gates
 
@@ -1557,6 +1558,16 @@ Repository, CI, deployment, runtime, credentials, Marketplace review, directory 
 - **Outcome:** Candidate replaces a prematurely bounded history scan with a complete bounded scan and consistency rules; all existing mutation, quota and source admission checks remain.
 - **Content:** Durable acceptance depends on a protected delivery gate that continues to work as provider history accumulates.
 - **Measurement:** 65 existing Worker tests and 42 Pages controller fixture tests; no new provider mutation or model usage from these tests.
+
+### E-RECOVERY-001 — Checkpoint-backed recovery on cancellation and interrupted admission
+
+- **Date:** 2026-12-29
+- **Situation:** An interrupted implementation can survive loss of execution authority. An unconfirmed teardown must survive cancellation and deletion requests.
+- **Verification:** The hosted candidate passed 275 tests in 35 files. An isolated Cloudflare fixture covered cancellation, refused stop, lost response, failed release, timeout, interruption before drain, interrupted implementation and exhaustion after eviction.
+- **Accountability:** owner=DoneState maintainers; status=active; next=Verify exact-source protected integration, Worker rollout and production readback. Preserve customer and verifier contracts.; wait=The isolated fixture does not prove production acceptance.; stale=2027-01-05
+- **Outcome:** Source and isolated recovery evidence only. Production acceptance remains separate.
+- **Content:** Reconcile local action intent under the existing lease. Persist hosted cleanup with terminal settlement, validate the checkpoint, retry on the existing alarm and defer deletion until the stop and matching lease release are confirmed. No new receipt read or replay authority.
+- **Measurement:** Eight native synthetic cases, one destroy each. Refused early purge and observed owner recovery after the retry window. The test exceeded its shared capacity and time targets. The temporary application, Worker and namespaces were removed. Future tests must reserve teardown time and stop at the agreed capacity.
 
 ### E-168 — Original AgentProof release recovery: quota timing and typed pre-signing refusal candidate
 

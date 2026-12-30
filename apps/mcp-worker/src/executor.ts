@@ -580,10 +580,6 @@ function deferredExecution(resumeAtMs = executionResumeAtMs()): ExecutionOutcome
   return { status: "deferred", resumeAtMs };
 }
 
-export async function destroyExecutionSandbox(env: DoneStateEnv, sandboxId: string): Promise<void> {
-  await getSandbox(env.Sandbox, sandboxId, SANDBOX_RUNTIME_OPTIONS).destroy();
-}
-
 export async function executeObjective(
   env: DoneStateEnv,
   objective: HostedObjective,

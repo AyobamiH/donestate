@@ -64,7 +64,8 @@
         "VERIFY-003",
         "VERIFY-006",
         "VERIFY-004",
-        "AGENTPROOF-001"
+        "AGENTPROOF-001",
+        "RECOVERY-001"
       ],
       "exitCriterion": "OpsTruth restores an authenticated exact-head read lane, both products enforce one versioned verification response contract, and synthetic plus live cross-product loops have exact evidence."
     },
@@ -1004,6 +1005,24 @@
         "E-153",
         "E-156",
         "E-167"
+      ]
+    },
+    {
+      "id": "RECOVERY-001",
+      "title": "Reconcile interrupted actions and recover checkpoint-backed sandbox cleanup",
+      "stream": "verification",
+      "status": "active",
+      "owner": "DoneState maintainers",
+      "lastUpdated": "2026-12-29",
+      "staleDate": "2027-01-05",
+      "nextAction": "Verify exact-source protected integration, Worker rollout and production readback. Preserve customer and verifier contracts.",
+      "waitCondition": "The isolated fixture does not prove production acceptance.",
+      "reentryCondition": "Verify the protected checks and compare the active deployment with the accepted source.",
+      "dependencies": [
+        "VERIFY-006"
+      ],
+      "evidenceIds": [
+        "E-RECOVERY-001"
       ]
     }
   ],
@@ -3520,6 +3539,23 @@
       "outcome": "Candidate replaces a prematurely bounded history scan with a complete bounded scan and consistency rules; all existing mutation, quota and source admission checks remain.",
       "content": "Durable acceptance depends on a protected delivery gate that continues to work as provider history accumulates.",
       "measurement": "65 existing Worker tests and 42 Pages controller fixture tests; no new provider mutation or model usage from these tests."
+    },
+    {
+      "id": "E-RECOVERY-001",
+      "date": "2026-12-29",
+      "identity": "Checkpoint-backed recovery on cancellation and interrupted admission",
+      "situation": "An interrupted implementation can survive loss of execution authority. An unconfirmed teardown must survive cancellation and deletion requests.",
+      "verification": "The hosted candidate passed 275 tests in 35 files. An isolated Cloudflare fixture covered cancellation, refused stop, lost response, failed release, timeout, interruption before drain, interrupted implementation and exhaustion after eviction.",
+      "content": "Reconcile local action intent under the existing lease. Persist hosted cleanup with terminal settlement, validate the checkpoint, retry on the existing alarm and defer deletion until the stop and matching lease release are confirmed. No new receipt read or replay authority.",
+      "measurement": "Eight native synthetic cases, one destroy each. Refused early purge and observed owner recovery after the retry window. The test exceeded its shared capacity and time targets. The temporary application, Worker and namespaces were removed. Future tests must reserve teardown time and stop at the agreed capacity.",
+      "outcome": "Source and isolated recovery evidence only. Production acceptance remains separate.",
+      "accountability": {
+        "owner": "DoneState maintainers",
+        "status": "active",
+        "nextAction": "Verify exact-source protected integration, Worker rollout and production readback. Preserve customer and verifier contracts.",
+        "waitCondition": "The isolated fixture does not prove production acceptance.",
+        "staleDate": "2027-01-05"
+      }
     },
     {
       "id": "E-168",
