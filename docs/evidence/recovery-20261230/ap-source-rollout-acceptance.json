@@ -1,0 +1,72 @@
+{
+  "schema": "agentproof.source-only-recovery-rollout.v1",
+  "sourceCommit": "e9b55ed2f4d3cba28e40ee394695ae731c1939ff",
+  "operatorSha256": "df1b1f511acbcd63bd51baafd175a34a36386e3528e8e5be7fcc3d0c472e3f1d",
+  "services": [
+    {
+      "service": "agentproof-release-sign",
+      "verifiedAt": "2026-12-30T04:35:09.372256+00:00",
+      "sourceCommit": "e9b55ed2f4d3cba28e40ee394695ae731c1939ff",
+      "moduleSha256": "f347a7f744cca5b5d25d46c18380248b9362abca27122b5b102c6f276bfd0715",
+      "oldVersionId": "b6545a43-edd9-4af0-b10b-ed621501b92f",
+      "versionId": "ccf7bf96-defd-4499-b952-272b35f7ada6",
+      "deploymentId": "23c2a0d8-1bdd-441d-8b0f-ef7fb58ecc67",
+      "namespaceIds": [
+        "3a739e4c6eb348888dbdbcf208b31a5c"
+      ],
+      "health": {
+        "service": "agentproof-release-canary",
+        "role": "signing",
+        "enabled": false,
+        "custody": "cloudflare-encrypted-worker-secret",
+        "sourceCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+        "trustedWorkflowCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+        "serviceSourceCommit": "e9b55ed2f4d3cba28e40ee394695ae731c1939ff",
+        "recoveryRequired": true,
+        "readbackRecoveryEnabled": true,
+        "targetConfigured": true
+      },
+      "allOtherBindingsPreserved": true,
+      "namespacePreserved": true,
+      "runtimeSettingsPreserved": true,
+      "secretInheritancePredecessorVerified": true,
+      "evidenceSha256": "cde2d42f6ece3d47f0d147e48349dc6779c1cce08e335daa16ee23dba8161735"
+    },
+    {
+      "service": "agentproof-release-approval",
+      "verifiedAt": "2026-12-30T04:36:56.570828+00:00",
+      "sourceCommit": "e9b55ed2f4d3cba28e40ee394695ae731c1939ff",
+      "moduleSha256": "f347a7f744cca5b5d25d46c18380248b9362abca27122b5b102c6f276bfd0715",
+      "oldVersionId": "3cd28ac1-8ce9-4885-8a59-3dadd4322c2d",
+      "versionId": "ee68daa5-ac7a-4f37-a3ab-57c7d1b33407",
+      "deploymentId": "7293e233-b189-4d1d-a5d7-3239998c0af4",
+      "namespaceIds": [
+        "1bce61e3dfcf4a228a9ae1e8c6581bc0"
+      ],
+      "health": {
+        "service": "agentproof-release-canary",
+        "role": "approval",
+        "enabled": false,
+        "custody": "cloudflare-encrypted-worker-secret",
+        "sourceCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+        "trustedWorkflowCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+        "serviceSourceCommit": "e9b55ed2f4d3cba28e40ee394695ae731c1939ff",
+        "recoveryRequired": true,
+        "readbackRecoveryEnabled": true,
+        "targetConfigured": true
+      },
+      "allOtherBindingsPreserved": true,
+      "namespacePreserved": true,
+      "runtimeSettingsPreserved": true,
+      "secretInheritancePredecessorVerified": true,
+      "evidenceSha256": "dadf1e926ab673927004707d8a6101ef3125e8f9d078b43fbb88f3994fc44ca1"
+    }
+  ],
+  "publicationRequestsByRollout": 0,
+  "publicExecutionEnabled": false,
+  "originalRunId": "12741172-631f-47b4-88c2-a63eeb1f9574",
+  "releaseId": 416342082,
+  "terminalReleaseAcceptanceClaimed": false,
+  "workerSigningSecretValuesRead": false,
+  "credentialHandling": "Existing Cloudflare OAuth used on its authorised host; Worker signing secret values were neither retrieved nor copied. Secret bindings were inherited from the verified latest active predecessor."
+}

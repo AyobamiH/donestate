@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { LEGACY_REFUSAL_ACTION, prepareLegacyRefusalReconciliation, legacyRefusalIsSettled } from "./legacy-readback-refusal.mjs";
 import { classifyReleaseV1Outcome } from "../../../dist/release-v1-evidence.js";
 import { createReleaseV1Handoff, verifyReleaseV1Handoff } from "../../../dist/release-v1-handoff.js";
 import { digest, event, exact, handoffPolicy, handoffSigner, policy } from "./controller.mjs";
@@ -31,7 +32,9 @@ function signingEffectMatches(effect,binding) {
     ["requestDigest","completionDigest","observationDigest"].every(key =>
       /^[a-f0-9]{64}$/.test(effect[key]) && effect[key] === binding[key]);
 }
-function signingMayHaveRun(recovery) {
+function signingMayHaveRun(record,env) {
+  const recovery = record.readbackRecovery;
+  if (legacyRefusalIsSettled(record,env)) return false;
   // Older/unknown intent states remain conservative. Only our durably settled,
   // exact private response permits another attempt; the audit retains its proof.
   const intent = recovery.signIntent;
@@ -149,7 +152,7 @@ export class ReadbackRecovery {
       if (timestamp(recovery.nextWakeAt) > now) return null;
       if (timestamp(recovery.deadlineAt) <= now || recovery.attempts >= configured.maxAttempts) return null;
       // A persisted signing claim may have escaped the isolate, even without a response.
-      const signMayHaveRun = signingMayHaveRun(recovery);
+      const signMayHaveRun = signingMayHaveRun(current,this.env);
       let stage = recovery.stage === "SIGN" && signMayHaveRun ? "RECONCILE_SIGN" : recovery.stage;
       if (stage !== "OBSERVE" && (!recovery.observation ||
         timestamp(recovery.observation.expiresAt) <= now+CALL_TIMEOUT_MS+5000)) stage = "OBSERVE";
@@ -203,7 +206,7 @@ export class ReadbackRecovery {
     const handoff = current.receipt ? await this.freshHandoff(current,current.receipt,result,now) : null;
     return this.finish(claim,{recovery:{execution,observation:result.observation,
       observationHistory:[...current.readbackRecovery.observationHistory,result.observation],
-      stage:current.receipt ? "VERIFY" : signingMayHaveRun(current.readbackRecovery) ? "RECONCILE_SIGN" : "SIGN"},run:handoff ? {
+      stage:current.receipt ? "VERIFY" : signingMayHaveRun(current,this.env) ? "RECONCILE_SIGN" : "SIGN"},run:handoff ? {
         handoff,handoffHistory:[...current.handoffHistory,handoff]} : {}},"record_fresh_release_readback",{
       completionDigest:digest(result.completion),observationDigest:digest(result.observation),
       handoffDigest:handoff ? digest(handoff) : null},this.clock());
@@ -229,7 +232,21 @@ export class ReadbackRecovery {
     exact(result,["state","receipt"]);
     if (result.state === "absent") {
       demand(result.receipt === null,"recovery_response_invalid",409);
-      // Absence does not prove the first call cannot still commit. Only look again.
+      // Absence is only a lookup result. One source-audited legacy refusal has
+      // separate positive pre-effect evidence; every unknown intent stays fenced.
+      const now = this.clock();
+      const reconciled = this.storage.transactionSync(() => {
+        const current = this.bound(), recovery = current.readbackRecovery;
+        if (recovery.lease?.token !== claim.readbackRecovery.lease.token || TERMINAL.has(current.status))
+          return current;
+        const legacy = prepareLegacyRefusalReconciliation(current,this.env,claim,now);
+        if (!legacy) return null;
+        const audit = event(current,LEGACY_REFUSAL_ACTION,legacy.detail,now);
+        return this.put({...current,readbackRecovery:{...recovery,state:"SCHEDULED",stage:"OBSERVE",
+          lease:null,nextWakeAt:iso(now+1000),lastError:null,
+          signIntent:legacy.intent(audit.at(-1).digest)},audit});
+      });
+      if (reconciled) return reconciled;
       throw new Refusal("recovery_receipt_not_observed",503);
     }
     demand(result.state === "signed","recovery_receipt_missing",409);
@@ -302,7 +319,7 @@ export class ReadbackRecovery {
     return this.finish(claim,{recovery:{failures,nextWakeAt:iso(next),
       ...(signingRejection ? {signIntent:signingRejection.settledIntent} : {}),
       stage:signingRejection ? "SIGN" : REFRESH_REQUIRED.has(code) ? "OBSERVE" :
-        signingMayHaveRun(recovery) && !current.receipt ? "RECONCILE_SIGN" : recovery.stage,
+        signingMayHaveRun(current,this.env) && !current.receipt ? "RECONCILE_SIGN" : recovery.stage,
       lastError:{reasonCode:code,stage:recovery.stage,at:iso(now),...(diagnostic ? {diagnostic} : {})}}},
       signingRejection ? "reject_unstarted_receipt_signing" : "retry_published_readback_recovery",{
         reasonCode:code,stage:recovery.stage,attempt:recovery.attempts,nextWakeAt:iso(next),

@@ -11,13 +11,23 @@ The publisher portal on 26 December shows [DoneState](https://chatgpt.com/plugin
 
 The canonical recovery order, owners, wait conditions, stale dates, and Evidence Story Bank are generated from `governance/project-ledger.json` into [Project state](PROJECT-STATE.md). Any consequential code, workflow, contract, deployment, distribution, or external-state change must update that ledger in the same change. Generated project state is never hand-edited.
 
-## Release recovery checkpoint — 29 December 2026
+## Release recovery checkpoint for 30 December 2026
 
-<!-- Current release recovery evidence: E-168 -->
+<!-- Current release recovery evidence: E-AGENTPROOF-LEGACY-001 -->
 
 Release acceptance: **PENDING**.
 
-[E-168](evidence/agentproof-typed-quota-checkpoint-20261229.json) binds the current candidate's exact 26-file source inventory and distinct AP34/DS49/OpsTruth root-and-service checks. The original 90-day lost-acknowledgement fixture retains one signing call, one lookup and zero publication requests. The added typed-quota fixture made two signing RPC attempts but issued and persisted only one receipt, followed by one lookup; it made no publication request.
+[E-AGENTPROOF-LEGACY-001](evidence/agentproof-legacy-refusal-checkpoint-20261230.json) records the exact legacy signing-refusal migration candidate. The authenticated 30 December 04:18:54 GMT snapshot remains AUTHORISED and SCHEDULED at RECONCILE_SIGN after 35 attempts, with no receipt or independent decision. The original deadline remains 2027-01-01T02:15:13.372Z. Its complete 73-entry audit and historical authority passed independent contract review.
+
+The scheduler was continuing to wake, but an older signing intent kept it in receipt lookup after a specifically identified quota refusal that occurred before signing. The candidate requires that exact run, source provenance and audit entries 33 to 35, then performs a fresh private lookup under the current live lease. It appends a distinct LEGACY_REJECTED_BEFORE_SIGNING proof and schedules a fresh observation. It preserves the original authority, publication fence, audit prefix, counters and deadline. Unknown effects and any later lost signing acknowledgement remain lookup-only.
+
+Local validation passed 55 controller tests, including six legacy cases, native workerd checks and the current 90-day cross-service fixture with one signer call, one receipt lookup and zero publication requests. The [source report](evidence/agentproof-legacy-refusal-source-20261230.json) binds all 28 recovery source/check files and explicitly identifies the older AP/OpsTruth checks retained against unchanged inputs. It does not claim those repository suites were rerun.
+
+The DoneState candidate is not deployed and still needs its protected exact-head checks. The separate [AgentProof source rollout](evidence/recovery-20261230/ap-source-rollout-acceptance.json) preserves disabled public execution and does not establish release acceptance. A genuine receipt, independently signed OpsTruth decision and original durable settlement remain required. [The migration provenance note](../services/release-controller/docs/legacy-refusal-provenance-20261230.md) records the bounded source proof.
+
+### Earlier candidate from 29 December 2026
+
+[E-168](evidence/agentproof-typed-quota-checkpoint-20261229.json) binds the 29 December candidate's exact 26-file source inventory and distinct AP34/DS49/OpsTruth root-and-service checks. The original 90-day lost-acknowledgement fixture retains one signing call, one lookup and zero publication requests. The added typed-quota fixture made two signing RPC attempts but issued and persisted only one receipt, followed by one lookup; it made no publication request.
 
 [Fresh isolated root validation](evidence/ap-ds-fresh-offline-root-20261229.json) completed at `2026-12-29T04:04:24Z`: both AgentProof and DoneState passed a fresh offline `npm ci` and full `npm run check`. AgentProof ran 78 compiled and 22 script tests; DoneState ran 16 CI-policy and 107 root/script tests. The caches started empty and were seeded only with original npm tarballs verified against exact lockfile integrity. AP/DS native service runtime and dry-run checks remain pending normal A5 guard admission; these private root results do not replace protected CI. The source report preserves the earlier guard refusal and separate service evidence.
 

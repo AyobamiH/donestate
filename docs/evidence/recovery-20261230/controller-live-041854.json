@@ -1,0 +1,1499 @@
+{
+  "schema": "donestate.release-canary-run.v1",
+  "runId": "12741172-631f-47b4-88c2-a63eeb1f9574",
+  "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+  "githubRunId": "39124373253",
+  "subject": {
+    "schema": "agentproof.release.subject.v1",
+    "owner": "AyobamiH",
+    "repository": "agentproof-release-canary",
+    "ownerId": 47716486,
+    "repositoryId": 1423718326,
+    "releaseId": 416342082,
+    "tagName": "v0.0.0-rc.2026101801",
+    "tagCommit": "1231076c12485a02fae3c38b0b850a25274985d5",
+    "packageAssetId": 653036082,
+    "packageAssetName": "agentproof-disposable-canary.tgz",
+    "packageDigest": "sha256:064f989c25b86269004401959b1e2aa68cc0b3acbf310ba647b892aa5e28b186",
+    "provenanceAssetId": 653046879,
+    "provenanceDigest": "sha256:fa76d7de87ba327ccd81943563af7daed1c87775e049e52a047df59c5b1475b4",
+    "provider": "github",
+    "prerelease": true,
+    "makeLatest": false
+  },
+  "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+  "trustPins": [
+    "sha256:7bcdd49fd3025d805fe73c063b56ee9576b2b15b82d72cf29ee392d31698631d",
+    "sha256:59e12c7560667e99a3140cea9181cadbcb7aa023c7328ea76f39780698a1d36a",
+    "sha256:b365bc88efe4e02f7af22210b961fb6f801dece1ee5df736f9018ad0a6c8af5c",
+    "sha256:08f70564dbfe6e78ecbf2e8f8a5da552cfa58f3888a2e6326defca5f237dc4f1",
+    "sha256:ced7fb1c1fde59a6b3fb1379328bc8d00620b53332611565302fcfb5070b2795"
+  ],
+  "trustDigest": "15f2d598f708e071754bf5a4d3a1f95e79404a1d14cd8d3070e4d924e96c023b",
+  "status": "AUTHORISED",
+  "authorisedAt": "2026-10-18T10:15:35.216Z",
+  "receipt": null,
+  "handoff": null,
+  "decision": null,
+  "outcome": null,
+  "handoffHistory": [],
+  "audit": [
+    {
+      "sequence": 1,
+      "action": "authorise_exact_release",
+      "at": "2026-10-18T10:15:35.216Z",
+      "previousDigest": null,
+      "detail": {
+        "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+        "trustDigest": "b8c9b24d55153c700979453e25377cd018bb0214b08fdd1b49f3937a9c8b5511"
+      },
+      "digest": "e8f9c65b3de9f9bfa7db2fe04305bcc90ee14f113e952567a179219f835e376d"
+    },
+    {
+      "sequence": 2,
+      "action": "resume_unexecuted_authorisation",
+      "at": "2026-10-18T11:43:35.411Z",
+      "previousDigest": "e8f9c65b3de9f9bfa7db2fe04305bcc90ee14f113e952567a179219f835e376d",
+      "detail": {
+        "previousGithubRunId": "39118530819",
+        "githubRunId": "39124373253",
+        "previousTrustDigest": "b8c9b24d55153c700979453e25377cd018bb0214b08fdd1b49f3937a9c8b5511",
+        "trustDigest": "15f2d598f708e071754bf5a4d3a1f95e79404a1d14cd8d3070e4d924e96c023b",
+        "reservationDigest": "0aac05689aa2260a66f13dafe3645ff28da5dd220d082075006f3d0d4f08edf7"
+      },
+      "digest": "18ad7877a9d0b4da762a93292043331ff9da31efc5d201f54c014a14d723d9b4"
+    },
+    {
+      "sequence": 3,
+      "action": "begin_published_readback_recovery",
+      "at": "2026-12-29T02:15:13.372Z",
+      "previousDigest": "18ad7877a9d0b4da762a93292043331ff9da31efc5d201f54c014a14d723d9b4",
+      "detail": {
+        "policyDigest": "d334bf3f9a49e80db97f66cb1cf92fb5c839b3d9f72d7c46750b804deb7a1adf",
+        "completionDigest": "d5f60028161f7613229e83a06c19e46ccc0358d2aef00ef2c38f2dbdee47ec81",
+        "recoveryAuthorisationDigest": "ddbc2c03fc5dd167aade880669264df5d21bbe91692d74adbdfe348b92a20304"
+      },
+      "digest": "91b4f0a4089810b0677e0670a24d9fd23de37f74648b2c59c2a130b5cce60eda"
+    },
+    {
+      "sequence": 4,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T02:15:13.398Z",
+      "previousDigest": "91b4f0a4089810b0677e0670a24d9fd23de37f74648b2c59c2a130b5cce60eda",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 1,
+        "nextWakeAt": "2026-12-29T02:16:43.398Z"
+      },
+      "digest": "9bb96366850a2962205ac4f5240f728ca8915c340863cc0a224639dd3a4c1830"
+    },
+    {
+      "sequence": 5,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T02:15:13.952Z",
+      "previousDigest": "9bb96366850a2962205ac4f5240f728ca8915c340863cc0a224639dd3a4c1830",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 1,
+        "nextWakeAt": "2026-12-29T02:16:13.952Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798512930,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "842cc50b122628a91e2e4e91823c6443a888400d5dba6b3a7914b5e8508dd64f"
+    },
+    {
+      "sequence": 6,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T02:16:13.952Z",
+      "previousDigest": "842cc50b122628a91e2e4e91823c6443a888400d5dba6b3a7914b5e8508dd64f",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 2,
+        "nextWakeAt": "2026-12-29T02:17:43.952Z"
+      },
+      "digest": "642e80479b4850b9f25678cdfd9683eef97bbf17a120e73301a4b4049224f0b4"
+    },
+    {
+      "sequence": 7,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T02:16:14.116Z",
+      "previousDigest": "642e80479b4850b9f25678cdfd9683eef97bbf17a120e73301a4b4049224f0b4",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 2,
+        "nextWakeAt": "2026-12-29T02:18:14.116Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798512930,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "eb2c06cff5fa7f2d21b6e2afa7da3a6685f4636b60b2fbf2f738252cacad9d96"
+    },
+    {
+      "sequence": 8,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T02:18:14.149Z",
+      "previousDigest": "eb2c06cff5fa7f2d21b6e2afa7da3a6685f4636b60b2fbf2f738252cacad9d96",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 3,
+        "nextWakeAt": "2026-12-29T02:19:44.149Z"
+      },
+      "digest": "faf915ac84ca5ce1bcced7a7737104a0928a6d2fba6dff3fee0100f3700661a0"
+    },
+    {
+      "sequence": 9,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T02:18:14.379Z",
+      "previousDigest": "faf915ac84ca5ce1bcced7a7737104a0928a6d2fba6dff3fee0100f3700661a0",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 3,
+        "nextWakeAt": "2026-12-29T02:22:14.379Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798512930,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "51e34e5e2aaa42eb0b61b8eeb2f38a64c25e0de7ddbc40fc08ff50f7f9e5cc93"
+    },
+    {
+      "sequence": 10,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T02:22:14.379Z",
+      "previousDigest": "51e34e5e2aaa42eb0b61b8eeb2f38a64c25e0de7ddbc40fc08ff50f7f9e5cc93",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 4,
+        "nextWakeAt": "2026-12-29T02:23:44.379Z"
+      },
+      "digest": "9b869959ede6dd361b5f519b27a45dd1fcfab8fa050e754ebf6421989bddc665"
+    },
+    {
+      "sequence": 11,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T02:22:14.585Z",
+      "previousDigest": "9b869959ede6dd361b5f519b27a45dd1fcfab8fa050e754ebf6421989bddc665",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 4,
+        "nextWakeAt": "2026-12-29T02:30:14.585Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798512423,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "7458701285455ea79c03e9e7985e319554644fc7cc99d5eedf3d64d284a8f777"
+    },
+    {
+      "sequence": 12,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T02:30:14.585Z",
+      "previousDigest": "7458701285455ea79c03e9e7985e319554644fc7cc99d5eedf3d64d284a8f777",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 5,
+        "nextWakeAt": "2026-12-29T02:31:44.585Z"
+      },
+      "digest": "44a9e3525bae115be60d9b265fe5644312b4e363d5ab2d161d4d6178add3f934"
+    },
+    {
+      "sequence": 13,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T02:30:14.796Z",
+      "previousDigest": "44a9e3525bae115be60d9b265fe5644312b4e363d5ab2d161d4d6178add3f934",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 5,
+        "nextWakeAt": "2026-12-29T02:46:14.796Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798512930,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "3dbecb29f1700e4c4d815cbb6a92a6d2ce97a7bb81e7561ef8bc7d43031c1f44"
+    },
+    {
+      "sequence": 14,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T02:46:14.796Z",
+      "previousDigest": "3dbecb29f1700e4c4d815cbb6a92a6d2ce97a7bb81e7561ef8bc7d43031c1f44",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 6,
+        "nextWakeAt": "2026-12-29T02:47:44.796Z"
+      },
+      "digest": "b229a716ee318592b886804b06992eb843585b3a8ce2db36b59f7f3a60442190"
+    },
+    {
+      "sequence": 15,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T02:46:15.025Z",
+      "previousDigest": "b229a716ee318592b886804b06992eb843585b3a8ce2db36b59f7f3a60442190",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 6,
+        "nextWakeAt": "2026-12-29T03:18:15.025Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798512930,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "a4469db65e4e93641222e8a3174e0c92fb684a3c1be9b59198847292c14f9cd7"
+    },
+    {
+      "sequence": 16,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T03:18:15.058Z",
+      "previousDigest": "a4469db65e4e93641222e8a3174e0c92fb684a3c1be9b59198847292c14f9cd7",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 7,
+        "nextWakeAt": "2026-12-29T03:19:45.058Z"
+      },
+      "digest": "27546fd89a93b92d3ee5e518205fe37687fba14994a7ee8a0b1d107927f7a89f"
+    },
+    {
+      "sequence": 17,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T03:18:15.353Z",
+      "previousDigest": "27546fd89a93b92d3ee5e518205fe37687fba14994a7ee8a0b1d107927f7a89f",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 7,
+        "nextWakeAt": "2026-12-29T04:18:15.353Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798516530,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "c70046f42367a12d4134178f41d80f6a9034a1b213f1473155c84d9233ced657"
+    },
+    {
+      "sequence": 18,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T04:18:15.386Z",
+      "previousDigest": "c70046f42367a12d4134178f41d80f6a9034a1b213f1473155c84d9233ced657",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 8,
+        "nextWakeAt": "2026-12-29T04:19:45.386Z"
+      },
+      "digest": "83a0fa5dde87e7363eb4e69b802da3afa63375e080f6774630dfaff7eed30cfc"
+    },
+    {
+      "sequence": 19,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T04:18:15.649Z",
+      "previousDigest": "83a0fa5dde87e7363eb4e69b802da3afa63375e080f6774630dfaff7eed30cfc",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 8,
+        "nextWakeAt": "2026-12-29T05:18:15.649Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798519633,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "e4aa9de104c92ca0e90340397949be74f53466f8a612cca508f905066f5fce67"
+    },
+    {
+      "sequence": 20,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T05:18:15.683Z",
+      "previousDigest": "e4aa9de104c92ca0e90340397949be74f53466f8a612cca508f905066f5fce67",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 9,
+        "nextWakeAt": "2026-12-29T05:19:45.683Z"
+      },
+      "digest": "c95b815b8ded51e0ed1f97ecd855daccc0721c0494fed3eccdba45a56454ce84"
+    },
+    {
+      "sequence": 21,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T05:18:16.051Z",
+      "previousDigest": "c95b815b8ded51e0ed1f97ecd855daccc0721c0494fed3eccdba45a56454ce84",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 9,
+        "nextWakeAt": "2026-12-29T06:18:16.051Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798523254,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "754a8cfebb2f493b80145668ebeaa3ce490fcc8b0ab17d192f84ff54f36cacc4"
+    },
+    {
+      "sequence": 22,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T06:18:16.083Z",
+      "previousDigest": "754a8cfebb2f493b80145668ebeaa3ce490fcc8b0ab17d192f84ff54f36cacc4",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 10,
+        "nextWakeAt": "2026-12-29T06:19:46.083Z"
+      },
+      "digest": "b31508d2ac71b5308cdd140e3ea8d3455315de59776502232de38b9ba6075ef7"
+    },
+    {
+      "sequence": 23,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T06:18:16.746Z",
+      "previousDigest": "b31508d2ac71b5308cdd140e3ea8d3455315de59776502232de38b9ba6075ef7",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 10,
+        "nextWakeAt": "2026-12-29T07:18:16.746Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798527490,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "e950e772b73abc25084c38e8326cc2bfbad67c60e5e42f1ee2708f9cf68e052f"
+    },
+    {
+      "sequence": 24,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T07:18:16.778Z",
+      "previousDigest": "e950e772b73abc25084c38e8326cc2bfbad67c60e5e42f1ee2708f9cf68e052f",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 11,
+        "nextWakeAt": "2026-12-29T07:19:46.778Z"
+      },
+      "digest": "1f59b259947a9aeb561dbd32a5f4a920f2531af590d6d653f2d3e58df9ad87f6"
+    },
+    {
+      "sequence": 25,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T07:18:17.107Z",
+      "previousDigest": "1f59b259947a9aeb561dbd32a5f4a920f2531af590d6d653f2d3e58df9ad87f6",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 11,
+        "nextWakeAt": "2026-12-29T08:18:17.107Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798531071,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "e3e6cd81d3f0ccb7d429ed3f1323fd7882df1dd341e9ba0ef7db742607a244d7"
+    },
+    {
+      "sequence": 26,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T08:18:17.138Z",
+      "previousDigest": "e3e6cd81d3f0ccb7d429ed3f1323fd7882df1dd341e9ba0ef7db742607a244d7",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 12,
+        "nextWakeAt": "2026-12-29T08:19:47.138Z"
+      },
+      "digest": "a7aa72a26e6d5f2dcec8232424e47c66bb2eeea05870c4f74dcbf10a86e2a1c6"
+    },
+    {
+      "sequence": 27,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T08:18:17.427Z",
+      "previousDigest": "a7aa72a26e6d5f2dcec8232424e47c66bb2eeea05870c4f74dcbf10a86e2a1c6",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 12,
+        "nextWakeAt": "2026-12-29T09:18:17.427Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798535382,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "96468e21299f2a6e3dcf075739a7b4a5351cd98e513f124b9ec8b2ea22284787"
+    },
+    {
+      "sequence": 28,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T09:18:17.459Z",
+      "previousDigest": "96468e21299f2a6e3dcf075739a7b4a5351cd98e513f124b9ec8b2ea22284787",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 13,
+        "nextWakeAt": "2026-12-29T09:19:47.459Z"
+      },
+      "digest": "d1005c41f6e7f1eaab5b4bfcaff851bd7a204ed6b05185afd789b86c10ab607d"
+    },
+    {
+      "sequence": 29,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T09:18:17.722Z",
+      "previousDigest": "d1005c41f6e7f1eaab5b4bfcaff851bd7a204ed6b05185afd789b86c10ab607d",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 13,
+        "nextWakeAt": "2026-12-29T10:18:17.722Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798538855,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "465002220baf7a6173f8ec4289101df28a077a33254b4be0b375d073575aa568"
+    },
+    {
+      "sequence": 30,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T10:18:17.754Z",
+      "previousDigest": "465002220baf7a6173f8ec4289101df28a077a33254b4be0b375d073575aa568",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 14,
+        "nextWakeAt": "2026-12-29T10:19:47.754Z"
+      },
+      "digest": "3530eb3b4ff70ef13e2a1d0005c5d6106f93ea564c23c39d612b6c65e0030402"
+    },
+    {
+      "sequence": 31,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T10:18:17.996Z",
+      "previousDigest": "3530eb3b4ff70ef13e2a1d0005c5d6106f93ea564c23c39d612b6c65e0030402",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 14,
+        "nextWakeAt": "2026-12-29T11:18:17.996Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798541902,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "a2e765bfb2060171e5cc58b71686310ed93b8eb3b4badfec7b7ebab31924fda3"
+    },
+    {
+      "sequence": 32,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T11:18:18.029Z",
+      "previousDigest": "a2e765bfb2060171e5cc58b71686310ed93b8eb3b4badfec7b7ebab31924fda3",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 15,
+        "nextWakeAt": "2026-12-29T11:19:48.029Z"
+      },
+      "digest": "a228014ab5d61063fd726df38f6bc37c47be8bd702e41092ddb37eca129214d6"
+    },
+    {
+      "sequence": 33,
+      "action": "record_fresh_release_readback",
+      "at": "2026-12-29T11:18:19.150Z",
+      "previousDigest": "a228014ab5d61063fd726df38f6bc37c47be8bd702e41092ddb37eca129214d6",
+      "detail": {
+        "completionDigest": "d5f60028161f7613229e83a06c19e46ccc0358d2aef00ef2c38f2dbdee47ec81",
+        "observationDigest": "36bfc2e677cbb19e602e7d1bc576273b3b9c11257c59397c7d867b1522eff5a9",
+        "handoffDigest": null
+      },
+      "digest": "601776e6744f37467b0fa1886b0f4eeda903b869ee3636b775258c7b8d63b40e"
+    },
+    {
+      "sequence": 34,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T11:18:20.150Z",
+      "previousDigest": "601776e6744f37467b0fa1886b0f4eeda903b869ee3636b775258c7b8d63b40e",
+      "detail": {
+        "stage": "SIGN",
+        "attempt": 16,
+        "nextWakeAt": "2026-12-29T11:19:50.150Z"
+      },
+      "digest": "6d89ab6827d16452c4cd8d9a413e781a2037fa632b2d3ccc75b267be578c2345"
+    },
+    {
+      "sequence": 35,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T11:18:20.340Z",
+      "previousDigest": "6d89ab6827d16452c4cd8d9a413e781a2037fa632b2d3ccc75b267be578c2345",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "SIGN",
+        "attempt": 16,
+        "nextWakeAt": "2026-12-29T12:18:20.340Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798545318,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "ac755aa6e9bb53e4b043d2c37e5e801ae90425f7267d5c7c014e9da25aa3c1f5"
+    },
+    {
+      "sequence": 36,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T12:18:20.377Z",
+      "previousDigest": "ac755aa6e9bb53e4b043d2c37e5e801ae90425f7267d5c7c014e9da25aa3c1f5",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 17,
+        "nextWakeAt": "2026-12-29T12:19:50.377Z"
+      },
+      "digest": "f69dc1c10fb4fd3f92d4751d3e406f7c7b08a50af26fe5996dff19f30e2b4396"
+    },
+    {
+      "sequence": 37,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T12:18:20.648Z",
+      "previousDigest": "f69dc1c10fb4fd3f92d4751d3e406f7c7b08a50af26fe5996dff19f30e2b4396",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 17,
+        "nextWakeAt": "2026-12-29T13:18:20.648Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798547341,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "fd7fbdcc772d52e84481014c1a689db262562319598c579619d3d89e3f89b71e"
+    },
+    {
+      "sequence": 38,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T13:18:20.685Z",
+      "previousDigest": "fd7fbdcc772d52e84481014c1a689db262562319598c579619d3d89e3f89b71e",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 18,
+        "nextWakeAt": "2026-12-29T13:19:50.685Z"
+      },
+      "digest": "4934f99bffbf502d4915b824c669e245798787c679280cdae3b0998d5b83b52d"
+    },
+    {
+      "sequence": 39,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T13:18:20.966Z",
+      "previousDigest": "4934f99bffbf502d4915b824c669e245798787c679280cdae3b0998d5b83b52d",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 18,
+        "nextWakeAt": "2026-12-29T14:18:20.966Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798552847,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "e854ddcc028dd94ddaf6e7d7e1934c722b54c5f7243b792b6e0a17c7537043ce"
+    },
+    {
+      "sequence": 40,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T14:18:21.000Z",
+      "previousDigest": "e854ddcc028dd94ddaf6e7d7e1934c722b54c5f7243b792b6e0a17c7537043ce",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 19,
+        "nextWakeAt": "2026-12-29T14:19:51.000Z"
+      },
+      "digest": "1dea9f996178bd6db3abcc21aa62fad8f9f99d614c6e588d99eb106e7e9e532f"
+    },
+    {
+      "sequence": 41,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T14:18:21.293Z",
+      "previousDigest": "1dea9f996178bd6db3abcc21aa62fad8f9f99d614c6e588d99eb106e7e9e532f",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 19,
+        "nextWakeAt": "2026-12-29T15:18:21.293Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798556443,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "234f9723945f2a229b61f91b79bd4c64d6b7702a6ffd9d1f83e6ddc1298dac70"
+    },
+    {
+      "sequence": 42,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T15:18:21.328Z",
+      "previousDigest": "234f9723945f2a229b61f91b79bd4c64d6b7702a6ffd9d1f83e6ddc1298dac70",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 20,
+        "nextWakeAt": "2026-12-29T15:19:51.328Z"
+      },
+      "digest": "9459e41aeaa0fb7a9100e3ce4929dd822649946da2db42d3b0304ea42e761597"
+    },
+    {
+      "sequence": 43,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T15:18:21.647Z",
+      "previousDigest": "9459e41aeaa0fb7a9100e3ce4929dd822649946da2db42d3b0304ea42e761597",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 20,
+        "nextWakeAt": "2026-12-29T16:18:21.647Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798560580,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "2a1e30209f4566defa23f443d40eaeebd6fbed6c89e3dc7c95e239cb39040f0c"
+    },
+    {
+      "sequence": 44,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T16:18:21.686Z",
+      "previousDigest": "2a1e30209f4566defa23f443d40eaeebd6fbed6c89e3dc7c95e239cb39040f0c",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 21,
+        "nextWakeAt": "2026-12-29T16:19:51.686Z"
+      },
+      "digest": "cdc01f3dd0c7058619ce5850ce6e589900b6935d00be099821e10735200af136"
+    },
+    {
+      "sequence": 45,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T16:18:21.964Z",
+      "previousDigest": "cdc01f3dd0c7058619ce5850ce6e589900b6935d00be099821e10735200af136",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 21,
+        "nextWakeAt": "2026-12-29T17:18:21.964Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798564208,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "a80777c82b8bdb965aa5ec7487ed0c25615a1dc9633e8423279c03177a0a347a"
+    },
+    {
+      "sequence": 46,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T17:18:22.003Z",
+      "previousDigest": "a80777c82b8bdb965aa5ec7487ed0c25615a1dc9633e8423279c03177a0a347a",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 22,
+        "nextWakeAt": "2026-12-29T17:19:52.003Z"
+      },
+      "digest": "4322f9317feab88ab74bcd6c7f55192dc6ade4c6c8fde1c8ba0f5a486f6beb0a"
+    },
+    {
+      "sequence": 47,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T17:18:22.289Z",
+      "previousDigest": "4322f9317feab88ab74bcd6c7f55192dc6ade4c6c8fde1c8ba0f5a486f6beb0a",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 22,
+        "nextWakeAt": "2026-12-29T18:18:22.289Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798567789,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "91a896b743d6873d622825e336f15701c0bd360bb34f90a65d65d0807c9d2bd6"
+    },
+    {
+      "sequence": 48,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T18:18:22.328Z",
+      "previousDigest": "91a896b743d6873d622825e336f15701c0bd360bb34f90a65d65d0807c9d2bd6",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 23,
+        "nextWakeAt": "2026-12-29T18:19:52.328Z"
+      },
+      "digest": "889dc67999827e0f5044e8ae6bf831c999402b3073de6c922ee99220e67feff9"
+    },
+    {
+      "sequence": 49,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T18:18:22.637Z",
+      "previousDigest": "889dc67999827e0f5044e8ae6bf831c999402b3073de6c922ee99220e67feff9",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 23,
+        "nextWakeAt": "2026-12-29T19:18:22.637Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798571391,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "218ad4c82c59db38c698a384df0e75be604d189946200a2ed569b1d45cdac17a"
+    },
+    {
+      "sequence": 50,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T19:18:22.676Z",
+      "previousDigest": "218ad4c82c59db38c698a384df0e75be604d189946200a2ed569b1d45cdac17a",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 24,
+        "nextWakeAt": "2026-12-29T19:19:52.676Z"
+      },
+      "digest": "b38782683ec40e451f0a71d95adb6d9113735f8040043da6e1df0bef4bf59272"
+    },
+    {
+      "sequence": 51,
+      "action": "record_fresh_release_readback",
+      "at": "2026-12-29T19:18:23.851Z",
+      "previousDigest": "b38782683ec40e451f0a71d95adb6d9113735f8040043da6e1df0bef4bf59272",
+      "detail": {
+        "completionDigest": "d5f60028161f7613229e83a06c19e46ccc0358d2aef00ef2c38f2dbdee47ec81",
+        "observationDigest": "d4e5c87dd5c5bb75c58a7b699ef9774f31b114e117340c61c21dd4dff5d122f1",
+        "handoffDigest": null
+      },
+      "digest": "2d23028873bc738585514750e3a2d1fcf52dccdfec39ccde3b3105819686ae45"
+    },
+    {
+      "sequence": 52,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T19:18:24.851Z",
+      "previousDigest": "2d23028873bc738585514750e3a2d1fcf52dccdfec39ccde3b3105819686ae45",
+      "detail": {
+        "stage": "RECONCILE_SIGN",
+        "attempt": 25,
+        "nextWakeAt": "2026-12-29T19:19:54.851Z"
+      },
+      "digest": "3d6ae54b788946db1356475d1c8c749df9e149d0bb0bc83a90dc0df1fead4060"
+    },
+    {
+      "sequence": 53,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T19:18:25.001Z",
+      "previousDigest": "3d6ae54b788946db1356475d1c8c749df9e149d0bb0bc83a90dc0df1fead4060",
+      "detail": {
+        "reasonCode": "recovery_receipt_not_observed",
+        "stage": "RECONCILE_SIGN",
+        "attempt": 25,
+        "nextWakeAt": "2026-12-29T20:18:25.001Z"
+      },
+      "digest": "c6fc9ced55ec954aa17dae26ba40e0b79e0db3ac4204db2e7c2a32248f78e55f"
+    },
+    {
+      "sequence": 54,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T20:18:25.046Z",
+      "previousDigest": "c6fc9ced55ec954aa17dae26ba40e0b79e0db3ac4204db2e7c2a32248f78e55f",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 26,
+        "nextWakeAt": "2026-12-29T20:19:55.046Z"
+      },
+      "digest": "528aff3d79ddd53a3fb4d2ea7781c35ab04a41e51af9ab4ff3e2f47cb6171a56"
+    },
+    {
+      "sequence": 55,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T20:18:25.913Z",
+      "previousDigest": "528aff3d79ddd53a3fb4d2ea7781c35ab04a41e51af9ab4ff3e2f47cb6171a56",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 26,
+        "nextWakeAt": "2026-12-29T21:18:25.913Z",
+        "diagnostic": {
+          "endpoint": "tag",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798578597,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "7b8afbf5cf078d690c1e8178d620e43dd822e44b155da488334a8f31741940e4"
+    },
+    {
+      "sequence": 56,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T21:18:25.953Z",
+      "previousDigest": "7b8afbf5cf078d690c1e8178d620e43dd822e44b155da488334a8f31741940e4",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 27,
+        "nextWakeAt": "2026-12-29T21:19:55.953Z"
+      },
+      "digest": "3a01c0d5d07538f51e218229ce0cc17c14bc27343c79f33185e21dee0415844f"
+    },
+    {
+      "sequence": 57,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T21:18:26.286Z",
+      "previousDigest": "3a01c0d5d07538f51e218229ce0cc17c14bc27343c79f33185e21dee0415844f",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 27,
+        "nextWakeAt": "2026-12-29T22:18:26.286Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798582230,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "75abee6430a2ca27bb2867a0236aaeb8b7cccc36c4507e97962793db37046ea4"
+    },
+    {
+      "sequence": 58,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T22:18:26.326Z",
+      "previousDigest": "75abee6430a2ca27bb2867a0236aaeb8b7cccc36c4507e97962793db37046ea4",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 28,
+        "nextWakeAt": "2026-12-29T22:19:56.326Z"
+      },
+      "digest": "957aed6f0d75fcb1869d86ff65d1c207a3656ab10448f82d1de06473f43d2617"
+    },
+    {
+      "sequence": 59,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T22:18:26.610Z",
+      "previousDigest": "957aed6f0d75fcb1869d86ff65d1c207a3656ab10448f82d1de06473f43d2617",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 28,
+        "nextWakeAt": "2026-12-29T23:18:26.610Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798585801,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "0b85b2bda10f1a505647f3a2cc00557452c7be16e76b08d1bd9f49a67ac2db66"
+    },
+    {
+      "sequence": 60,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-29T23:18:26.647Z",
+      "previousDigest": "0b85b2bda10f1a505647f3a2cc00557452c7be16e76b08d1bd9f49a67ac2db66",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 29,
+        "nextWakeAt": "2026-12-29T23:19:56.647Z"
+      },
+      "digest": "71320ffb0258bd6747b1971f8bbaf405038d791358b841ebddd8dc82c070406e"
+    },
+    {
+      "sequence": 61,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-29T23:18:26.950Z",
+      "previousDigest": "71320ffb0258bd6747b1971f8bbaf405038d791358b841ebddd8dc82c070406e",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 29,
+        "nextWakeAt": "2026-12-30T00:18:26.950Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798589438,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "cf211651be4778024996d80aa1deccf8d661879cdea8d9f303226c759c8f39b7"
+    },
+    {
+      "sequence": 62,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-30T00:18:26.989Z",
+      "previousDigest": "cf211651be4778024996d80aa1deccf8d661879cdea8d9f303226c759c8f39b7",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 30,
+        "nextWakeAt": "2026-12-30T00:19:56.989Z"
+      },
+      "digest": "3cf95977cfd703706776270c02cc4327b0ed9d2cac25d55dfe2b630f3974c4f9"
+    },
+    {
+      "sequence": 63,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-30T00:18:27.293Z",
+      "previousDigest": "3cf95977cfd703706776270c02cc4327b0ed9d2cac25d55dfe2b630f3974c4f9",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 30,
+        "nextWakeAt": "2026-12-30T01:18:27.293Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798593003,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "7d7793c37c39706c676405b89ca1f1f3da80733be24d499aa2f1334f5b130f90"
+    },
+    {
+      "sequence": 64,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-30T01:18:27.330Z",
+      "previousDigest": "7d7793c37c39706c676405b89ca1f1f3da80733be24d499aa2f1334f5b130f90",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 31,
+        "nextWakeAt": "2026-12-30T01:19:57.330Z"
+      },
+      "digest": "8f185257926a784fe38e997f289e7e408b415e782cb1aa78b3be2269b47da24b"
+    },
+    {
+      "sequence": 65,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-30T01:18:27.605Z",
+      "previousDigest": "8f185257926a784fe38e997f289e7e408b415e782cb1aa78b3be2269b47da24b",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 31,
+        "nextWakeAt": "2026-12-30T02:18:27.605Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798596701,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "718f0a9211bbb9e696e7a783e74b14dfaaa428876aec3c210600cd59376e018d"
+    },
+    {
+      "sequence": 66,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-30T02:18:27.645Z",
+      "previousDigest": "718f0a9211bbb9e696e7a783e74b14dfaaa428876aec3c210600cd59376e018d",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 32,
+        "nextWakeAt": "2026-12-30T02:19:57.645Z"
+      },
+      "digest": "328794c076ec6ec4e50ed1772bb899fa899a33f42d3c9060547b79ac70b3802e"
+    },
+    {
+      "sequence": 67,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-30T02:18:28.085Z",
+      "previousDigest": "328794c076ec6ec4e50ed1772bb899fa899a33f42d3c9060547b79ac70b3802e",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 32,
+        "nextWakeAt": "2026-12-30T03:18:28.085Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798600301,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "79dba19a051e03cf33f80dfbb0a2a88617527100040f69fb1d87586e440d6140"
+    },
+    {
+      "sequence": 68,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-30T03:18:28.119Z",
+      "previousDigest": "79dba19a051e03cf33f80dfbb0a2a88617527100040f69fb1d87586e440d6140",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 33,
+        "nextWakeAt": "2026-12-30T03:19:58.119Z"
+      },
+      "digest": "aaed46a0bbc20dfb115ce7c0761b0894a95c6ca0cad94361a31214a1ac145496"
+    },
+    {
+      "sequence": 69,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-30T03:18:28.393Z",
+      "previousDigest": "aaed46a0bbc20dfb115ce7c0761b0894a95c6ca0cad94361a31214a1ac145496",
+      "detail": {
+        "reasonCode": "public_readback_unavailable",
+        "stage": "OBSERVE",
+        "attempt": 33,
+        "nextWakeAt": "2026-12-30T04:18:28.393Z",
+        "diagnostic": {
+          "endpoint": "repository",
+          "upstreamStatus": 403,
+          "rateLimitRemaining": 0,
+          "rateLimitReset": 1798603812,
+          "retryAfterSeconds": null
+        }
+      },
+      "digest": "8b4aec649060a2c504eb1d3f585967c683153b9a59e72642a69b08a25f4f384d"
+    },
+    {
+      "sequence": 70,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-30T04:18:28.432Z",
+      "previousDigest": "8b4aec649060a2c504eb1d3f585967c683153b9a59e72642a69b08a25f4f384d",
+      "detail": {
+        "stage": "OBSERVE",
+        "attempt": 34,
+        "nextWakeAt": "2026-12-30T04:19:58.432Z"
+      },
+      "digest": "4f8db996deedab0215a418116d77415e14d6312f51b18696410e5428d5b2bbae"
+    },
+    {
+      "sequence": 71,
+      "action": "record_fresh_release_readback",
+      "at": "2026-12-30T04:18:29.227Z",
+      "previousDigest": "4f8db996deedab0215a418116d77415e14d6312f51b18696410e5428d5b2bbae",
+      "detail": {
+        "completionDigest": "d5f60028161f7613229e83a06c19e46ccc0358d2aef00ef2c38f2dbdee47ec81",
+        "observationDigest": "f20811c7c8dc002189e4fd1b1ed73a5c9732dbc6c83acf0fbef261a3ae5b9a2e",
+        "handoffDigest": null
+      },
+      "digest": "0d928dc463cfbc814935492028536179bb589695fc6f6cc6b1512348b4894f9d"
+    },
+    {
+      "sequence": 72,
+      "action": "attempt_published_readback_recovery",
+      "at": "2026-12-30T04:18:30.227Z",
+      "previousDigest": "0d928dc463cfbc814935492028536179bb589695fc6f6cc6b1512348b4894f9d",
+      "detail": {
+        "stage": "RECONCILE_SIGN",
+        "attempt": 35,
+        "nextWakeAt": "2026-12-30T04:20:00.227Z"
+      },
+      "digest": "340a2f771be92ebb3efe0d725d978bf95eb19d0092626b6f63e32c19ed163cca"
+    },
+    {
+      "sequence": 73,
+      "action": "retry_published_readback_recovery",
+      "at": "2026-12-30T04:18:30.364Z",
+      "previousDigest": "340a2f771be92ebb3efe0d725d978bf95eb19d0092626b6f63e32c19ed163cca",
+      "detail": {
+        "reasonCode": "recovery_receipt_not_observed",
+        "stage": "RECONCILE_SIGN",
+        "attempt": 35,
+        "nextWakeAt": "2026-12-30T05:18:30.364Z"
+      },
+      "digest": "caf64a0492005500ba9fdd6a63fea80d3be578af4a50ceab8b670b5ac6e5047d"
+    }
+  ],
+  "executionNotBefore": "2026-10-18T11:43:35.411Z",
+  "recoveryEvidenceDigest": "19327e7a08c35feaa551248f9774a65d59cf8cf1c9b9af431727c3584895ce7e",
+  "recoveryReservation": {
+    "schema": "agentproof.release-reservation.v1",
+    "state": "reserved",
+    "recoveryPolicy": {
+      "fingerprint": "sha256:ced7fb1c1fde59a6b3fb1379328bc8d00620b53332611565302fcfb5070b2795",
+      "runId": "12741172-631f-47b4-88c2-a63eeb1f9574"
+    },
+    "requestDigest": "d759326ec04f3e33a4212014a6cab46da1d811747e0ce047e6be05c8dd1a907d",
+    "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+    "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+    "githubRunId": "39124373253",
+    "githubRunAttempt": 1,
+    "workflowCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+    "issuedAt": "2026-10-18T11:43:35.046Z",
+    "expiresAt": "2026-10-18T11:48:35.046Z",
+    "authorityPublicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAE1oky8U/4AGzkVKv1Wtq2v3r/KafucTJ7d84BUzWWXU=\n-----END PUBLIC KEY-----\n",
+    "signatureBase64": "dCZH529ohh/Yc1o1ry8yiL1JSB64E18qHquPOPULw0eZZNIzR5jbGRV6hg4UI2mynBiDK8UUY3f2YfAPs56dAA=="
+  },
+  "recoveryAuthorisation": {
+    "schema": "donestate.release-recovery-authorisation.v1",
+    "runId": "12741172-631f-47b4-88c2-a63eeb1f9574",
+    "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+    "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+    "githubRunId": "39124373253",
+    "githubRunAttempt": 1,
+    "workflowCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+    "reservationDigest": "0aac05689aa2260a66f13dafe3645ff28da5dd220d082075006f3d0d4f08edf7",
+    "authorisationAuditDigest": "18ad7877a9d0b4da762a93292043331ff9da31efc5d201f54c014a14d723d9b4",
+    "issuedAt": "2026-10-18T11:43:35.411Z",
+    "expiresAt": "2026-10-18T11:48:35.046Z",
+    "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA6jYGn21/ClEFMho4fNZ6QT7NOAy/dCTw2CniBXfEcNw=\n-----END PUBLIC KEY-----\n",
+    "signatureBase64": "1JUx/JvZMq+zVGaXu4oYQ/+LvUTYhRpJJgDbJ/hwlnQ3cfiaW2fvQf3oK/8nOeT0AQbWkIPVIOLTG9HcJ0oxAA=="
+  },
+  "authorisationHistory": [
+    {
+      "schema": "donestate.release-canary-run.v1",
+      "runId": "12741172-631f-47b4-88c2-a63eeb1f9574",
+      "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+      "githubRunId": "39118530819",
+      "subject": {
+        "schema": "agentproof.release.subject.v1",
+        "owner": "AyobamiH",
+        "repository": "agentproof-release-canary",
+        "ownerId": 47716486,
+        "repositoryId": 1423718326,
+        "releaseId": 416342082,
+        "tagName": "v0.0.0-rc.2026101801",
+        "tagCommit": "1231076c12485a02fae3c38b0b850a25274985d5",
+        "packageAssetId": 653036082,
+        "packageAssetName": "agentproof-disposable-canary.tgz",
+        "packageDigest": "sha256:064f989c25b86269004401959b1e2aa68cc0b3acbf310ba647b892aa5e28b186",
+        "provenanceAssetId": 653046879,
+        "provenanceDigest": "sha256:fa76d7de87ba327ccd81943563af7daed1c87775e049e52a047df59c5b1475b4",
+        "provider": "github",
+        "prerelease": true,
+        "makeLatest": false
+      },
+      "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+      "trustPins": [
+        "sha256:7bcdd49fd3025d805fe73c063b56ee9576b2b15b82d72cf29ee392d31698631d",
+        "sha256:59e12c7560667e99a3140cea9181cadbcb7aa023c7328ea76f39780698a1d36a",
+        "sha256:b365bc88efe4e02f7af22210b961fb6f801dece1ee5df736f9018ad0a6c8af5c",
+        "sha256:08f70564dbfe6e78ecbf2e8f8a5da552cfa58f3888a2e6326defca5f237dc4f1",
+        "sha256:ced7fb1c1fde59a6b3fb1379328bc8d00620b53332611565302fcfb5070b2795"
+      ],
+      "trustDigest": "b8c9b24d55153c700979453e25377cd018bb0214b08fdd1b49f3937a9c8b5511",
+      "status": "AUTHORISED",
+      "authorisedAt": "2026-10-18T10:15:35.216Z",
+      "receipt": null,
+      "handoff": null,
+      "decision": null,
+      "outcome": null,
+      "handoffHistory": [],
+      "audit": [
+        {
+          "sequence": 1,
+          "action": "authorise_exact_release",
+          "at": "2026-10-18T10:15:35.216Z",
+          "previousDigest": null,
+          "detail": {
+            "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+            "trustDigest": "b8c9b24d55153c700979453e25377cd018bb0214b08fdd1b49f3937a9c8b5511"
+          },
+          "digest": "e8f9c65b3de9f9bfa7db2fe04305bcc90ee14f113e952567a179219f835e376d"
+        }
+      ]
+    }
+  ],
+  "readbackRecovery": {
+    "schema": "donestate.release-readback-recovery.v1",
+    "state": "SCHEDULED",
+    "stage": "RECONCILE_SIGN",
+    "policyDigest": "d334bf3f9a49e80db97f66cb1cf92fb5c839b3d9f72d7c46750b804deb7a1adf",
+    "completionDigest": "d5f60028161f7613229e83a06c19e46ccc0358d2aef00ef2c38f2dbdee47ec81",
+    "attempts": 35,
+    "failures": 32,
+    "startedAt": "2026-12-29T02:15:13.372Z",
+    "deadlineAt": "2027-01-01T02:15:13.372Z",
+    "nextWakeAt": "2026-12-30T05:18:30.364Z",
+    "lease": null,
+    "lastError": {
+      "reasonCode": "recovery_receipt_not_observed",
+      "stage": "RECONCILE_SIGN",
+      "at": "2026-12-30T04:18:30.364Z"
+    },
+    "signIntent": {
+      "state": "ATTEMPT_RECORDED",
+      "at": "2026-12-29T11:18:20.150Z",
+      "requestDigest": "d759326ec04f3e33a4212014a6cab46da1d811747e0ce047e6be05c8dd1a907d",
+      "completionDigest": "d5f60028161f7613229e83a06c19e46ccc0358d2aef00ef2c38f2dbdee47ec81"
+    },
+    "execution": {
+      "request": {
+        "stateDirectory": "/tmp/agentproof-release-canary-39124373253",
+        "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+        "nonce": "release-canary:39124373253",
+        "idempotencyKey": "release-canary:39124373253",
+        "subject": {
+          "schema": "agentproof.release.subject.v1",
+          "owner": "AyobamiH",
+          "repository": "agentproof-release-canary",
+          "ownerId": 47716486,
+          "repositoryId": 1423718326,
+          "releaseId": 416342082,
+          "tagName": "v0.0.0-rc.2026101801",
+          "tagCommit": "1231076c12485a02fae3c38b0b850a25274985d5",
+          "packageAssetId": 653036082,
+          "packageAssetName": "agentproof-disposable-canary.tgz",
+          "packageDigest": "sha256:064f989c25b86269004401959b1e2aa68cc0b3acbf310ba647b892aa5e28b186",
+          "provenanceAssetId": 653046879,
+          "provenanceDigest": "sha256:fa76d7de87ba327ccd81943563af7daed1c87775e049e52a047df59c5b1475b4",
+          "provider": "github",
+          "prerelease": true,
+          "makeLatest": false
+        },
+        "approval": {
+          "schema": "agentproof.release.approval.v1",
+          "actionType": "agentproof.release.v1",
+          "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+          "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+          "nonce": "release-canary:39124373253",
+          "decision": "approved",
+          "environment": "production",
+          "issuer": "agentproof.release-canary.authority.v1",
+          "decidedAt": "2026-10-18T11:43:35.046Z",
+          "expiresAt": "2026-10-18T11:48:35.046Z",
+          "authorityPublicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAE1oky8U/4AGzkVKv1Wtq2v3r/KafucTJ7d84BUzWWXU=\n-----END PUBLIC KEY-----\n",
+          "signatureBase64": "NsLHTan6UPj4uFlkdXjMBsuqcKVDx3B6eFWSZTY6U2Fv5TYI0hlozfW+kfb4Kq04tfff9TIDDah8ldI7JX10Bw=="
+        }
+      },
+      "completion": {
+        "schema": "agentproof.release-canary.execution-evidence.v1",
+        "sourceCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+        "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+        "requestDigest": "c64d14f7ae4cffd164daa09613111cd3e4fd707f0d2263475dd2b226bf573167",
+        "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+        "attemptedAt": "2026-10-18T11:43:36.818Z",
+        "verifiedAt": "2026-10-18T11:43:38.649Z",
+        "before": {
+          "schema": "agentproof.release.observation.v1",
+          "ownerId": 47716486,
+          "repositoryId": 1423718326,
+          "releaseId": 416342082,
+          "tagName": "v0.0.0-rc.2026101801",
+          "tagCommit": "1231076c12485a02fae3c38b0b850a25274985d5",
+          "packageAssetId": 653036082,
+          "packageAssetName": "agentproof-disposable-canary.tgz",
+          "packageDigest": "sha256:064f989c25b86269004401959b1e2aa68cc0b3acbf310ba647b892aa5e28b186",
+          "provenanceAssetId": 653046879,
+          "provenanceDigest": "sha256:fa76d7de87ba327ccd81943563af7daed1c87775e049e52a047df59c5b1475b4",
+          "assetCount": 2,
+          "draft": true,
+          "prerelease": true,
+          "publishedAt": null
+        },
+        "after": {
+          "schema": "agentproof.release.observation.v1",
+          "ownerId": 47716486,
+          "repositoryId": 1423718326,
+          "releaseId": 416342082,
+          "tagName": "v0.0.0-rc.2026101801",
+          "tagCommit": "1231076c12485a02fae3c38b0b850a25274985d5",
+          "packageAssetId": 653036082,
+          "packageAssetName": "agentproof-disposable-canary.tgz",
+          "packageDigest": "sha256:064f989c25b86269004401959b1e2aa68cc0b3acbf310ba647b892aa5e28b186",
+          "provenanceAssetId": 653046879,
+          "provenanceDigest": "sha256:fa76d7de87ba327ccd81943563af7daed1c87775e049e52a047df59c5b1475b4",
+          "assetCount": 2,
+          "draft": false,
+          "prerelease": true,
+          "publishedAt": "2026-10-18T11:43:37.000Z"
+        },
+        "recoveryAuthorisationDigest": "ddbc2c03fc5dd167aade880669264df5d21bbe91692d74adbdfe348b92a20304",
+        "signatureBase64": "bXsKpep6fR9XDyeFNWU4312Tahr86AvMt7pGgFkfsgS27E+7VGmuxZI0K+Jx1MqcjpwqO70a/jW5WcCVZwuDBg=="
+      },
+      "publicationResponse": {
+        "status": 200,
+        "requestId": "3638:319E50:8FD0CE:9BBF58:6AD4B0E9",
+        "body": "{\"url\":\"https://api.github.com/repos/AyobamiH/agentproof-release-canary/releases/416342082\",\"assets_url\":\"https://api.github.com/repos/AyobamiH/agentproof-release-canary/releases/416342082/assets\",\"upload_url\":\"https://uploads.github.com/repos/AyobamiH/agentproof-release-canary/releases/416342082/assets{?name,label}\",\"html_url\":\"https://github.com/AyobamiH/agentproof-release-canary/releases/tag/v0.0.0-rc.2026101801\",\"id\":416342082,\"author\":{\"login\":\"AyobamiH\",\"id\":47716486,\"node_id\":\"MDQ6VXNlcjQ3NzE2NDg2\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/47716486?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/AyobamiH\",\"html_url\":\"https://github.com/AyobamiH\",\"followers_url\":\"https://api.github.com/users/AyobamiH/followers\",\"following_url\":\"https://api.github.com/users/AyobamiH/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/AyobamiH/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/AyobamiH/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/AyobamiH/subscriptions\",\"organizations_url\":\"https://api.github.com/users/AyobamiH/orgs\",\"repos_url\":\"https://api.github.com/users/AyobamiH/repos\",\"events_url\":\"https://api.github.com/users/AyobamiH/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/AyobamiH/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"node_id\":\"RE_kwDOVNw3ts4Y0OBC\",\"tag_name\":\"v0.0.0-rc.2026101801\",\"target_commitish\":\"1231076c12485a02fae3c38b0b850a25274985d5\",\"name\":\"Disposable AgentProof release canary 2026-10-18\",\"draft\":false,\"immutable\":false,\"prerelease\":true,\"created_at\":\"2026-10-17T20:33:40Z\",\"updated_at\":\"2026-10-18T11:43:37Z\",\"published_at\":\"2026-10-18T11:43:37Z\",\"assets\":[{\"url\":\"https://api.github.com/repos/AyobamiH/agentproof-release-canary/releases/assets/653036082\",\"id\":653036082,\"node_id\":\"RA_kwDOVNw3ts4m7Ioy\",\"name\":\"agentproof-disposable-canary.tgz\",\"label\":\"\",\"uploader\":{\"login\":\"AyobamiH\",\"id\":47716486,\"node_id\":\"MDQ6VXNlcjQ3NzE2NDg2\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/47716486?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/AyobamiH\",\"html_url\":\"https://github.com/AyobamiH\",\"followers_url\":\"https://api.github.com/users/AyobamiH/followers\",\"following_url\":\"https://api.github.com/users/AyobamiH/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/AyobamiH/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/AyobamiH/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/AyobamiH/subscriptions\",\"organizations_url\":\"https://api.github.com/users/AyobamiH/orgs\",\"repos_url\":\"https://api.github.com/users/AyobamiH/repos\",\"events_url\":\"https://api.github.com/users/AyobamiH/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/AyobamiH/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"content_type\":\"application/gzip\",\"state\":\"uploaded\",\"size\":240,\"digest\":\"sha256:064f989c25b86269004401959b1e2aa68cc0b3acbf310ba647b892aa5e28b186\",\"download_count\":2,\"created_at\":\"2026-10-18T09:13:43Z\",\"updated_at\":\"2026-10-18T09:13:43Z\",\"browser_download_url\":\"https://github.com/AyobamiH/agentproof-release-canary/releases/download/v0.0.0-rc.2026101801/agentproof-disposable-canary.tgz\"},{\"url\":\"https://api.github.com/repos/AyobamiH/agentproof-release-canary/releases/assets/653046879\",\"id\":653046879,\"node_id\":\"RA_kwDOVNw3ts4m7LRf\",\"name\":\"provenance.json\",\"label\":\"\",\"uploader\":{\"login\":\"AyobamiH\",\"id\":47716486,\"node_id\":\"MDQ6VXNlcjQ3NzE2NDg2\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/47716486?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/AyobamiH\",\"html_url\":\"https://github.com/AyobamiH\",\"followers_url\":\"https://api.github.com/users/AyobamiH/followers\",\"following_url\":\"https://api.github.com/users/AyobamiH/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/AyobamiH/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/AyobamiH/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/AyobamiH/subscriptions\",\"organizations_url\":\"https://api.github.com/users/AyobamiH/orgs\",\"repos_url\":\"https://api.github.com/users/AyobamiH/repos\",\"events_url\":\"https://api.github.com/users/AyobamiH/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/AyobamiH/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"content_type\":\"application/json\",\"state\":\"uploaded\",\"size\":729,\"digest\":\"sha256:fa76d7de87ba327ccd81943563af7daed1c87775e049e52a047df59c5b1475b4\",\"download_count\":2,\"created_at\":\"2026-10-18T09:18:28Z\",\"updated_at\":\"2026-10-18T09:18:28Z\",\"browser_download_url\":\"https://github.com/AyobamiH/agentproof-release-canary/releases/download/v0.0.0-rc.2026101801/provenance.json\"}],\"tarball_url\":\"https://api.github.com/repos/AyobamiH/agentproof-release-canary/tarball/v0.0.0-rc.2026101801\",\"zipball_url\":\"https://api.github.com/repos/AyobamiH/agentproof-release-canary/zipball/v0.0.0-rc.2026101801\",\"body\":\"Test-only release for one bounded AgentProof / OpsTruth / DoneState acceptance. Not a customer package or npm release. Preserve signed acceptance evidence.\"}"
+      }
+    },
+    "observation": {
+      "schema": "agentproof.release-readback-attestation.v1",
+      "runId": "12741172-631f-47b4-88c2-a63eeb1f9574",
+      "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+      "githubRunId": "39124373253",
+      "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+      "recoveryAuthorisationDigest": "ddbc2c03fc5dd167aade880669264df5d21bbe91692d74adbdfe348b92a20304",
+      "requestDigest": "d759326ec04f3e33a4212014a6cab46da1d811747e0ce047e6be05c8dd1a907d",
+      "workflowCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+      "completionDigest": "d5f60028161f7613229e83a06c19e46ccc0358d2aef00ef2c38f2dbdee47ec81",
+      "observedAt": "2026-12-30T04:18:29.168Z",
+      "expiresAt": "2026-12-30T04:23:29.168Z",
+      "after": {
+        "schema": "agentproof.release.observation.v1",
+        "ownerId": 47716486,
+        "repositoryId": 1423718326,
+        "releaseId": 416342082,
+        "tagName": "v0.0.0-rc.2026101801",
+        "tagCommit": "1231076c12485a02fae3c38b0b850a25274985d5",
+        "packageAssetId": 653036082,
+        "packageAssetName": "agentproof-disposable-canary.tgz",
+        "packageDigest": "sha256:064f989c25b86269004401959b1e2aa68cc0b3acbf310ba647b892aa5e28b186",
+        "provenanceAssetId": 653046879,
+        "provenanceDigest": "sha256:fa76d7de87ba327ccd81943563af7daed1c87775e049e52a047df59c5b1475b4",
+        "assetCount": 2,
+        "draft": false,
+        "prerelease": true,
+        "publishedAt": "2026-10-18T11:43:37.000Z"
+      },
+      "readOnly": true,
+      "authorityPublicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAE1oky8U/4AGzkVKv1Wtq2v3r/KafucTJ7d84BUzWWXU=\n-----END PUBLIC KEY-----\n",
+      "signatureBase64": "28EOcJ4w2nVThpL5FhkmjxAZpy9TFm9f5GSESkt2WngpS3Wy1nBf9lzDcCI3PVcFpTqJAi3Bm0t8RvgKam+dAw=="
+    },
+    "observationHistory": [
+      {
+        "schema": "agentproof.release-readback-attestation.v1",
+        "runId": "12741172-631f-47b4-88c2-a63eeb1f9574",
+        "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+        "githubRunId": "39124373253",
+        "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+        "recoveryAuthorisationDigest": "ddbc2c03fc5dd167aade880669264df5d21bbe91692d74adbdfe348b92a20304",
+        "requestDigest": "d759326ec04f3e33a4212014a6cab46da1d811747e0ce047e6be05c8dd1a907d",
+        "workflowCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+        "completionDigest": "d5f60028161f7613229e83a06c19e46ccc0358d2aef00ef2c38f2dbdee47ec81",
+        "observedAt": "2026-12-29T11:18:19.087Z",
+        "expiresAt": "2026-12-29T11:23:19.087Z",
+        "after": {
+          "schema": "agentproof.release.observation.v1",
+          "ownerId": 47716486,
+          "repositoryId": 1423718326,
+          "releaseId": 416342082,
+          "tagName": "v0.0.0-rc.2026101801",
+          "tagCommit": "1231076c12485a02fae3c38b0b850a25274985d5",
+          "packageAssetId": 653036082,
+          "packageAssetName": "agentproof-disposable-canary.tgz",
+          "packageDigest": "sha256:064f989c25b86269004401959b1e2aa68cc0b3acbf310ba647b892aa5e28b186",
+          "provenanceAssetId": 653046879,
+          "provenanceDigest": "sha256:fa76d7de87ba327ccd81943563af7daed1c87775e049e52a047df59c5b1475b4",
+          "assetCount": 2,
+          "draft": false,
+          "prerelease": true,
+          "publishedAt": "2026-10-18T11:43:37.000Z"
+        },
+        "readOnly": true,
+        "authorityPublicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAE1oky8U/4AGzkVKv1Wtq2v3r/KafucTJ7d84BUzWWXU=\n-----END PUBLIC KEY-----\n",
+        "signatureBase64": "rL8UB7thd+M8WRHxteAj8yjBYOJG+b1SRRt7B43O2Kmo0e68LluGhhZYpTuoljkputY+KojR+PMCOd/T0fjaBg=="
+      },
+      {
+        "schema": "agentproof.release-readback-attestation.v1",
+        "runId": "12741172-631f-47b4-88c2-a63eeb1f9574",
+        "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+        "githubRunId": "39124373253",
+        "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+        "recoveryAuthorisationDigest": "ddbc2c03fc5dd167aade880669264df5d21bbe91692d74adbdfe348b92a20304",
+        "requestDigest": "d759326ec04f3e33a4212014a6cab46da1d811747e0ce047e6be05c8dd1a907d",
+        "workflowCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+        "completionDigest": "d5f60028161f7613229e83a06c19e46ccc0358d2aef00ef2c38f2dbdee47ec81",
+        "observedAt": "2026-12-29T19:18:23.769Z",
+        "expiresAt": "2026-12-29T19:23:23.769Z",
+        "after": {
+          "schema": "agentproof.release.observation.v1",
+          "ownerId": 47716486,
+          "repositoryId": 1423718326,
+          "releaseId": 416342082,
+          "tagName": "v0.0.0-rc.2026101801",
+          "tagCommit": "1231076c12485a02fae3c38b0b850a25274985d5",
+          "packageAssetId": 653036082,
+          "packageAssetName": "agentproof-disposable-canary.tgz",
+          "packageDigest": "sha256:064f989c25b86269004401959b1e2aa68cc0b3acbf310ba647b892aa5e28b186",
+          "provenanceAssetId": 653046879,
+          "provenanceDigest": "sha256:fa76d7de87ba327ccd81943563af7daed1c87775e049e52a047df59c5b1475b4",
+          "assetCount": 2,
+          "draft": false,
+          "prerelease": true,
+          "publishedAt": "2026-10-18T11:43:37.000Z"
+        },
+        "readOnly": true,
+        "authorityPublicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAE1oky8U/4AGzkVKv1Wtq2v3r/KafucTJ7d84BUzWWXU=\n-----END PUBLIC KEY-----\n",
+        "signatureBase64": "ap0dOMCt/HRec29FQdJmVdQwdkGS6OUG+oEP3h/7MIlH3CZbMx3N7uM0sVvH1WhGuCAYDWbIhQxWrvKJ/YJSBQ=="
+      },
+      {
+        "schema": "agentproof.release-readback-attestation.v1",
+        "runId": "12741172-631f-47b4-88c2-a63eeb1f9574",
+        "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+        "githubRunId": "39124373253",
+        "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+        "recoveryAuthorisationDigest": "ddbc2c03fc5dd167aade880669264df5d21bbe91692d74adbdfe348b92a20304",
+        "requestDigest": "d759326ec04f3e33a4212014a6cab46da1d811747e0ce047e6be05c8dd1a907d",
+        "workflowCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+        "completionDigest": "d5f60028161f7613229e83a06c19e46ccc0358d2aef00ef2c38f2dbdee47ec81",
+        "observedAt": "2026-12-30T04:18:29.168Z",
+        "expiresAt": "2026-12-30T04:23:29.168Z",
+        "after": {
+          "schema": "agentproof.release.observation.v1",
+          "ownerId": 47716486,
+          "repositoryId": 1423718326,
+          "releaseId": 416342082,
+          "tagName": "v0.0.0-rc.2026101801",
+          "tagCommit": "1231076c12485a02fae3c38b0b850a25274985d5",
+          "packageAssetId": 653036082,
+          "packageAssetName": "agentproof-disposable-canary.tgz",
+          "packageDigest": "sha256:064f989c25b86269004401959b1e2aa68cc0b3acbf310ba647b892aa5e28b186",
+          "provenanceAssetId": 653046879,
+          "provenanceDigest": "sha256:fa76d7de87ba327ccd81943563af7daed1c87775e049e52a047df59c5b1475b4",
+          "assetCount": 2,
+          "draft": false,
+          "prerelease": true,
+          "publishedAt": "2026-10-18T11:43:37.000Z"
+        },
+        "readOnly": true,
+        "authorityPublicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAE1oky8U/4AGzkVKv1Wtq2v3r/KafucTJ7d84BUzWWXU=\n-----END PUBLIC KEY-----\n",
+        "signatureBase64": "28EOcJ4w2nVThpL5FhkmjxAZpy9TFm9f5GSESkt2WngpS3Wy1nBf9lzDcCI3PVcFpTqJAi3Bm0t8RvgKam+dAw=="
+      }
+    ]
+  }
+}
