@@ -10,7 +10,7 @@ Historical hosted acceptance: the Worker and Container application were deployed
 
 ## Guided first PR without a model key
 
-Start with the [public ChatGPT listing](https://chatgpt.com/plugins/plugin_asdk_app_6abf3b8d3cb08191b1b4e670a707e652). A profile-only OAuth connection and a selected installation on one owned public personal repository admit the bounded deterministic JSON correction. Discovery is read-only; preview pins the exact base and expected scalar, and separate approval starts the run. No model call or repository scripts are used. The PR stays unmerged and OpsTruth supplies independent proof. See [current customer path](STANDALONE-MCP.md#current-customer-path-guided-no-key-first-pr). Broader model-backed coding uses the steps below and the customer's funded API account; no key is required for the guided deterministic path.
+Start with the [public ChatGPT listing](https://chatgpt.com/plugins/plugin_asdk_app_6abf3b8d3cb08191b1b4e670a707e652). A profile-only OAuth connection and a selected installation on one owned public personal repository admit the bounded deterministic JSON correction. Discovery is read-only; preview reads the supported field at the exact pinned base and refuses a mismatched old value before creating an objective. If the repository changes, inspect again and review a new preview; separate approval starts the run. No model call or repository scripts are used. The PR stays unmerged and OpsTruth supplies independent proof. See [current customer path](STANDALONE-MCP.md#current-customer-path-guided-no-key-first-pr). Broader model-backed coding uses the steps below and the customer's funded API account; no key is required for the guided deterministic path.
 
 ## What the model-backed hosted slice does
 
@@ -144,3 +144,21 @@ OpsTruth standalone public-repository inspection does not require DoneState. Its
 ## Separate account-controls API candidate
 
 A separate, explicitly consented account-controls MCP resource is prepared for inspection and indexed deletion without account-console access. Its implementation, scopes, receipt, recovery and limits are documented in [Authenticated account-controls API](ACCOUNT-CONTROLS-API.md). It preserves the existing canonical 20-tool inventory. Merge, deployment, connection and actual customer deletion remain unconfirmed.
+
+### Reading recovery and first-use evidence
+
+For a checkpoint-backed stop, read the existing objective with `get_objective`. A
+`sandbox_cleanup_confirmed` event records a confirmed stop after the coordinator
+checked the matching credential lease and released it if held. Its detail is
+`first_attempt` or `after_retry`. A retry can follow a lost reply, a lease
+release problem or an interrupted event write. The event preserves the terminal
+state. It cannot verify the objective or prove the cause of the interruption.
+Check the event chain, version and independent provider observations before
+claiming live recovery. Older runs have no retrospective confirmation.
+
+When discovery returns `reconnect_required`, compare `connectedAccount` with
+the repository owner. Use the owner's own ChatGPT connection and sign in with
+the GitHub account that owns the selected repository. Keep other connections
+and installations intact. A preview reads the proposed field again at the
+pinned commit. A changed value requires a new preview and a separate approval.
+A disconnected model key alone cannot establish that an account never had one.

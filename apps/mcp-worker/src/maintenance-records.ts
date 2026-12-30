@@ -126,6 +126,8 @@ export const FUNNEL_EVENTS = [
   "account_console_opened",
   "credential_connected",
   "repository_selected",
+  "guided_repository_inspected",
+  "no_key_preview_created",
   "objective_created",
   "objective_started",
   "pull_request_opened",

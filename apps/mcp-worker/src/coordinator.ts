@@ -615,7 +615,9 @@ export class RunCoordinator extends DurableObject<DoneStateEnv> {
     await this.cleanup.drain(checkpoint, () => cleanupTarget(this.env, checkpoint.sandboxId), async () => {
       const vault = this.env.CREDENTIAL_VAULT.getByName(run.owner_login);
       if ((await vault.status(run.owner_login)).activeRunId === run.id) await vault.release(run.owner_login, run.id);
-    });
+    }, (retried, clear) => this.recordStateEvent(
+      "sandbox_cleanup_confirmed", retried ? "after_retry" : "first_attempt", clear,
+    ));
   }
 
   private runRow(): RunRow | null {
@@ -863,7 +865,7 @@ export class RunCoordinator extends DurableObject<DoneStateEnv> {
     });
   }
 
-  private async recordStateEvent(eventType: string, detail?: string): Promise<void> {
+  private async recordStateEvent(eventType: string, detail?: string, settle?: () => void): Promise<void> {
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const run = this.runRow();
       if (!run) throw new Error("run not found");
@@ -872,13 +874,14 @@ export class RunCoordinator extends DurableObject<DoneStateEnv> {
       const current = this.runRow();
       const currentHead = this.events().at(-1)?.digest ?? null;
       if (!current || current.state !== run.state || currentHead !== event.previousDigest) continue;
-      this.ctx.storage.sql.exec(
-        "UPDATE run SET updated_at = ? WHERE id = ? AND state = ?",
-        now,
-        run.id,
-        run.state,
-      );
-      this.insertEvent(event);
+      this.ctx.storage.transactionSync(() => {
+        settle?.();
+        this.ctx.storage.sql.exec(
+          "UPDATE run SET updated_at = ? WHERE id = ? AND state = ?",
+          now, run.id, run.state,
+        );
+        this.insertEvent(event);
+      });
       return;
     }
     throw new Error("event recording conflicted with another coordinator request");

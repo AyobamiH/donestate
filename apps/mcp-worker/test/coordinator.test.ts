@@ -443,6 +443,7 @@ const variants = [
   "post-commit-crash",
   "owner-retry",
   "release-fault",
+  "receipt-fault",
 ] as const;
 for (const [i, kind] of variants.entries())
   it(
@@ -532,10 +533,24 @@ for (const [i, kind] of variants.entries())
         }
         if (kind === "release-fault") {
           const drain = x.cleanup.drain.bind(x.cleanup);
-          x.cleanup.drain = (c, t) =>
+          x.cleanup.drain = (c, t, _release, record) =>
             drain(c, t, async () => {
               throw Error("release interrupted");
-            });
+            }, record);
+        }
+        if (kind === "receipt-fault") {
+          const insert = instance["insertEvent"].bind(instance);
+          instance["insertEvent"] = (event) => {
+            if (event.eventType === "sandbox_cleanup_confirmed") throw Error("receipt interrupted");
+            insert(event);
+          };
+          try {
+            await expect(instance.alarm()).rejects.toThrow("receipt interrupted");
+          } finally {
+            instance["insertEvent"] = insert;
+          }
+          expect((await instance.get(login)).events.at(-1)?.eventType).not.toBe("sandbox_cleanup_confirmed");
+          return;
         }
         if (kind === "event-fault" || kind === "post-commit-crash") {
           const name = kind === "event-fault" ? "insertEvent" : "drainCleanup",
@@ -584,7 +599,7 @@ for (const [i, kind] of variants.entries())
           expect(await runDurableObjectAlarm(stub)).toBe(true);
         }
       }
-      if (kind === "release-fault") {
+      if (kind === "release-fault" || kind === "receipt-fault") {
         expect(first.debt?.stopped).toBe(1);
         expect(first.armed).toBe(true);
       }
@@ -636,9 +651,22 @@ for (const [i, kind] of variants.entries())
           ["timeout", "retry", "cancel", "deletion", "lost-ack", "duplicate", "other-lease"].includes(kind) ? 2 : 1,
         );
       }
+      const receipts = after.events.filter(e => e.eventType === "sandbox_cleanup_confirmed");
+      if (last.checkpoint) {
+        expect(receipts).toEqual([]);
+      } else {
+        expect(receipts).toHaveLength(1);
+        expect(receipts[0]).toMatchObject({
+          fromState: after.state, toState: after.state,
+          detail: first.debt?.attempts ? "after_retry" : "first_attempt",
+        });
+        expect(JSON.stringify(receipts)).not.toContain("clone-");
+      }
       const count = attempts;
       await runInDurableObject(stub, async (instance: RunCoordinator) => instance.alarm());
       expect(attempts).toBe(count);
+      const reread: PublicRunRecord = await stub.get(login);
+      expect(reread.events).toEqual(after.events);
       const quota = await vault.status(login);
       expect(quota.activeRunId).toBe(kind === "other-lease" ? "other" : null);
       expect(quota.dailyRunsUsed).toBe(["cancel", "other-lease"].includes(kind) ? 1 : 0);

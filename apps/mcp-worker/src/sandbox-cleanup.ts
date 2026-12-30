@@ -83,7 +83,12 @@ export class SandboxCleanup {
     // Reserve a wakeup before terminal settlement. A crash cannot orphan a committed obligation.
     await this.storage.setAlarm(Date.now() + 5000);
   }
-  async drain(c: ExecutionCheckpoint, target: () => CleanupTarget, release: () => Promise<void>) {
+  async drain(
+    c: ExecutionCheckpoint,
+    target: () => CleanupTarget,
+    release: () => Promise<void>,
+    record: (retried: boolean, clear: () => void) => Promise<void>,
+  ) {
     if (this.busy) {
       await this.arm();
       return;
@@ -120,8 +125,12 @@ export class SandboxCleanup {
         }
         return;
       }
-      // Clear atomically before disarming. A stale terminal alarm is harmless.
-      this.storage.transactionSync(() => {
+      // The coordinator records the event and clears the obligation in one transaction.
+      // A failed event write leaves the confirmed stop and wakeup intact.
+      await record(debt.attempts > 0, () => {
+        const current = this.pending();
+        if (!current?.stopped || current.run_id !== c.runId || current.intent !== c.actionIntentDigest ||
+            current.sandbox_id !== c.sandboxId) throw Error("cleanup changed before confirmation");
         this.storage.sql.exec("UPDATE run SET execution_checkpoint_json=NULL WHERE id=?", debt.run_id);
         this.storage.sql.exec("DELETE FROM sandbox_cleanup WHERE run_id=?", debt.run_id);
       });

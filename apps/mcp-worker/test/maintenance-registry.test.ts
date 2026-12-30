@@ -31,6 +31,8 @@ describe("MaintenanceRegistry", () => {
     await registry.recordFunnelEvent("oauth_connection_completed", now);
     await registry.recordFunnelEvent("objective_created", now);
     await registry.recordFunnelEvent("objective_created", now);
+    await registry.recordFunnelEvent("guided_repository_inspected", now);
+    await registry.recordFunnelEvent("no_key_preview_created", now);
 
     expect(await registry.funnelDailySnapshot("2026-10-02")).toEqual({
       schema: "donestate.funnel-daily.v1",
@@ -38,8 +40,10 @@ describe("MaintenanceRegistry", () => {
       counts: {
         oauth_connection_completed: 1,
         objective_created: 2,
+        guided_repository_inspected: 1,
+        no_key_preview_created: 1,
       },
-      totalEvents: 3,
+      totalEvents: 5,
     });
 
     await runInDurableObject(registry, async (instance: MaintenanceRegistry) => {
