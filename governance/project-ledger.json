@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "DoneState",
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2027-01-01",
   "governanceRule": "Every consequential project event must update this ledger in the same change. Work is complete only when exact evidence is recorded; otherwise it remains active, blocked, planned, or deferred with an owner and re-entry condition.",
   "recoveryOrder": [
     {
@@ -992,10 +992,10 @@
       "stream": "governance",
       "status": "active",
       "owner": "Repository owner AyobamiH",
-      "lastUpdated": "2026-12-29",
+      "lastUpdated": "2027-01-01",
       "staleDate": "2027-01-05",
-      "nextAction": "Complete exact-head A5 and app-pinned Pages checks; the controller must reconcile the full stable deployment inventory before one quota-enforced static retry. Recheck protected governance after integration.",
-      "waitCondition": "The prior main provider suite failed during Vitest startup because the optional Linux workerd binary was missing despite the lockfile entry. A Pages retry refused before mutation when 63 deployments exceeded the former 30-entry history limit. No waiver or bypass.",
+      "nextAction": "Compare the full Node 22, Node 24 and Worker receipts with recent successful PRs. Confirm strict Pages and A5 results for the reviewed head before integration.",
+      "waitCondition": "All four required checks must report success for the same revision. Keep Pages admission and runner budgets unchanged.",
       "reentryCondition": "Resume on a failed build, stale branch, changed provider rules, quota refusal or unresolved reviewer finding; never manufacture a pass.",
       "dependencies": [
         "GOV-003"
@@ -1006,7 +1006,8 @@
         "E-152",
         "E-153",
         "E-156",
-        "E-167"
+        "E-167",
+        "E-CI-CORE-001"
       ]
     },
     {
@@ -3616,6 +3617,23 @@
       "artifact": {
         "path": "docs/evidence/agentproof-legacy-refusal-checkpoint-20261230.json",
         "sha256": "d8795e8511c26ad15362901e58b0fa2d8bba7c1b99b0eb35b14756f1cb30d757"
+      }
+    },
+    {
+      "id": "E-CI-CORE-001",
+      "date": "2027-01-01",
+      "identity": "Combine the core type check and clean build",
+      "situation": "At e358ae82 each core check invoked TypeScript with no emit immediately before compiling the same source with the same config. The separate test project and package lifecycle both have distinct responsibilities.",
+      "verification": "Isolated comparison on Node 22.23.3 and 24.22.2 with the locked compiler. Both paths passed all 16 policy and 111 core tests on each runtime and produced matching dist and test-dist file hashes. An injected string assigned to a number produced TS2322 and stopped both paths before tests on both runtimes.",
+      "outcome": "The clean build now checks types and refuses to emit on errors. Standalone typecheck, test compilation, declarations, package preparation, contract checks, Worker checks and governance gates remain available. No workflow or production settings changed.",
+      "content": "Reproduce from clean installs with npm run check on each runtime. Compare emitted files and test names. In a disposable checkout after installation, introduce a type mismatch in src and require a failing check and no emitted CLI.",
+      "measurement": "Previous complete A5 PR heads 6358dfb8, 246ee479 and 6e5862c9 used median 178.1 occupied seconds across three jobs. Median queue to final A5 GitHub status was 3075.7 seconds. Local replay does not establish protected CI savings.",
+      "accountability": {
+        "owner": "Repository owner AyobamiH",
+        "status": "active",
+        "nextAction": "Compare the full Node 22, Node 24 and Worker receipts with recent successful PRs. Confirm strict Pages and A5 results for the reviewed head before integration.",
+        "waitCondition": "All four required checks must report success for the same revision. Keep Pages admission and runner budgets unchanged.",
+        "staleDate": "2027-01-05"
       }
     }
   ]
