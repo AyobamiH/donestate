@@ -13,7 +13,9 @@ The canonical recovery order, owners, wait conditions, stale dates, and Evidence
 
 ## Release recovery checkpoint for 30 December 2026
 
-<!-- Current release recovery evidence: E-AGENTPROOF-LEGACY-001 -->
+<!-- Current release recovery evidence: E-AGENTPROOF-WS-001 -->
+
+The [1 January checkpoint](evidence/ci-ws-checkpoint-20270101.json) records [fresh local recovery checks](evidence/ci-ws-source-20270101.json) after the ws 8.23.4 patch. The deployment and release observations below retain their original dates.
 
 Release acceptance: **PENDING**.
 

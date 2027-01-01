@@ -1610,3 +1610,24 @@ Repository, CI, deployment, runtime, credentials, Marketplace review, directory 
 - **Outcome:** The clean build now checks types and refuses to emit on errors. Standalone typecheck, test compilation, declarations, package preparation, contract checks, Worker checks and governance gates remain available. No workflow or production settings changed.
 - **Content:** Reproduce from clean installs with npm run check on each runtime. Compare emitted files and test names. In a disposable checkout after installation, introduce a type mismatch in src and require a failing check and no emitted CLI.
 - **Measurement:** Previous complete A5 PR heads 6358dfb8, 246ee479 and 6e5862c9 used median 178.1 occupied seconds across three jobs. Median queue to final A5 GitHub status was 3075.7 seconds. Local replay does not establish protected CI savings.
+
+### E-CI-WS-001 — Restore the existing high-severity dependency audit
+
+- **Date:** 2027-01-01
+- **Situation:** The Worker and release-controller locks selected ws 8.23.1. The registry reported high-severity findings affecting versions through 8.23.3.
+- **Verification:** Two independently generated lock updates matched by SHA256. The package graph outside ws was unchanged. npm audit --audit-level=high passed both corrected locks. The isolated Worker suite passed 277 tests. The first release-controller test invocation lacked the root build. After root installation all 55 tests, the workerd restart and recovery checks and Wrangler dry run passed.
+- **Accountability:** owner=Repository owner AyobamiH; status=active; next=Compare the full Node 22, Node 24 and Worker receipts with recent successful PRs. Confirm strict Pages and A5 results for the reviewed head before integration.; wait=All four required checks must report success for the same revision. Keep Pages admission and runner budgets unchanged.; stale=2027-01-05
+- **Outcome:** Pin ws 8.23.4 in both tooling packages. All existing audit and runtime gates remain in place. No published build or production change.
+- **Content:** Reproduce by installing root dependencies before running each package check in isolation. Verify the exact locks with npm audit --audit-level=high.
+- **Measurement:** Worker high-severity findings 4 to 0. Release-controller high-severity findings 3 to 0. CI savings require separate timing observations.
+
+### E-AGENTPROOF-WS-001 — Revalidate recovery after the ws tooling patch
+
+- **Date:** 2027-01-01
+- **Situation:** The release-controller package and lockfile are part of the recovery source inventory. The previous evidence correctly failed to validate the new bytes.
+- **Verification:** Fresh tests on pinned AgentProof and OpsTruth sources and the candidate DoneState controller. The recovery fixture preserved completion across a lost response, restart and duplicate alarm.
+- **Accountability:** owner=DoneState and AgentProof maintainers; status=blocked; next=Complete exact-head protected integration and the DoneState recovery-only rollout, then let the existing fenced scheduler reconcile the exact legacy refusal. Require a genuine AgentProof receipt, independently signed OpsTruth decision and original durable settlement before closure.; wait=The 04:18:54 predecessor snapshot is SCHEDULED at RECONCILE_SIGN after 35 attempts with a legacy signing intent, no receipt and no independent decision. The narrowly bound migration has passed source tests but its DoneState deployment and protected integration remain outstanding.; stale=2027-01-02
+- **Outcome:** Local engineering evidence refreshed. The original release, deployment status and pending independent acceptance remain unchanged.
+- **Content:** Use the linked checkpoint to verify source hashes and offline command outputs. The prior source report and checkpoint remain immutable.
+- **Measurement:** 34 provider, 37 verifier and 55 controller tests passed. The 90-day fixture used one signing call, one reconciliation read and zero additional publication requests.
+- **Evidence artifact:** [docs/evidence/ci-ws-checkpoint-20270101.json](../docs/evidence/ci-ws-checkpoint-20270101.json) (SHA-256: `80b97e87dba9af5cbeb2343b8d88455357014eb2d9e1f10139cbf81f48838805`)
