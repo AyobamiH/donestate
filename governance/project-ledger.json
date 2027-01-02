@@ -3626,7 +3626,7 @@
       "situation": "Recovery for release 416342082 stopped after 86 attempts at 2027-01-01T02:15:13.372Z with no signed receipt. Owner authorised a separate recovery on 2 January without resetting the original.",
       "verification": "Local controller tests, runtime check and deployment dry run passed. Offline admission from the exact historical snapshot preserved 176 audit events and admitted one separate record. No live recovery was started.",
       "content": "The original failed recovery remains independently inspectable. The new attempt uses the same completed publication, five trust pins and retry policy.",
-      "measurement": "58 controller tests passed. Snapshot SHA-256 33063b5da6b0aacb5e316c286f0a2a19957d1c7e4f001172bdfd6a7262d8b7ab. No live signing calls or publication requests.",
+      "measurement": "58 controller tests passed. Both service audits were clean with ws 8.23.4 from PR #216. Snapshot SHA-256 33063b5da6b0aacb5e316c286f0a2a19957d1c7e4f001172bdfd6a7262d8b7ab. No live signing calls or publication requests.",
       "outcome": "Controller source candidate only. Authenticated reads matched release bytes and signed provenance. Independent signed settlement remains unproven.",
       "accountability": {
         "owner": "DoneState and AgentProof maintainers",
@@ -3637,7 +3637,7 @@
       },
       "artifact": {
         "path": "docs/evidence/agentproof-successor-checkpoint-20270102.json",
-        "sha256": "7cbde36d5939b6532c163ba8e3fd194e23db0800ca62148efed1793128437bfe"
+        "sha256": "b5dc9bd06cd575b9a443531be17481cf999d383b5e258bf50bbc3890bbf22d3c"
       }
     }
   ]
