@@ -1,0 +1,149 @@
+{
+  "schema": "donestate.agentproof.release-recovery-checkpoint.v1",
+  "recordedAt": "2027-01-01T14:17:40.166384+00:00",
+  "workItemId": "AGENTPROOF-001",
+  "evidenceId": "E-AGENTPROOF-WS-001",
+  "decision": {
+    "path": "docs/adr/002-deterministic-release-recovery.md",
+    "sha256": "f2da7e04fe43c7cc46b9d2cec30f33d269be47ed5e8992d3bdbd8426884c8819"
+  },
+  "predecessor": {
+    "path": "docs/evidence/agentproof-release-publication-checkpoint-20261018.json",
+    "sha256": "a47132f46afdac54a3053b03a2956c97845cd1d4380be092d08a5f81084bc1a5"
+  },
+  "original": {
+    "releaseId": 416342082,
+    "repositoryId": 1423718326,
+    "tagName": "v0.0.0-rc.2026101801",
+    "tagCommit": "1231076c12485a02fae3c38b0b850a25274985d5",
+    "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+    "doneStateRunId": "12741172-631f-47b4-88c2-a63eeb1f9574",
+    "githubRunId": "39124373253",
+    "producingWorkflowCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+    "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+    "completionFileSha256": "1004d55715a3bec00ff57485c6c647217e3dcb2eedf613ccfbc779523f796839",
+    "attemptedAt": "2026-10-18T11:43:36.818Z",
+    "verifiedAt": "2026-10-18T11:43:38.649Z",
+    "artifacts": {
+      "completion": {
+        "path": "docs/evidence/release-20261018/completion.json",
+        "sha256": "1004d55715a3bec00ff57485c6c647217e3dcb2eedf613ccfbc779523f796839"
+      },
+      "prepared": {
+        "path": "docs/evidence/release-20261018/prepared.json",
+        "sha256": "37dedc9dee09849d161ac89a028eb587d13f1770d2d1cb646e81f684e33eeac7"
+      },
+      "authorised": {
+        "path": "docs/evidence/release-20261018/authorised.json",
+        "sha256": "eae7ffc2b19822b891826e0cb98a1fc57e319b4b2c429adcc3572273bd71d093"
+      }
+    }
+  },
+  "implementation": {
+    "state": "LOCAL_VALIDATED",
+    "strategy": "deterministic_cloudflare_durable_objects",
+    "piHarness": "DEFERRED",
+    "sources": {
+      "agentproof": null,
+      "opstruth": null,
+      "donestate": null
+    },
+    "verification": [
+      {
+        "path": "docs/evidence/ci-ws-source-20270101.json",
+        "sha256": "0543f996f2d82a020d5d433942f84bafea446da366bea6873f0ef79ce85448f5"
+      }
+    ]
+  },
+  "recovery": {
+    "state": "SCHEDULED",
+    "additionalPublicationRequests": 0,
+    "restartEvidence": null,
+    "policy": {
+      "maxAttempts": 96,
+      "maxDurationMs": 259200000
+    }
+  },
+  "acceptance": {
+    "state": "PENDING",
+    "settledAt": null,
+    "receipt": null,
+    "readbackAttestation": null,
+    "independentDecision": null,
+    "controllerSnapshot": {
+      "path": "docs/evidence/recovery-20261230/controller-live-041854.json",
+      "sha256": "531957584535712fe20d77936d2d2dc29e2dccef64dae72c0f9cb1a4c1296fc0"
+    },
+    "trustPolicy": {
+      "path": "docs/evidence/release-20261018/authorised.json",
+      "sha256": "eae7ffc2b19822b891826e0cb98a1fc57e319b4b2c429adcc3572273bd71d093"
+    }
+  },
+  "closure": {
+    "state": "PENDING",
+    "freshReadback": null
+  },
+  "deployment": {
+    "state": "NOT_OBSERVED",
+    "artifact": null
+  },
+  "review": {
+    "state": "BLOCKED",
+    "reasonCode": "PROTECTED_CHECKS_AND_DONESTATE_CANDIDATE_DEPLOYMENT_PENDING"
+  },
+  "previousRecoveryCheckpoint": {
+    "path": "docs/evidence/agentproof-legacy-refusal-checkpoint-20261230.json",
+    "sha256": "d8795e8511c26ad15362901e58b0fa2d8bba7c1b99b0eb35b14756f1cb30d757"
+  },
+  "livePredecessorObservation": {
+    "observedAt": "2026-12-30T04:18:54Z",
+    "controllerSourceCommit": "cbbfee63341c37965ef8774fa6c7fc0b3a90e178",
+    "controllerSnapshot": {
+      "path": "docs/evidence/recovery-20261230/controller-live-041854.json",
+      "sha256": "531957584535712fe20d77936d2d2dc29e2dccef64dae72c0f9cb1a4c1296fc0"
+    },
+    "independentContractReview": {
+      "path": "docs/evidence/recovery-20261230/controller-live-041854-review.json",
+      "sha256": "6b4dda22d7b97240a12b4b34450752c9db96d6669d82b69ecd8dd9db2ca8586c"
+    },
+    "runStatus": "AUTHORISED",
+    "recoveryState": "SCHEDULED",
+    "stage": "RECONCILE_SIGN",
+    "attempts": 35,
+    "failures": 32,
+    "auditEntries": 73,
+    "nextWakeAt": "2026-12-30T05:18:30.364Z",
+    "deadlineAt": "2027-01-01T02:15:13.372Z",
+    "meaning": "Authenticated readback of the deployed predecessor. No receipt, independent decision or settlement is present. This does not claim the migration candidate is deployed."
+  },
+  "partialServiceDeployment": {
+    "agentproof": {
+      "path": "docs/evidence/recovery-20261230/ap-source-rollout-acceptance.json",
+      "sha256": "9f44c8b1f7983b3212e42335013cb9204eeadc7d9e4a67fd0a9421a2c9eca7e5"
+    },
+    "meaning": "AgentProof source-only rollout is separate from the pending DoneState candidate and release acceptance."
+  },
+  "legacyMigration": {
+    "state": "LOCAL_VALIDATED",
+    "compatibilityState": "LEGACY_REJECTED_BEFORE_SIGNING",
+    "allowedRunId": "12741172-631f-47b4-88c2-a63eeb1f9574",
+    "allowedAuditSequences": [
+      33,
+      34,
+      35
+    ],
+    "provenanceNote": {
+      "path": "services/release-controller/docs/legacy-refusal-provenance-20261230.md",
+      "sha256": "8a123f8fcc6c9176f8fe08b836127a55c711fb35b5192abab4c102eb21a57393"
+    },
+    "sourceReview": "Exact original typed refusal is corroborated by immutable source and downloaded predecessor module. Absence is only a prerequisite, never proof by itself."
+  },
+  "limits": [
+    "Local validation is engineering evidence only; AGENTPROOF-001 remains blocked and release acceptance PENDING.",
+    "The current DoneState candidate is not deployed. The separately recorded AgentProof rollout creates no receipt or settlement claim.",
+    "Preserve the original publication, authority, fence, completion times, audit prefix, attempts and deadline. No additional publication request is permitted.",
+    "The old NOT_STARTED protocol is not manufactured. Unknown signing results and later lost acknowledgements remain lookup-only.",
+    "Historical E-168 and its source/checkpoint artefacts retain their original bytes and dates.",
+    "The 1 January change refreshes local source checks only. All service state and rollout references are inherited historical observations."
+  ]
+}
