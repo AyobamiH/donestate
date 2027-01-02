@@ -12,7 +12,10 @@ mkdir -- "$1"
 dest=$(cd -- "$1" && pwd -P)
 git archive "$base" "$worker" governance/native-ci-provider-policy.json | tar -x -C "$dest"
 git archive "$fix" "$worker/src/coordinator.ts" "$worker/src/sandbox-cleanup.ts" "$worker/test/coordinator.test.ts" | tar -x -C "$dest"
+# Only the reviewed build dependency manifests come from the current checkout.
+cp "$worker/package.json" "$worker/package-lock.json" "$dest/$worker/"
 cd "$dest/$worker"
+npm audit --audit-level=high
 npm ci --no-audit --no-fund
 npm run check
 ./node_modules/.bin/wrangler deploy --dry-run --containers-rollout=none --outdir "$dest/bundle"
