@@ -1,0 +1,149 @@
+{
+  "schema": "donestate.agentproof.release-recovery-checkpoint.v1",
+  "recordedAt": "2027-01-02T03:51:15.114881+00:00",
+  "workItemId": "AGENTPROOF-001",
+  "evidenceId": "E-AGENTPROOF-SUCCESSOR-001",
+  "decision": {
+    "path": "docs/adr/002-deterministic-release-recovery.md",
+    "sha256": "f2da7e04fe43c7cc46b9d2cec30f33d269be47ed5e8992d3bdbd8426884c8819"
+  },
+  "predecessor": {
+    "path": "docs/evidence/agentproof-release-publication-checkpoint-20261018.json",
+    "sha256": "a47132f46afdac54a3053b03a2956c97845cd1d4380be092d08a5f81084bc1a5"
+  },
+  "original": {
+    "releaseId": 416342082,
+    "repositoryId": 1423718326,
+    "tagName": "v0.0.0-rc.2026101801",
+    "tagCommit": "1231076c12485a02fae3c38b0b850a25274985d5",
+    "transactionId": "38cec4aa-b4d9-43fe-9712-e5eaec86cf21",
+    "doneStateRunId": "12741172-631f-47b4-88c2-a63eeb1f9574",
+    "githubRunId": "39124373253",
+    "producingWorkflowCommit": "d74a0d6c6b712d3ecfb428997f24d264175c20c1",
+    "subjectDigest": "5a14f49405c358d42658bab4a3cc1215b3f5eb079595523214b8e2a7f567a0e4",
+    "completionFileSha256": "1004d55715a3bec00ff57485c6c647217e3dcb2eedf613ccfbc779523f796839",
+    "attemptedAt": "2026-10-18T11:43:36.818Z",
+    "verifiedAt": "2026-10-18T11:43:38.649Z",
+    "artifacts": {
+      "completion": {
+        "path": "docs/evidence/release-20261018/completion.json",
+        "sha256": "1004d55715a3bec00ff57485c6c647217e3dcb2eedf613ccfbc779523f796839"
+      },
+      "prepared": {
+        "path": "docs/evidence/release-20261018/prepared.json",
+        "sha256": "37dedc9dee09849d161ac89a028eb587d13f1770d2d1cb646e81f684e33eeac7"
+      },
+      "authorised": {
+        "path": "docs/evidence/release-20261018/authorised.json",
+        "sha256": "eae7ffc2b19822b891826e0cb98a1fc57e319b4b2c429adcc3572273bd71d093"
+      }
+    }
+  },
+  "implementation": {
+    "state": "LOCAL_VALIDATED",
+    "strategy": "deterministic_cloudflare_durable_objects",
+    "piHarness": "DEFERRED",
+    "sources": {
+      "agentproof": "d0339fd1d555961483649e7944a98b9833112262",
+      "opstruth": "a18bf4610b1b321c5623decc3b978ef04e4fe1ed",
+      "donestate": null
+    },
+    "verification": [
+      {
+        "path": "docs/evidence/agentproof-successor-source-20270102.json",
+        "sha256": "7a22e4ba2e06b4b1670bbc79771cafab4a2892173418811b8bf3ee97519cccb1"
+      }
+    ]
+  },
+  "recovery": {
+    "state": "NOT_STARTED",
+    "additionalPublicationRequests": 0,
+    "restartEvidence": null,
+    "policy": {
+      "maxAttempts": 96,
+      "maxDurationMs": 259200000
+    }
+  },
+  "acceptance": {
+    "state": "PENDING",
+    "settledAt": null,
+    "receipt": null,
+    "readbackAttestation": null,
+    "independentDecision": null,
+    "controllerSnapshot": null,
+    "trustPolicy": {
+      "path": "docs/evidence/release-20261018/authorised.json",
+      "sha256": "eae7ffc2b19822b891826e0cb98a1fc57e319b4b2c429adcc3572273bd71d093"
+    }
+  },
+  "closure": {
+    "state": "PENDING",
+    "freshReadback": null
+  },
+  "deployment": {
+    "state": "NOT_OBSERVED",
+    "artifact": null
+  },
+  "review": {
+    "state": "BLOCKED",
+    "reasonCode": "PROTECTED_CONTROLLER_REVIEW_PENDING"
+  },
+  "previousRecoveryCheckpoint": {
+    "path": "docs/evidence/agentproof-legacy-refusal-checkpoint-20261230.json",
+    "sha256": "d8795e8511c26ad15362901e58b0fa2d8bba7c1b99b0eb35b14756f1cb30d757"
+  },
+  "limits": [
+    "Controller validation is offline. Both private readers are connected. The original record and signer lookup remain private on A5 Pro. No separate recovery has started and no signed decision is present."
+  ],
+  "originalRecovery": {
+    "state": "BLOCKED",
+    "events": 176,
+    "attempts": 86,
+    "deadline": "2027-01-01T02:15:13.372Z",
+    "snapshotSha256": "33063b5da6b0aacb5e316c286f0a2a19957d1c7e4f001172bdfd6a7262d8b7ab",
+    "reasonCode": "recovery_retry_budget_exhausted"
+  },
+  "readerEvidence": {
+    "merge": "a18bf4610b1b321c5623decc3b978ef04e4fe1ed",
+    "testedCommit": "e66ccfd1c9ff105385138f9740099d0b23fcb938",
+    "pagesReceipt": "https://db2bfa25.proof-state-ci-opstruth.pages.dev/receipt.json",
+    "pagesReceiptSha256": "82c2225fa2fbbe3316ce6d94b04d96a9880c5c49a3121e5df6bad5b211fbe51a",
+    "versions": {
+      "agentproof-release-approval": "8ba43de0-87e8-4eb8-abaa-5787389b955c",
+      "agentproof-release-sign": "408b93e2-6f27-4ed9-ad34-ab1f5711c10b",
+      "agentproof-canary-reader": "9b952e1b-a15e-4b8b-bf9e-5b8830481e0f",
+      "opstruth-canary-reader": "7f3fb634-53df-46c9-b329-ad41f3bb59e3",
+      "opstruth-release-verify": "e25b9724-553b-4824-a019-c943ac587036"
+    },
+    "readOnlyObservation": {
+      "schema": "opstruth.release-v1.observation.v1",
+      "verdict": "VERIFIED",
+      "reasonCode": "exact_release_bytes_and_signed_provenance_match",
+      "subjectDigest": "c72a9362714f26bd2c10c01eb01ca151f0018ef83fa17deaae372d8bb64d3546",
+      "observedAt": "2027-01-02T03:39:56.199Z",
+      "readOnly": true,
+      "source": "injected-read-only-release-reader",
+      "independentAttestationIssued": false,
+      "packageSha256": "064f989c25b86269004401959b1e2aa68cc0b3acbf310ba647b892aa5e28b186",
+      "provenanceSha256": "fa76d7de87ba327ccd81943563af7daed1c87775e049e52a047df59c5b1475b4",
+      "provenanceSignerFingerprint": "sha256:08f70564dbfe6e78ecbf2e8f8a5da552cfa58f3888a2e6326defca5f237dc4f1",
+      "releaseId": 416342082,
+      "repositoryId": 1423718326,
+      "tagCommit": "1231076c12485a02fae3c38b0b850a25274985d5",
+      "bytesObserved": {
+        "package": 240,
+        "provenance": 729
+      }
+    },
+    "receiptPresent": false,
+    "decisionPresent": false
+  },
+  "dependencyVerification": {
+    "pin": "ws@8.23.4",
+    "source": "fa398c3662a0e621e7f2e21593a0c53d063b5bb6",
+    "audits": {
+      "plugin": "found 0 vulnerabilities",
+      "controller": "found 0 vulnerabilities"
+    }
+  }
+}

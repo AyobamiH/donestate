@@ -48,3 +48,23 @@ Before each RPC, the controller persists a 90-second lease and next alarm; RPC w
 The named `ReleaseRecovery` Worker entrypoint exposes only `status()` through an explicitly configured service binding. It accepts no run selector and has no public HTTP forwarding route. Recovery calls use the named AgentProof `observe`/`sign` and OpsTruth `verify` bindings. Inspect the full stored recovery record and signed artifacts through the private status binding, then follow the [evidence and closure gate](../../docs/RELEASE-V1-CANDIDATE-GATE.md). Fresh closure disables both activation flags with the same source, namespaces and keys. The checkpoint must record actual independent acceptance and disabled-service health before this milestone is complete.
 
 Local validation includes 29 service cases and actual Workers SQLite persistence, process restart, native alarm execution and private bindings. A synthetic runtime `VERIFIED` result is engineering evidence; current protected CI, deployment and live acceptance state are recorded in the [canonical project state](../../docs/PROJECT-STATE.md).
+
+### Separate recovery after the original deadline
+
+The original release 416342082 recovery reached its deadline with no receipt.
+Its 176-event record stays at the original storage key. The default deployment
+does not schedule any successor. After separate owner approval, verified private
+reader access on both sides and protected review, the existing scheduler can
+admit one successor by setting READBACK_SUCCESSOR_PREDECESSOR to the reviewed
+canonical digest in src/successor.mjs. Public execution must stay disabled.
+This digest covers the entire historical snapshot, including the original intent
+and its affirmative pre-signing rejection. It differs from the raw file hash.
+
+The successor has a distinct durable key in the same object. The private status
+binding reads the successor once admitted. Its audit extends the predecessor
+chain and its first new event identifies the predecessor and both deadlines.
+It inherits the original execution evidence and policy limits. The first
+provider operation must obtain a fresh observation. Repeated scheduled calls
+return the same successor, including after exhaustion or settlement. Removing
+the opt-in alone does not cancel an admitted recovery. Follow the existing
+disabled-service closure procedure and retain both records.

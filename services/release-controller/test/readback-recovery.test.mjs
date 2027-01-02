@@ -726,3 +726,72 @@ test("missing, malformed or contradictory diagnostics cannot release a quota-blo
     assert.equal(h.actualSignings,0);assert.equal(f.recovery.get().receipt,null);audit(f.recovery.get());
   }
 });
+
+import {successorRecord, SUCCESSOR, PREDECESSOR} from "../src/successor.mjs";
+import {recoveryConfiguration} from "../src/readback.mjs";
+
+async function exhaustedObservation() {
+  const h = await preEffectSigningFixture(), {f} = h;
+  await f.recovery.arm();
+  await tick(f);
+  await tick(f);
+  const r = f.recovery.get().readbackRecovery;
+  f.now = Date.parse(r.observation.expiresAt)+1;
+  f.handlers.observe = () => ({state:"BLOCKED",signed:false,status:503,reasonCode:"public_readback_unavailable"});
+  await tick(f);
+  f.now = Date.parse(r.deadlineAt);
+  await tick(f);
+  delete f.handlers.observe;
+  h.setAvailable(true);
+  assert.equal(f.recovery.get().readbackRecovery.stage,"OBSERVE");
+  return h;
+}
+
+test("no implicit successor and no admission for a different record or operator digest", async () => {
+  const {f}=await exhaustedObservation();
+  const original=f.recovery.get();
+  assert.deepEqual(await f.restart().arm(),original);
+  for (const pin of [digest(original), PREDECESSOR, ""]) {
+    f.env.READBACK_SUCCESSOR_PREDECESSOR=pin;
+    await assert.rejects(f.restart().arm(),e=>e.code==="successor_not_authorised");
+    assert.equal(f.storage.kv.get(SUCCESSOR),undefined);
+  }
+  assert.equal(await f.storage.getAlarm(),null);
+  assert.deepEqual(f.recovery.get(),original);
+});
+
+test("separate storage preserves the failed run through restart, settlement and replay",async () => {
+  const h=await exhaustedObservation(), {f}=h;
+  const original=f.recovery.get(), config=recoveryConfiguration(f.env);
+  const separate=successorRecord(original,config,f.now);
+  f.storage.kv.put(SUCCESSOR,separate);
+  const next=await f.restart().arm();
+  assert.equal(next.readbackRecovery.observation,null);
+  assert.equal(next.readbackRecovery.predecessorDigest,digest(original));
+  f.recovery=f.restart();
+  const result=await finish(f);
+  assert.equal(result.status,"VERIFIED");
+  assert.equal(h.actualSignings,1);
+  assert.deepEqual(result.audit.slice(0,original.audit.length),original.audit);
+  assert.deepEqual(await f.restart().arm(),result);
+  assert.deepEqual(f.storage.kv.get("run"),original);
+  assert.equal(await f.storage.getAlarm(),null);
+  audit(result);
+});
+
+test("successor refuses ambiguous signing, a receipt, pending work or a changed predecessor",async () => {
+  const {f}=await exhaustedObservation(), original=f.recovery.get(), config=recoveryConfiguration(f.env);
+  for (const change of [
+    x=>{x.readbackRecovery.signIntent.state="ATTEMPT_RECORDED";},
+    x=>{x.receipt={};}, x=>{x.readbackRecovery.lease={};},
+    x=>{x.readbackRecovery.state="SCHEDULED";}, x=>{x.readbackRecovery.lastError.reasonCode="unknown";},
+    x=>{x.readbackRecovery.execution.completion.after.releaseId++;},
+  ]) {
+    const bad=structuredClone(original);
+    change(bad);
+    assert.throws(()=>successorRecord(bad,config,f.now));
+  }
+  f.storage.kv.put(SUCCESSOR,successorRecord(original,config,f.now));
+  f.storage.kv.put("run",{...original,status:"VERIFIED"});
+  await assert.rejects(f.restart().arm(),e=>e.code==="successor_binding_changed");
+});

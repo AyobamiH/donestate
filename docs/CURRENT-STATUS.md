@@ -11,11 +11,17 @@ The publisher portal on 26 December shows [DoneState](https://chatgpt.com/plugin
 
 The canonical recovery order, owners, wait conditions, stale dates, and Evidence Story Bank are generated from `governance/project-ledger.json` into [Project state](PROJECT-STATE.md). Any consequential code, workflow, contract, deployment, distribution, or external-state change must update that ledger in the same change. Generated project state is never hand-edited.
 
-## Release recovery checkpoint for 30 December 2026
+## Release recovery checkpoint for 2 January 2027
 
-<!-- Current release recovery evidence: E-AGENTPROOF-WS-001 -->
+<!-- Current release recovery evidence: E-AGENTPROOF-SUCCESSOR-001 -->
+
+Release acceptance: **PENDING**.
+
+[Separate readback](evidence/agentproof-successor-checkpoint-20270102.json) has passed local tests only. The original recovery stopped at its deadline after 86 attempts. Its 176 audit entries remain intact. Both private reader bindings are live. OpsTruth PR #56 merged at a18bf461. Its read-only check matched the package and signed provenance. The successor has neither started nor settled.
 
 The [1 January checkpoint](evidence/ci-ws-checkpoint-20270101.json) records [fresh local recovery checks](evidence/ci-ws-source-20270101.json) after the ws 8.23.4 patch. The deployment and release observations below retain their original dates.
+
+### Historical record from 30 December 2026
 
 Release acceptance: **PENDING**.
 
