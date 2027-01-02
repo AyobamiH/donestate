@@ -1,3 +1,4 @@
+import {PREDECESSOR, SUCCESSOR, successorRecord} from "./successor.mjs";
 import { randomUUID } from "node:crypto";
 import { LEGACY_REFUSAL_ACTION, prepareLegacyRefusalReconciliation, legacyRefusalIsSettled } from "./legacy-readback-refusal.mjs";
 import { classifyReleaseV1Outcome } from "../../../dist/release-v1-evidence.js";
@@ -97,11 +98,22 @@ export class ReadbackRecovery {
   constructor(storage, env, {clock = Date.now} = {}) {
     this.storage = storage; this.env = env; this.clock = clock;
   }
-  get() { return this.storage.kv.get("run"); }
-  put(record) { this.storage.kv.put("run",record); return record; }
+  get() { return this.storage.kv.get(SUCCESSOR) ?? this.storage.kv.get("run"); }
+  put(record) { this.storage.kv.put(this.storage.kv.get(SUCCESSOR) ? SUCCESSOR : "run",record); return record; }
   bound() {
     const record = this.get();
     verifyRecoveryAuthority(record,this.env);
+    if (this.storage.kv.get(SUCCESSOR)) {
+      const original = this.storage.kv.get("run");
+      const boundary = record.audit[original.audit.length];
+      demand(this.env.ENABLED === "false" &&
+        record.readbackRecovery.predecessorDigest === digest(original) &&
+        boundary?.action === "begin_separate_published_readback" &&
+        boundary.previousDigest === original.audit.at(-1).digest &&
+        boundary.detail.predecessorDigest === record.readbackRecovery.predecessorDigest &&
+        boundary.detail.deadlineAt === record.readbackRecovery.deadlineAt,
+        "successor_binding_changed",409);
+    }
     return record;
   }
   status() { return this.bound(); }
@@ -117,6 +129,15 @@ export class ReadbackRecovery {
     const now = this.clock(), configured = recoveryConfiguration(this.env);
     const record = this.storage.transactionSync(() => {
       const current = this.bound();
+      if (this.storage.kv.get(SUCCESSOR)) return current;
+      const optIn = this.env.READBACK_SUCCESSOR_PREDECESSOR;
+      if (optIn !== undefined) {
+        demand(this.env.ENABLED === "false" && optIn === PREDECESSOR &&
+          digest(current) === PREDECESSOR,"successor_not_authorised",409);
+        const separate = successorRecord(current,configured,now);
+        this.storage.kv.put(SUCCESSOR,separate);
+        return separate;
+      }
       if (TERMINAL.has(current.status) || current.readbackRecovery) return current;
       demand(["AUTHORISED","AWAITING_INDEPENDENT_VERIFICATION"].includes(current.status),
         "recovery_run_not_pending",409);

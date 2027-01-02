@@ -71,7 +71,11 @@ export function event(record, action, detail, now) {
 export class Controller {
   constructor(storage, env) { this.storage = storage; this.env = env; }
   get() { return this.storage.kv.get("run"); }
-  put(record) { this.storage.kv.put("run", record); return record; }
+  put(record) {
+    demand(!this.storage.kv.get("published-readback-successor-v1"),"historical_run_frozen",409);
+    this.storage.kv.put("run", record);
+    return record;
+  }
   bound(claims) {
     const record = this.get();
     demand(record, "run_not_started", 409);

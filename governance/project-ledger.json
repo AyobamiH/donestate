@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "DoneState",
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2027-01-02",
   "governanceRule": "Every consequential project event must update this ledger in the same change. Work is complete only when exact evidence is recorded; otherwise it remains active, blocked, planned, or deferred with an owner and re-entry condition.",
   "recoveryOrder": [
     {
@@ -563,11 +563,11 @@
       "stream": "verification",
       "status": "blocked",
       "owner": "DoneState and AgentProof maintainers",
-      "lastUpdated": "2026-12-30",
-      "staleDate": "2027-01-02",
-      "nextAction": "Complete exact-head protected integration and the DoneState recovery-only rollout, then let the existing fenced scheduler reconcile the exact legacy refusal. Require a genuine AgentProof receipt, independently signed OpsTruth decision and original durable settlement before closure.",
-      "waitCondition": "The 04:18:54 predecessor snapshot is SCHEDULED at RECONCILE_SIGN after 35 attempts with a legacy signing intent, no receipt and no independent decision. The narrowly bound migration has passed source tests but its DoneState deployment and protected integration remain outstanding.",
-      "reentryCondition": "Resume through the existing private recovery after exact-source checks and recovery-only deployment. Preserve the original authority, permanent publication fence, audit prefix, attempt/deadline budget and separate signer/verifier roles.",
+      "lastUpdated": "2027-01-02",
+      "staleDate": "2027-01-09",
+      "nextAction": "Complete protected controller integration and verify predecessor retention before the separate recovery. Verify receipt, decision and durable outcome against the original release.",
+      "waitCondition": "The first recovery ended on 1 January with a pre-signing refusal and no receipt. Both private readers are connected. The controller needs protected review and separate deployment before live acceptance.",
+      "reentryCondition": "Only after authenticated readback and reviewed deployment, enable the exact successor once. Preserve the original run and fence. Never repeat publication.",
       "dependencies": [
         "VERIFY-004"
       ],
@@ -591,7 +591,8 @@
         "E-145",
         "E-153",
         "E-168",
-        "E-AGENTPROOF-LEGACY-001"
+        "E-AGENTPROOF-LEGACY-001",
+        "E-AGENTPROOF-SUCCESSOR-001"
       ]
     },
     {
@@ -3616,6 +3617,27 @@
       "artifact": {
         "path": "docs/evidence/agentproof-legacy-refusal-checkpoint-20261230.json",
         "sha256": "d8795e8511c26ad15362901e58b0fa2d8bba7c1b99b0eb35b14756f1cb30d757"
+      }
+    },
+    {
+      "id": "E-AGENTPROOF-SUCCESSOR-001",
+      "date": "2027-01-02",
+      "identity": "Separate readback for the exhausted original AgentProof canary",
+      "situation": "Recovery for release 416342082 stopped after 86 attempts at 2027-01-01T02:15:13.372Z with no signed receipt. Owner authorised a separate recovery on 2 January without resetting the original.",
+      "verification": "Local controller tests, runtime check and deployment dry run passed. Offline admission from the exact historical snapshot preserved 176 audit events and admitted one separate record. No live recovery was started.",
+      "content": "The original failed recovery remains independently inspectable. The new attempt uses the same completed publication, five trust pins and retry policy.",
+      "measurement": "58 controller tests passed. Snapshot SHA-256 33063b5da6b0aacb5e316c286f0a2a19957d1c7e4f001172bdfd6a7262d8b7ab. No live signing calls or publication requests.",
+      "outcome": "Controller source candidate only. Authenticated reads matched release bytes and signed provenance. Independent signed settlement remains unproven.",
+      "accountability": {
+        "owner": "DoneState and AgentProof maintainers",
+        "status": "blocked",
+        "nextAction": "Complete protected controller integration and verify predecessor retention before the separate recovery. Verify receipt, decision and durable outcome against the original release.",
+        "waitCondition": "The first recovery ended on 1 January with a pre-signing refusal and no receipt. Both private readers are connected. The controller needs protected review and separate deployment before live acceptance.",
+        "staleDate": "2027-01-09"
+      },
+      "artifact": {
+        "path": "docs/evidence/agentproof-successor-checkpoint-20270102.json",
+        "sha256": "7cbde36d5939b6532c163ba8e3fd194e23db0800ca62148efed1793128437bfe"
       }
     }
   ]
